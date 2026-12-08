@@ -44,3 +44,6 @@ Codex_FYP_Injection_Spec_Bundle/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Defect-injection run outputs
+defect_injection/results/
