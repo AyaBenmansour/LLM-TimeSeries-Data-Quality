@@ -12,6 +12,12 @@
 | `experiments/`, `notebooks/` | Experiment scripts and exploratory notebooks |
 | `data/`, `results/` | Datasets and run outputs (git-ignored). Original datasets go in `data/original_datasets/` (see its README); the checker reads them there |
 
+### Quick start (dataset checking)
+
+Put the original datasets in `data/original_datasets/` (see [its README](data/original_datasets/README.md):
+the checker finds them there automatically, no path to set), then on Windows double-click
+`dataset_checking/1_run_checks.bat`, and `dataset_checking/2_view_signals.bat` to look at the signals.
+
 ### Quick start (defect injection)
 
 ```sh
