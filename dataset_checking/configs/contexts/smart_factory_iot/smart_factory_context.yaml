@@ -1,0 +1,295 @@
+dataset:
+  id: smart_factory_iot_enriched_event_log
+  name: An IoT-Enriched Event Log for Process Mining in Smart Factories
+  domain: physical model factory / process mining
+  version_roles:
+    cleaned: curated version according to original publisher; not independently certified defect-free
+    issues: native event log containing data-quality issues
+  machine_activity_context: Subprocess traces per machine activity; full continuous recording should not be
+    inferred across activity boundaries
+  license_from_readme: CC BY 4.0
+  source_ids:
+  - SOURCE-1
+  - SOURCE-5
+sources:
+- id: SOURCE-1
+  type: user_upload
+  title: README(1).md
+  note: 'Publisher README: two versions, XES structure, SubProcessID, FTOnto, CC BY 4.0'
+- id: SOURCE-2
+  type: user_upload
+  title: MainProcess(2).xes and MainProcess(3).xes
+  note: Top-level activity traces and subprocess references; earlier inspected
+- id: SOURCE-3
+  type: user_upload
+  title: pairs.zip
+  note: Ten paired source XES files, five distinct factory machine activities
+- id: SOURCE-4
+  type: user_upload
+  title: bpmn-models(1).zip / WF_101.bpmn
+  note: Workflow tasks and sequencing
+- id: SOURCE-5
+  type: official_publication
+  url: https://doi.org/10.6084/m9.figshare.20130794
+  title: Malburg et al. (2022), original event log dataset
+- id: SOURCE-6
+  type: official_source
+  url: https://gitlab.rlp.net/iot-lab-uni-trier/ftonto
+  title: FTOnto ontology repository; possible sensor ranges and semantics, not fully resolved in this audit
+- id: SOURCE-7
+  type: paper
+  url: https://doi.org/10.3390/fi15030109
+  title: DataStream XES extension specification
+workflow:
+  workflow_id: WF_101
+  bpmn_service_task_names:
+  - HBW_2_Unload
+  - VGR_2_Pick_Up_And_Transport
+  - HBW_2_Store_Empty_Bucket
+  - VGR_1_Pick_Up_And_Transport
+  - OV_1_Burn
+  - WT_1_Pick_Up_And_Transport
+  - MM_1_Mill
+  - MM_1_Deburr
+  - SM_1_Sort
+  - HW_1_Human_Review
+  - HBW_1_Get_Empty_Bucket
+  - VGR_1_Pick_Up_And_Transport
+  - VGR_1_Pick_Up_And_Transport
+  - HBW_1_Store
+  - OV_1_Temper
+  - VGR_1_Pick_Up_And_Transport
+  - VGR_1_Pick_Up_And_Transport
+  - VGR_1_Pick_UP_And_Transport
+  source_id: SOURCE-4
+pair_contexts:
+- pair: 1
+  workflow_trace: WF_101_0
+  machine_activity: /hbw/unload
+  resource: hbw_2
+  task_description: unloading a empty bucket from slot 0
+  cleaned_file: 27958fc0-4484-41ff-9260-e76f8a83a7cd.xes
+  issues_file: e3f6e68e-2799-4130-aad2-f4a4ee5b97c9.xes
+  cleaned_first_start: '2021-06-23T15:32:23.671000'
+  issues_first_start: '2021-06-23T15:32:24.077000'
+  first_activity_start_shift_seconds: 0.406
+  cleaned_points: 4892
+  issues_points: 4856
+  reference_only_prefix_points: 36
+  events:
+  - index: 0
+    activity: moving towards the slot 0
+    resource: hbw_2
+    start: '2021-06-23T15:32:23.671000'
+    end: '2021-06-23T15:32:37.187000'
+  - index: 1
+    activity: picking up the bucket from the slot
+    resource: hbw_2
+    start: '2021-06-23T15:32:37.390000'
+    end: '2021-06-23T15:32:47.796000'
+  - index: 2
+    activity: transporting the bucket to the conveyor belt
+    resource: hbw_2
+    start: '2021-06-23T15:32:48'
+    end: '2021-06-23T15:33:03.296000'
+  - index: 3
+    activity: dropping off the bucket at the conveyor belt
+    resource: hbw_2
+    start: '2021-06-23T15:33:03.498000'
+    end: '2021-06-23T15:33:14.139000'
+  - index: 4
+    activity: transporting the bucket to the vacuum gripper robot crane jib
+    resource: hbw_2
+    start: '2021-06-23T15:33:14.343000'
+    end: '2021-06-23T15:33:15.360000'
+  sensor_streams: 28
+  vector3_streams: 0
+  pairing_quality: verified_same_sub-event_sequences_and_all_shared_values_equal
+  sampling_note: Median intervals are observed within this activity; do not assume a global clock or uniform
+    sample frequency.
+- pair: 2
+  workflow_trace: WF_101_0
+  machine_activity: /vgr/pick_up_and_transport
+  resource: vgr_2
+  task_description: picking up and transporting the workpiece from the high_bay_warehouse to the dm_2_sink
+  cleaned_file: 4d198444-6633-4218-b1f7-ca67ec666360.xes
+  issues_file: bc4ee332-483c-4021-9899-d4097281c465.xes
+  cleaned_first_start: '2021-06-23T15:33:19.734000'
+  issues_first_start: '2021-06-23T15:33:20.139000'
+  first_activity_start_shift_seconds: 0.405
+  cleaned_points: 3296
+  issues_points: 3264
+  reference_only_prefix_points: 32
+  events:
+  - index: 0
+    activity: calibrating motor 3
+    resource: vgr_2
+    start: '2021-06-23T15:33:19.734000'
+    end: '2021-06-23T15:33:30.514000'
+  - index: 1
+    activity: picking up the workpiece from the high bay warehouse
+    resource: vgr_2
+    start: '2021-06-23T15:33:30.717000'
+    end: '2021-06-23T15:33:33.561000'
+  - index: 2
+    activity: calibrating motor 2
+    resource: vgr_2
+    start: '2021-06-23T15:33:33.794000'
+    end: '2021-06-23T15:33:34.828000'
+  - index: 3
+    activity: calibrating motor 3
+    resource: vgr_2
+    start: '2021-06-23T15:33:35.107000'
+    end: '2021-06-23T15:33:36.030000'
+  - index: 4
+    activity: transporting the workpiece to the drilling machine sink
+    resource: vgr_2
+    start: '2021-06-23T15:33:36.233000'
+    end: '2021-06-23T15:33:53.327000'
+  - index: 5
+    activity: dropping off the workpiece at the drilling machine sink
+    resource: vgr_2
+    start: '2021-06-23T15:33:53.530000'
+    end: '2021-06-23T15:33:53.936000'
+  - index: 6
+    activity: calibrating motor 2
+    resource: vgr_2
+    start: '2021-06-23T15:33:54.204000'
+    end: '2021-06-23T15:33:57.968000'
+  - index: 7
+    activity: calibrating motor 3
+    resource: vgr_2
+    start: '2021-06-23T15:33:58.264000'
+    end: '2021-06-23T15:34:04.312000'
+  sensor_streams: 16
+  vector3_streams: 0
+  pairing_quality: verified_same_sub-event_sequences_and_all_shared_values_equal
+  sampling_note: Median intervals are observed within this activity; do not assume a global clock or uniform
+    sample frequency.
+- pair: 3
+  workflow_trace: WF_101_0
+  machine_activity: /ov/burn
+  resource: ov_1
+  task_description: burning the workpiece of size regular and thickness thinfor 10 seconds
+  cleaned_file: 633d065f-96c0-4c4b-8112-302990575763.xes
+  issues_file: 5de6ee52-627a-4c73-a6eb-847c7d9dd20a.xes
+  cleaned_first_start: '2021-06-23T15:34:59.623000'
+  issues_first_start: '2021-06-23T15:35:00.030000'
+  first_activity_start_shift_seconds: 0.407
+  cleaned_points: 1257
+  issues_points: 1233
+  reference_only_prefix_points: 24
+  events:
+  - index: 0
+    activity: opening the oven door
+    resource: ov_1
+    start: '2021-06-23T15:34:59.623000'
+    end: '2021-06-23T15:35:02.467000'
+  - index: 1
+    activity: transporting the workpiece to the inside of the oven
+    resource: ov_1
+    start: '2021-06-23T15:35:02.670000'
+    end: '2021-06-23T15:35:05.124000'
+  - index: 2
+    activity: burning the workpiece for 10 seconds
+    resource: ov_1
+    start: '2021-06-23T15:35:05.343000'
+    end: '2021-06-23T15:35:15.342000'
+  - index: 3
+    activity: opening the oven door
+    resource: ov_1
+    start: '2021-06-23T15:35:15.546000'
+    end: '2021-06-23T15:35:18.201000'
+  - index: 4
+    activity: transporting the workpiece to the outside of the oven
+    resource: ov_1
+    start: '2021-06-23T15:35:18.405000'
+    end: '2021-06-23T15:35:21.061000'
+  sensor_streams: 11
+  vector3_streams: 0
+  pairing_quality: verified_same_sub-event_sequences_and_all_shared_values_equal
+  sampling_note: Median intervals are observed within this activity; do not assume a global clock or uniform
+    sample frequency.
+- pair: 4
+  workflow_trace: WF_101_0
+  machine_activity: /mm/mill
+  resource: mm_1
+  task_description: transporting the workpiece from the initial to the mill, milling it and transporting it
+    to the initial afterwards
+  cleaned_file: 167db95e-ae8b-4ae8-ac11-055401e11894.xes
+  issues_file: a716ad3c-4729-401d-af1c-1b404a4b42d9.xes
+  cleaned_first_start: '2021-06-23T15:36:59.608000'
+  issues_first_start: '2021-06-23T15:37:00.014000'
+  first_activity_start_shift_seconds: 0.406
+  cleaned_points: 8637
+  issues_points: 7856
+  reference_only_prefix_points: 781
+  events:
+  - index: 0
+    activity: transporting the workpiece to the mill
+    resource: mm_1
+    start: '2021-06-23T15:36:59.608000'
+    end: '2021-06-23T15:37:01.233000'
+  - index: 1
+    activity: milling the workpiece
+    resource: mm_1
+    start: '2021-06-23T15:37:01.436000'
+    end: '2021-06-23T15:37:03.061000'
+  - index: 2
+    activity: transporting the workpiece to the initial position
+    resource: mm_1
+    start: '2021-06-23T15:37:03.271000'
+    end: '2021-06-23T15:37:04.890000'
+  sensor_streams: 16
+  vector3_streams: 2
+  pairing_quality: verified_same_sub-event_sequences_and_all_shared_values_equal
+  sampling_note: Median intervals are observed within this activity; do not assume a global clock or uniform
+    sample frequency.
+- pair: 5
+  workflow_trace: WF_101_0
+  machine_activity: /sm/sort
+  resource: sm_1
+  task_description: sorting the workpiece which is located at initial without using the nfc reader into the
+    predefined ejection location none
+  cleaned_file: 16d2bd16-3be9-4daa-a4ad-edb7f5818fcb.xes
+  issues_file: 89062c16-c2ac-4e87-a571-ebec74f7fde7.xes
+  cleaned_first_start: '2021-06-23T15:37:28.624000'
+  issues_first_start: '2021-06-23T15:37:29.045000'
+  first_activity_start_shift_seconds: 0.421
+  cleaned_points: 13460
+  issues_points: 12936
+  reference_only_prefix_points: 524
+  events:
+  - index: 0
+    activity: detecting the workpiece color
+    resource: sm_1
+    start: '2021-06-23T15:37:28.624000'
+    end: '2021-06-23T15:37:34.625000'
+  - index: 1
+    activity: transporting the workpiece to the sink 2
+    resource: sm_1
+    start: '2021-06-23T15:37:34.827000'
+    end: '2021-06-23T15:37:37.280000'
+  - index: 2
+    activity: ejecting the workpiece to the sink 2
+    resource: sm_1
+    start: '2021-06-23T15:37:37.482000'
+    end: '2021-06-23T15:37:38.706000'
+  sensor_streams: 19
+  vector3_streams: 2
+  pairing_quality: verified_same_sub-event_sequences_and_all_shared_values_equal
+  sampling_note: Median intervals are observed within this activity; do not assume a global clock or uniform
+    sample frequency.
+rules_for_context_use:
+- Treat operation labels, state and actuator readings as explanatory context, not automatic defect ground truth.
+- Use source evidence before assigning units, normal physical ranges or sensor age.
+- Timestamp strings have no verified time zone; keep them as supplied.
+- Acceleration/vibration values are 3-component arrays; split to x/y/z or calculate justified magnitude for
+  numeric screening.
+- Discrete and binary sensor variables must never be screened by scalar IQR outlier rules.
+- Do not concatenate independent task traces and automatically label inter-task gaps as missing measurements.
+- Do not provide difference flags or verified target labels to the evaluated LLM.
+missing_details_to_research:
+- FTOnto entity-specific allowable ranges, unit definitions, and actuator semantics
+- Sensor sampling policy for each operation
+- Whether any documented maintenance/failure events align with the 5 sample traces

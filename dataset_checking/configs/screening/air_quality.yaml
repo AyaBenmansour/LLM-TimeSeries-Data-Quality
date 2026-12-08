@@ -1,0 +1,89 @@
+# Screening configuration — UCI Air Quality (360). First full-file screening of the official CSV.
+dataset: air_quality
+config_version: air_quality-screen-0.2.0
+inputs:
+  - job: full
+    path: air_quality/data/air+quality.zip
+    member: AirQualityUCI.csv
+    role: reference_candidate
+time:
+  nominal_interval_s: 3600
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600
+constant_run:
+  channels: ["@continuous"]
+  min_points: 8                     # heuristic for hourly averages
+  category: uncertain_requires_review
+  action: review
+rules:
+  - type: per_channel_condition     # context physical_checks: RH 0..100 defensible broad physical constraint
+    name: relative_humidity_outside_0_100
+    channels: [RH]
+    expr: "(x < 0) | (x > 100)"
+    category: suspected_measurement_defect
+    evidence_level: documented_evidence
+    action: hold
+    rationale: Relative humidity outside 0-100 % is physically impossible (context physical_checks).
+  - type: per_channel_condition     # context: review_not_automatic_cut
+    name: negative_reference_concentration
+    channels: ["@role:reference_analyzer"]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: review
+    rationale: Concentrations are nonnegative but small negative analyzer outputs may arise from correction/noise.
+  - type: per_channel_condition
+    name: negative_absolute_humidity
+    channels: [AH]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: review
+    rationale: AH unit not verified by UCI; review only.
+  - type: joint_constant
+    name: multisensor_device_freeze
+    channels: ["@role:mox_sensor_response", "@role:environmental_covariate"]
+    channel_label: "<device 5 MOX + T/RH/AH>"
+    min_points: 3
+    category: suspected_measurement_defect
+    action: hold
+    margin_points: 1
+    rationale: Eight independent device channels unchanged for >= 3 h; device/logging freeze candidate.
+  # Cross-sensitive MOX responses vs co-located reference analyzer: relationship departures are
+  # review-only statistical candidates (calibration drift is documented in general, not per timestamp).
+  - {type: calibrated_relation, name: rel_S1_vs_CO, y: "PT08.S1(CO)", x: "CO(GT)", k: 6, min_points: 6,
+     category: statistical_candidate}
+  - {type: calibrated_relation, name: rel_S2_vs_C6H6, y: "PT08.S2(NMHC)", x: "C6H6(GT)", k: 6, min_points: 6,
+     category: statistical_candidate}
+  - {type: calibrated_relation, name: rel_S3_vs_NOx, y: "PT08.S3(NOx)", x: "NOx(GT)", k: 6, min_points: 6,
+     category: statistical_candidate}
+  - {type: calibrated_relation, name: rel_S4_vs_NO2, y: "PT08.S4(NO2)", x: "NO2(GT)", k: 6, min_points: 6,
+     category: statistical_candidate}
+statistical:
+  channels: ["@continuous"]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 8}
+  sudden_change: {k: 10}
+  local_outlier: {window: 25, k: 8}
+  level_shift: {window: 168, k: 6}
+  variance_change: {window: 168, ratio: 4}
+  low_variability: {window: 24, fraction: 0.05}
+calibration:
+  source_job: full
+  partition: {type: chronological_fraction, fraction: 0.5}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 24
+  multivariate_sets:
+    device_mox_and_environment: ["@role:mox_sensor_response", "@role:environmental_covariate"]
+    reference_analyzers_excl_NMHC: ["CO(GT)", "C6H6(GT)", "NOx(GT)", "NO2(GT)"]
+    all13: ["@all"]
+review_queue:
+  dataset_questions:
+    - id: aq_nmhc_coverage
+      question: NMHC(GT) is missing for most of the record. Exclude it from multivariate reference sets (current default)?
+      evidence: UCI documentation of analyzer availability.
+    - id: aq_timezone_and_averaging_semantics
+      question: Timezone/DST and whether timestamps mark the start or end of the hourly average are unknown. Accept naive timestamps?
+      evidence: Data donors / originating papers.
+    - id: aq_license
+      question: UCI page states CC BY 4.0 and research-only use. Confirm redistribution terms before publishing modified data.
+      evidence: UCI dataset record.

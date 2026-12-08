@@ -1,0 +1,138 @@
+{
+ "P1": {
+  "time": "2017-04-05 14:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 1,
+  "channels_level_change": {
+   "Power factor (cosphi), Standard deviation": 2.692
+  },
+  "median_grid600_share_before": 0.04216867469879518,
+  "median_grid600_share_after": 0.030120481927710843
+ },
+ "P2": {
+  "time": "2017-10-10 12:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 7,
+  "channels_level_change": {
+   "Power factor (cosphi)": 20.2,
+   "Power factor (cosphi), Standard deviation": 0.286,
+   "Motor current axis 1 (A)": 1.646,
+   "Motor current axis 2 (A)": 1.622,
+   "Motor current axis 3 (A)": 1.728,
+   "Generator RPM, Standard deviation (RPM)": 0.5,
+   "Rotor speed, Standard deviation (RPM)": 0.502
+  },
+  "median_grid600_share_before": 0.030120481927710843,
+  "median_grid600_share_after": 0.030120481927710843
+ },
+ "P3": {
+  "time": "2018-09-01 12:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 3,
+  "channels_level_change": {
+   "Power factor (cosphi), Standard deviation": 0.449,
+   "Motor current axis 1 (A)": 0.593,
+   "Motor current axis 2 (A)": 0.646
+  },
+  "median_grid600_share_before": 0.0,
+  "median_grid600_share_after": 0.0
+ },
+ "P4": {
+  "time": "2019-03-01 12:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 17,
+  "channels_level_change": {
+   "Wind speed (m/s)": 1.507,
+   "Wind speed, Minimum (m/s)": 1.571,
+   "Wind speed Sensor 2, Minimum (m/s)": 1.511,
+   "Power (kW)": 5.148,
+   "Power factor (cosphi)": 9.664,
+   "Power factor (cosphi), Min": 1.517,
+   "Power factor (cosphi), Standard deviation": 0.242,
+   "Reactive power (kvar)": 3.268,
+   "Reactive power, Max (kvar)": 8.708,
+   "Reactive power, Min (kvar)": 2.248,
+   "Ambient temperature (converter) (\u00b0C)": 0.665,
+   "Grid current (A)": 3.708,
+   "Motor current axis 1 (A)": 2.6,
+   "Motor current axis 2 (A)": 2.735,
+   "Motor current axis 3 (A)": 13.582,
+   "Generator RPM, Standard deviation (RPM)": 0.643,
+   "Rotor speed, Standard deviation (RPM)": 0.63
+  },
+  "median_grid600_share_before": 0.0,
+  "median_grid600_share_after": 0.0
+ },
+ "T1_A_to_B": {
+  "time": "2018-04-05 14:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 21,
+  "channels_level_change": {
+   "Wind direction (\u00b0)": 1.74,
+   "Nacelle position (\u00b0)": 1.918,
+   "Wind direction, Minimum (\u00b0)": 1.641,
+   "Nacelle position, Standard deviation (\u00b0)": 0.574,
+   "Nacelle position, Minimum (\u00b0)": 1.829,
+   "Nacelle position, Maximum (\u00b0)": 1.875,
+   "Power (kW)": 0.464,
+   "Power factor (cosphi), Max": -0.131,
+   "Power factor (cosphi), Standard deviation": 10.488,
+   "Reactive power (kvar)": 0.607,
+   "Reactive power, Max (kvar)": 0.436,
+   "Reactive power, Min (kvar)": 0.622,
+   "Ambient temperature (converter) (\u00b0C)": 1.679,
+   "Grid voltage (V)": 0.576,
+   "Grid voltage, Max (V)": 0.576,
+   "Grid voltage, Min (V)": 0.576,
+   "Grid voltage, Standard deviation (V)": 0.529,
+   "Grid current (A)": 0.492,
+   "Gear oil inlet pressure (bar)": 88.441,
+   "Gear oil pump pressure (bar)": 88.901,
+   "Drive train acceleration (mm/ss)": 65.381
+  },
+  "median_grid600_share_before": 0.03614457831325301,
+  "median_grid600_share_after": 0.0
+ },
+ "T2_B_to_A": {
+  "time": "2018-04-21 07:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 11,
+  "channels_level_change": {
+   "Nacelle position, Standard deviation (\u00b0)": 1.714,
+   "Grid voltage (V)": 1.732,
+   "Grid voltage, Max (V)": 1.734,
+   "Grid voltage, Min (V)": 1.731,
+   "Grid voltage, Standard deviation (V)": 2.656,
+   "Motor current axis 1 (A)": 1.746,
+   "Motor current axis 2 (A)": 1.64,
+   "Motor current axis 3 (A)": 3.36,
+   "Gear oil inlet pressure (bar)": 0.01,
+   "Gear oil pump pressure (bar)": 0.01,
+   "Drive train acceleration (mm/ss)": 0.113
+  },
+  "median_grid600_share_before": 0.0,
+  "median_grid600_share_after": 0.03614457831325301
+ },
+ "T3_A_to_B": {
+  "time": "2018-05-16 11:00:00",
+  "n_channels": 65,
+  "n_level_change_ge_1_5x": 13,
+  "channels_level_change": {
+   "Power factor (cosphi)": -2.472,
+   "Power factor (cosphi), Standard deviation": 1.524,
+   "Reactive power, Max (kvar)": 2.532,
+   "Grid voltage (V)": 0.578,
+   "Grid voltage, Max (V)": 0.578,
+   "Grid voltage, Min (V)": 0.578,
+   "Grid voltage, Standard deviation (V)": 0.507,
+   "Motor current axis 3 (A)": -0.175,
+   "Generator RPM, Standard deviation (RPM)": 0.453,
+   "Rotor speed, Standard deviation (RPM)": 0.452,
+   "Gear oil inlet pressure (bar)": 97.084,
+   "Gear oil pump pressure (bar)": 98.508,
+   "Drive train acceleration (mm/ss)": 9.58
+  },
+  "median_grid600_share_before": 0.05421686746987952,
+  "median_grid600_share_after": 0.0
+ }
+}

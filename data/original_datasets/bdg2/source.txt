@@ -1,0 +1,10 @@
+Dataset: Building Data Genome 2 (BDG2), electricity meters, hourly, 2016-2017
+Files: electricity_cleaned.csv (data/meters/cleaned), electricity.csv (data/meters/raw), metadata.csv (data/metadata)
+Downloaded from: https://github.com/buds-lab/building-data-genome-project-2
+Repository version (commit): 9b97ccb (14 Oct 2023)
+Download date: 2026-12-06
+Downloaded by: Wissam
+Licence: CC BY-SA 4.0 (LICENSE file of the repository)
+Paper: Miller et al. 2020, "The Building Data Genome Project 2", Scientific Data 7, 368
+Used meters (decided 7 Dec): Aya's 15 meters, listed in contexts/bdg2/bdg2_context.yaml of the unified checker
+Notes: original files, not modified. Checksums verified: yes

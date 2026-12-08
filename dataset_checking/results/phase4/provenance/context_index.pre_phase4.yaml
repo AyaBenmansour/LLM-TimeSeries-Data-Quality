@@ -1,0 +1,89 @@
+schema_version: fyp-context-package-index-1
+purpose: Index for source-backed context packages; not a unified screening configuration
+datasets:
+- key: air_quality
+  dataset_id: uci_air_quality_360
+  full_context_path: air_quality/air_quality_context.yaml
+  llm_static_context_path: air_quality/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 13
+  verified_context_scope: Official UCI version; raw full dataset not screened in our earlier run
+  source_package: context_air_quality.zip
+  full_context_sha256: 9bbf408c95720039a41548277c482eea695bbef1887e92b13c50939be3fcb2eb
+  static_context_sha256: cbb3398acb80445ddd53c1e4f93854f8d9c649e5ff83f4d468898ec3a151d31d
+- key: batadal
+  dataset_id: BATADAL_C_TOWN
+  full_context_path: batadal/batadal_context.yaml
+  llm_static_context_path: batadal/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 43
+  verified_context_scope: C-Town model and attack-free/attacked splits; attack labels held out
+  source_package: context_batadal.zip
+  full_context_sha256: 184f2a780f8d16e9dc8d117074470ccf50b4c813ddcd5f09f2a8f74e23be6645
+  static_context_sha256: 9f9d33d3871b5af8a92c6144ee84bba0533ecee26ec106d26d410d0f9ee56f6a
+- key: bdg2
+  dataset_id: bdg2_selected_15_electricity
+  full_context_path: bdg2/bdg2_context.yaml
+  llm_static_context_path: bdg2/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 15
+  verified_context_scope: Selected 15-meter pilot only; collaborator selection unconfirmed
+  source_package: context_bdg2.zip
+  full_context_sha256: f0dd5d131ba304a80a4390d3902cc994ee5d14ba0f7317903ed47d71fa7224f5
+  static_context_sha256: a5030c474500b9de4f21d6efe67ab3e4238b76f0bc3ec9a9c39c91b44ce742bd
+- key: etth1
+  dataset_id: etth1
+  full_context_path: etth1/etth1_context.yaml
+  llm_static_context_path: etth1/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 7
+  verified_context_scope: Single ETTh1 file
+  source_package: context_etth1.zip
+  full_context_sha256: 454d145ccfa014d70808de00f8346ec9f86612e52cd2cc9e9224daddc8b7cf5d
+  static_context_sha256: 763f3c61f9f60ca02ddc8699aca8e16fb93d7d4197d8b8fad49a887e86fb772c
+- key: household_electric_power
+  dataset_id: uci_household_235
+  full_context_path: household_electric_power/household_context.yaml
+  llm_static_context_path: household_electric_power/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 7
+  verified_context_scope: UCI Household complete file
+  source_package: context_household_electric_power.zip
+  full_context_sha256: 8dc64d179a9c8ab197f04cb8d0f627de410ccc32b6ca1f4cca90b99b9b5f762a
+  static_context_sha256: c51ea87f4be03903dbad4348572d5de5973a48e12d470925afd1ac79a9b7041c
+- key: metropt3
+  dataset_id: metropt3_uci791
+  full_context_path: metropt3/metropt3_context.yaml
+  llm_static_context_path: metropt3/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 15
+  verified_context_scope: MetroPT-3 full uploaded CSV
+  source_package: context_metropt3.zip
+  full_context_sha256: 810fad2eb49df36cd745695fb5c63110667538dff8bbf5141edf0e379178a692
+  static_context_sha256: d456b759e88f5b6caf6268f35b985b51926ee6663bfb703bd816ffe245a08331
+- key: penmanshiel_wt08
+  dataset_id: penmanshiel_wt08_hourly_zenodo_23797057
+  full_context_path: penmanshiel_wt08/penmanshiel_context.yaml
+  llm_static_context_path: penmanshiel_wt08/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 65
+  verified_context_scope: Derived hourly WT08 data with prior forward filling; not raw 10-minute SCADA
+  source_package: context_penmanshiel_wt08.zip
+  full_context_sha256: 8293d634358000a34863a63182325c2df44c32047ef6ac66fb4894ee3d547a11
+  static_context_sha256: cea60d74e426e59728d31e7d4c2f6ec372971cb6efbb4ecf75cee90238719caf
+- key: smart_factory_iot
+  dataset_id: smart_factory_iot_enriched_event_log
+  full_context_path: smart_factory_iot/smart_factory_context.yaml
+  llm_static_context_path: smart_factory_iot/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 90
+  verified_context_scope: Five matched XES sample pairs only; 90 per-pair sensor descriptions, not 90 unique sensors
+  source_package: context_smart_factory_iot.zip
+  full_context_sha256: ca51402b94d05d4e0c2d41a1d972a30174c4e4789b589f972cdb9a6506dfd252
+  static_context_sha256: d5eecc690b6c8c15e763bb8be7863f3b737a51108b1e89ee2ca31ebc7fe4b32c
+- key: tennessee_eastman_process
+  dataset_id: tep_rieth
+  full_context_path: tennessee_eastman_process/tep_context.yaml
+  llm_static_context_path: tennessee_eastman_process/llm_static_context_NO_LABELS.yaml
+  number_of_reported_channels_or_stream_definitions: 52
+  verified_context_scope: Fault-free training and testing runs
+  source_package: context_tennessee_eastman _process.zip
+  full_context_sha256: fb95f38ccaf4f2628be995b49e98802f4d207c12e5846f836e78b3fb005a9d18
+  static_context_sha256: c07e112737af6e7abdd41a0abc7d13b781e31459f5b6b2763dbcbb9925a3ea3b
+notes:
+- Full context and audit files are internal, not benchmark LLM input.
+- Static context files have no known target timestamps or evaluation labels after the corrections listed in AUDIT.md.
+- Before testing, freeze evaluated model inputs and block live retrieval of benchmark labels and attack tables.
+- Static files are NOT proof of sensor or dataset cleanliness.

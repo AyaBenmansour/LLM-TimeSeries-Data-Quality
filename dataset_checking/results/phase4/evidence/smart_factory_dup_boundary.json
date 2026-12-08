@@ -1,0 +1,29 @@
+{
+  "2baad95e-4672-4d31-a2ff-7be48719a8a2": {
+    "n_points": 14336,
+    "n_events": 7,
+    "dup_groups": 1100,
+    "groups_spanning_two_events": 1100,
+    "groups_in_consecutive_events": 1100,
+    "groups_within_one_event": 0,
+    "groups_last_point_of_event_k_equals_first_point_of_event_k_plus_1": 0
+  },
+  "164e6407-d9e5-436b-a83e-709e2ed4c739": {
+    "n_points": 19810,
+    "n_events": 8,
+    "dup_groups": 1073,
+    "groups_spanning_two_events": 1073,
+    "groups_in_consecutive_events": 1073,
+    "groups_within_one_event": 0,
+    "groups_last_point_of_event_k_equals_first_point_of_event_k_plus_1": 0
+  },
+  "0ead3b64-560c-46a8-8d87-446d87281846": {
+    "n_points": 15215,
+    "n_events": 8,
+    "dup_groups": 1084,
+    "groups_spanning_two_events": 1084,
+    "groups_in_consecutive_events": 1084,
+    "groups_within_one_event": 0,
+    "groups_last_point_of_event_k_equals_first_point_of_event_k_plus_1": 0
+  }
+}

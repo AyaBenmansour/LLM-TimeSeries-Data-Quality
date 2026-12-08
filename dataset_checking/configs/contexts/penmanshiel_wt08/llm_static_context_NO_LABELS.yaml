@@ -1,0 +1,488 @@
+schema_version: '1.0'
+dataset_id: penmanshiel_wt08_hourly_zenodo_23797057
+identity:
+  title: Penmanshiel WT08 Hourly SCADA Time Series Dataset
+  source_doi: https://doi.org/10.5281/zenodo.23797057
+  canonical_format: parquet
+  csv_mirror: true
+  upstream_original_doi: https://doi.org/10.5281/zenodo.16807304
+  upstream_observation_cadence_minutes: 10
+  published_cadence_hours: 1
+  site: Penmanshiel wind farm, United Kingdom
+  equipment: WT08, Senvion MM82 wind turbine; 2,050 kW class
+  equipment_claim_status: source-backed turbine family; individual sensor hardware models unknown
+  coverage_start: '2016-08-18 15:00:00'
+  coverage_end: '2019-08-01 09:00:00'
+  rows: 25867
+  numeric_channels: 65
+  timestamp_timezone: unknown_not_assumed
+  license: CC BY-SA 4.0 for derived record; CC BY 4.0 for upstream
+  fault_labels_in_packaged_files: false
+  events_in_packaged_files: false
+  benchmark_forecast_target: Power (kW)
+quality_provenance:
+  source_raw_10min_data: true
+  derived_processing:
+  - Remove selected leakage-prone variables including cumulative energy counters and controller expectations
+  - Split at power-target gaps longer than 1 day; retain longest target-continuous segment
+  - Drop non-target channels with gaps longer than 21 days
+  - Forward-fill remaining shorter non-target gaps within retained segment
+  - Aggregate complete hours from six 10-minute records; do not backward-fill
+  observational_warning: No NaNs in the derived file does not imply raw measurements were complete or
+    uninterrupted.
+  cleanliness_status: NOT_CERTIFIED; contextual review and qualification pending
+context_sources:
+- id: S1
+  kind: official_derived_record
+  url: https://zenodo.org/records/23797057
+  applies_to: exact data files; license; processing
+- id: S2
+  kind: official_upstream_dataset
+  url: https://zenodo.org/records/16807304
+  applies_to: turbines, original 10-minute SCADA, source events, static parameters
+- id: S3
+  kind: associated_benchmark
+  url: https://github.com/awindmann/SensorFault-Bench
+  applies_to: forecasting benchmark protocol; synthetic fault generation, not labels of raw data
+- id: S4
+  kind: associated_paper
+  url: https://arxiv.org/abs/2605.10822
+  applies_to: benchmark definitions and input data curation
+- id: S5
+  kind: general_turbine_model_reference
+  url: https://www.thewindpower.net/scripts/fpdf181/turbine.php?id=464
+  applies_to: MM82 turbine model class; do not convert generic operating conditions into verified site
+    constraints
+recorded_phenomena:
+- Wind speed, direction and nacelle yaw
+- Generator, rotor and drivetrain rotational behaviour
+- Electrical output, power factor, grid current, voltage, frequency and reactive power
+- Mechanical/thermal measurements at bearings, hub, converter and generator
+- Gear lubrication pressures and drivetrain acceleration
+contextual_reasons_to_preserve_nondefects:
+- event: turbine_start_stop_or_low_wind
+  interpretation: Near-zero or slightly negative power and zero rotor speed can occur during non-generating
+    operation; do not label missing or stuck automatically
+  evidence_type: domain_context_not_timestamp_verified
+- event: curtailment_or_disconnection
+  interpretation: High wind with low power can be legitimate operational behavior; require operating status/event
+    logs
+  evidence_type: domain_context_not_timestamp_verified
+- event: wind_veering_and_yaw
+  interpretation: Direction is circular, so naive arithmetic min/mean/max may fail around 0/360 degrees
+  evidence_type: mathematical_context
+- event: signed_power_factor
+  interpretation: Some power-factor min/max fields appear inconsistent in sign or aggregation; do not
+    auto-exclude from naive comparisons
+  evidence_type: observed_source_semantics_unknown
+- event: monthly_long_term_wind
+  interpretation: Long Term Wind may be an aggregated reference; long repeated periods not necessarily
+    stuck sensor
+  evidence_type: hypothesis_based_on_column_name_and_observed_repeats
+meaningful_cross_channel_relationships:
+- variables:
+  - Wind speed Sensor 1 (m/s)
+  - Wind speed Sensor 2 (m/s)
+  - Wind speed (m/s)
+  relationship: should broadly co-vary; site exposure, calibration and different positions unknown
+  usable_for: contextual discrepancy checks only
+- variables:
+  - Wind speed (m/s)
+  - Power (kW)
+  - Rotor speed (RPM)
+  relationship: wind resource relates nonlinearly to turbine operation; zero power at high wind not by
+    itself a data-quality defect
+  usable_for: regime-aware contextual review
+- variables:
+  - Rotor speed (RPM)
+  - Generator RPM (RPM)
+  relationship: mechanically coupled when generating; evaluate ratio conditional on operating state and
+    excluding stoppage
+  usable_for: Qualitative consistency review only; exact speed ratio must be validated independently.
+- variables:
+  - Grid voltage (V)
+  - Grid current (A)
+  - Power (kW)
+  - Reactive power (kvar)
+  - Power factor (cosphi)
+  relationship: electrically related but topology, voltage phase convention and aggregation conventions
+    must be established before enforcing equations
+  usable_for: context only, not exact identities
+- variables:
+  - Gear oil inlet pressure (bar)
+  - Gear oil pump pressure (bar)
+  relationship: Linked lubrication circuit; interpreting readings requires verified measurement conventions
+    and turbine operating state, neither fully documented.
+  usable_for: Qualitative multivariate context only; no fixed pressure ratio assumed.
+- variables:
+  - Generator bearing front temperature (°C)
+  - Generator bearing rear temperature (°C)
+  - Ambient temperature (converter) (°C)
+  relationship: thermal behaviour depends on power, speed and ambient conditions, with unknown lags
+  usable_for: contextual verification
+critical_uncertainties:
+- No mapping from SCADA channel names to exact sensor model, age, serial number, calibration certificates
+  or maintenance history in this derived package.
+- No per-time turbine events, alarm codes, faults, availability/curtailment signals or upstream provenance
+  for forward-filled points in this package.
+- Historical calibration, measurement conventions and equipment-specific limits are not fully documented.
+- No authenticated machine state can be inferred just from wind speed and output power.
+- Derived hourly records and original 10-minute records are not interchangeable for short-duration defect
+  evaluation.
+channel_groups:
+  meteorology_wind_speed: All wind speed channels, per-window moments, long-term reference
+  yaw_and_direction_circular: Wind direction and nacelle position; circular angular variables
+  electrical_power: Active, reactive power and signed power factor
+  grid_interface: Grid voltage/current/frequency
+  gearbox_lubrication: Gear oil pressures; unresolved reporting shift
+  drivetrain_speed: Rotor and generator angular speeds
+  thermal: Bearing, stator, hub, motor, converter, CPU temperatures
+  drivetrain_vibration: Drive train acceleration
+  motor_electrical: Motor axis currents
+channels:
+- name: Wind speed (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed, Standard deviation (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed, Minimum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed, Maximum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Long Term Wind (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - not instantaneous sensor; long repeats can be normal
+- name: Wind speed Sensor 1 (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 1, Standard deviation (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 1, Minimum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 1, Maximum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 2 (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 2, Standard deviation (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 2, Minimum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind speed Sensor 2, Maximum (m/s)
+  group: meteorology_wind_speed
+  unit_from_header: m/s
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Wind direction (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Nacelle position (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Wind direction, Standard deviation (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Wind direction, Minimum (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Wind direction, Maximum (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Nacelle position, Standard deviation (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Nacelle position, Minimum (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Nacelle position, Maximum (°)
+  group: yaw_and_direction_circular
+  unit_from_header: °
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - circular_angle_do_not_use_naive_linear_minmax
+- name: Power (kW)
+  group: electrical_power
+  unit_from_header: kW
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - may be zero_or_negative during off state; large negatives require review
+- name: Power factor (cosphi)
+  group: electrical_power
+  unit_from_header: cosphi
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - possible_signed_aggregation_semantics; no strict minmax until verified
+- name: Power factor (cosphi), Max
+  group: electrical_power
+  unit_from_header: cosphi
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - possible_signed_aggregation_semantics; no strict minmax until verified
+- name: Power factor (cosphi), Min
+  group: electrical_power
+  unit_from_header: cosphi
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - possible_signed_aggregation_semantics; no strict minmax until verified
+- name: Power factor (cosphi), Standard deviation
+  group: electrical_power
+  unit_from_header: cosphi
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - possible_signed_aggregation_semantics; no strict minmax until verified
+- name: Reactive power (kvar)
+  group: electrical_power
+  unit_from_header: kvar
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Reactive power, Max (kvar)
+  group: electrical_power
+  unit_from_header: kvar
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Reactive power, Min (kvar)
+  group: electrical_power
+  unit_from_header: kvar
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Reactive power, Standard deviation (kvar)
+  group: electrical_power
+  unit_from_header: kvar
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Stator temperature 1 (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing rear temperature (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing front temperature (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Temp. top box (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Hub temperature (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Ambient temperature (converter) (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Rotor bearing temp (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Temperature motor axis 1 (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Temperature motor axis 2 (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Temperature motor axis 3 (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: CPU temperature (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing front temperature, Max (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing front temperature, Min (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing rear temperature, Max (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator bearing rear temperature, Min (°C)
+  group: thermal
+  unit_from_header: °C
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Grid voltage (V)
+  group: grid_interface
+  unit_from_header: V
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Grid voltage, Max (V)
+  group: grid_interface
+  unit_from_header: V
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Grid voltage, Min (V)
+  group: grid_interface
+  unit_from_header: V
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Grid voltage, Standard deviation (V)
+  group: grid_interface
+  unit_from_header: V
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Grid current (A)
+  group: grid_interface
+  unit_from_header: A
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Motor current axis 1 (A)
+  group: motor_electrical
+  unit_from_header: A
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Motor current axis 2 (A)
+  group: motor_electrical
+  unit_from_header: A
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Motor current axis 3 (A)
+  group: motor_electrical
+  unit_from_header: A
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Rotor speed (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator RPM (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - may be zero_or_negative during off state; large negatives require review
+- name: Generator RPM, Max (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator RPM, Min (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Generator RPM, Standard deviation (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Rotor speed, Max (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Rotor speed, Min (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Rotor speed, Standard deviation (RPM)
+  group: drivetrain_speed
+  unit_from_header: RPM
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Gear oil inlet pressure (bar)
+  group: gearbox_lubrication
+  unit_from_header: bar
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - Measurement units and semantics require independent confirmation
+- name: Gear oil pump pressure (bar)
+  group: gearbox_lubrication
+  unit_from_header: bar
+  evidence_source: uploaded dataset header and S1
+  cautions:
+  - Measurement units and semantics require independent confirmation
+- name: Grid frequency (Hz)
+  group: grid_interface
+  unit_from_header: Hz
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+- name: Drive train acceleration (mm/ss)
+  group: drivetrain_vibration
+  unit_from_header: mm/ss
+  evidence_source: uploaded dataset header and S1
+  cautions: []
+llm_information_policy:
+  label_leakage_prevention: no flags, event candidate timestamps, intervention labels, injection seeds,
+    or post-hoc review decisions
+  usable: verified static context and source-backed caveats only

@@ -1,0 +1,5 @@
+13a14516fc84f6265bd0626b69af5029 *Cleaned Event Log.zip
+c8d65a1c74718770c1264b5e401116f1 *Data Quality Issues Event Log.zip
+d4ae745df90e9f9cf33523f71d29f1ef *README.md
+8ff88658cb98a717f8e36576bb447977 *LICENSE.txt
+14700152b85d3050b26225c978df8071 *bpmn-models.zip

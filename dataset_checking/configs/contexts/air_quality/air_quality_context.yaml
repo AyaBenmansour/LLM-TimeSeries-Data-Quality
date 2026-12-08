@@ -1,0 +1,122 @@
+schema_version: "1.0"
+dataset_id: uci_air_quality_360
+name: UCI Air Quality
+version_scope: "Official UCI dataset; Aya's derived/modified version has NOT been supplied or verified"
+canonical_source: https://archive.ics.uci.edu/dataset/360/air+quality
+doi: https://doi.org/10.24432/C59K5F
+location:
+  description: "Road-level monitoring site in a substantially polluted area of an Italian city"
+  city: null
+  exact_site: null
+  evidence: UCI_360
+recording:
+  nominal_period_as_described: "March 2004 to February 2005 (UCI description; validate actual file date range)"
+  sampling_seconds: 3600
+  quantity_reported: hourly_average
+  timestamp_format: "%d/%m/%Y %H.%M.%S"
+  timezone: null
+  utc_offset: null
+  daylight_saving_encoding: null
+  timestamp_semantics: null  # beginning/end of hourly averaging period unknown
+  status: "The timezone and daylight-saving semantics are not established by the UCI description"
+files:
+  documented: [AirQualityUCI.csv, AirQualityUCI.xlsx]
+  csv_separator: ";"
+  csv_decimal: ","
+  missing_value_marker: -200
+  evidence: UCI_360
+sensing_system:
+  device: "Air Quality Chemical Multisensor Device"
+  field_deployed: true
+  cheap_sensors: "Five metal-oxide (MOX) chemical sensor response channels"
+  reference: "Co-located certified reference analyzer providing five target concentration series, per UCI"
+  exact_sensor_manufacturer: null
+  exact_sensor_model: null
+  installation_date: null
+  sensor_age_at_collection: null
+  calibration_history: null
+  documented_maintenance_schedule: null
+  evidence: UCI_360
+channels:
+  - {name: "CO(GT)", role: reference_analyzer, quantity: carbon_monoxide_concentration, unit: "mg/m^3", source: UCI_360}
+  - {name: "PT08.S1(CO)", role: metal_oxide_sensor_response, quantity: "CO-targeted nominal response", chemistry: tin_oxide, unit: null, source: UCI_360}
+  - {name: "NMHC(GT)", role: reference_analyzer, quantity: non_methane_hydrocarbons, unit: "ug/m^3", source: UCI_360}
+  - {name: "C6H6(GT)", role: reference_analyzer, quantity: benzene_concentration, unit: "ug/m^3", source: UCI_360}
+  - {name: "PT08.S2(NMHC)", role: metal_oxide_sensor_response, quantity: "NMHC-targeted nominal response", chemistry: titania, unit: null, source: UCI_360}
+  - {name: "NOx(GT)", role: reference_analyzer, quantity: nitrogen_oxides_concentration, unit: ppb, source: UCI_360}
+  - {name: "PT08.S3(NOx)", role: metal_oxide_sensor_response, quantity: "NOx-targeted nominal response", chemistry: tungsten_oxide, unit: null, source: UCI_360}
+  - {name: "NO2(GT)", role: reference_analyzer, quantity: nitrogen_dioxide_concentration, unit: "ug/m^3", source: UCI_360}
+  - {name: "PT08.S4(NO2)", role: metal_oxide_sensor_response, quantity: "NO2-targeted nominal response", chemistry: tungsten_oxide, unit: null, source: UCI_360}
+  - {name: "PT08.S5(O3)", role: metal_oxide_sensor_response, quantity: "O3-targeted nominal response", chemistry: indium_oxide, unit: null, source: UCI_360}
+  - {name: T, role: environmental_covariate, quantity: temperature, unit: degree_C, source: UCI_360}
+  - {name: RH, role: environmental_covariate, quantity: relative_humidity, unit: percent, source: UCI_360}
+  - {name: AH, role: environmental_covariate, quantity: absolute_humidity, unit: null, source: UCI_360}
+context_facts:
+  - id: q1
+    statement: "MOX sensor readings respond to multiple gases, temperature, and humidity; a single-gas equality constraint is invalid."
+    applicability: external_domain_knowledge
+    source: MOX_REVIEW_2012
+    caution: "Explains plausible behaviour but cannot verify a time-specific anomaly."
+  - id: q2
+    statement: "The UCI documentation explicitly notes cross-sensitivity and sensor/concept drift."
+    applicability: dataset_specific_documented
+    source: UCI_360
+    caution: "Neither a raw-sensor drift event nor a particular time span is labelled by UCI."
+  - id: q3
+    statement: "Calibration of a field-deployed electronic nose against conventional reference measurements has been studied in the originating research."
+    applicability: dataset_origin_research
+    source: DEVITO_2008
+  - id: q4
+    statement: "No O3 reference-analyzer channel is included among the published variables."
+    applicability: dataset_specific_documented
+    source: UCI_360
+  - id: q5
+    statement: "True environmental pollution peaks can be large but valid; they should not be labelled as data corruption merely for violating statistical intervals."
+    applicability: methodological_inference
+    source: UCI_360
+    caution: "No independently labelled pollution-event timestamps are supplied in the official page."
+  - id: q6
+    statement: "Temperature and relative humidity can affect the sensitivity and drift behaviour of MOX responses."
+    applicability: external_domain_knowledge
+    source: MOX_TEMPHUM_2022
+    caution: "Do not infer a specific sensor failure or correction without calibration records."
+physical_checks:
+  - {channel: RH, check: "0 <= RH <= 100", status: defensible_broad_physical_constraint}
+  - {channels: ["CO(GT)", "NMHC(GT)", "C6H6(GT)", "NOx(GT)", "NO2(GT)"], check: "concentrations are physically nonnegative, but small negative instrument outputs may arise from correction/noise", status: review_not_automatic_cut}
+  - {channel: AH, check: "absolute humidity nonnegative, unit not independently verified", status: review_not_automatic_cut}
+  - {channels: ["PT08.S1(CO)", "PT08.S2(NMHC)", "PT08.S3(NOx)", "PT08.S4(NO2)", "PT08.S5(O3)"], check: "do not impose assumed 0..3000 limits or equality with gas concentration", status: no_unverified_limits}
+known_event_annotations:
+  status: no_time_indexed_ground_truth_events_found
+  annotation_file: documented_events.csv
+  possible_but_unverified:
+    - traffic_related_pollution_changes
+    - environmental_humidity_fluctuations
+    - reference_analyzer_maintenance
+  note: "These are hypotheses about plausible context, NOT recorded events. Do not create false ground truth."
+source_registry:
+  UCI_360:
+    title: UCI Air Quality dataset
+    url: https://archive.ics.uci.edu/dataset/360/air+quality
+    kind: official_dataset_page
+  DEVITO_2008:
+    title: On field calibration of an electronic nose for benzene estimation in an urban pollution monitoring scenario
+    url: https://www.sciencedirect.com/science/article/pii/S0925400507007691
+    kind: originating_peer_reviewed_paper
+  DEVITO_2009:
+    title: CO, NO2 and NOx urban pollution monitoring with on-field calibrated electronic nose by automatic bayesian regularization
+    url: https://www.sciencedirect.com/science/article/pii/S092540050900673X
+    kind: related_peer_reviewed_paper
+  MOX_REVIEW_2012:
+    title: Metal Oxide Gas Sensors - Sensitivity and Influencing Factors
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3264469/
+    kind: external_scientific_review
+  MOX_TEMPHUM_2022:
+    title: Correction Model for Metal Oxide Sensor Drift Caused by Ambient Temperature and Humidity
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9101743/
+    kind: external_peer_reviewed_paper
+license_note:
+  status: conflicting_statements_on_uci_page
+  statements:
+    - "Machine-readable license section displays CC BY 4.0."
+    - "Dataset description says research-only use and excludes commercial purposes."
+  recommendation: "Confirm redistribution/licensing rights before publishing modified raw records."

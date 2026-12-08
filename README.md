@@ -4,12 +4,13 @@
 
 | Folder | Purpose |
 |---|---|
+| `dataset_checking/` | `fyp_checker` package: screening of the original datasets, review decisions, signal viewer (`1_run_checks.bat`, `2_view_signals.bat`) |
 | [`defect_injection/`](defect_injection/README.md) | `tsdq` package: controlled defect injection, its configs, docs, tests and defect gallery |
 | `baselines/` | Classical (non-LLM) detection baselines |
 | `models/` | LLM-based detection / rating framework |
 | `evaluation/` | Metrics and scoring against injected ground truth |
 | `experiments/`, `notebooks/` | Experiment scripts and exploratory notebooks |
-| `data/`, `results/` | Datasets and run outputs (git-ignored) |
+| `data/`, `results/` | Datasets and run outputs (git-ignored). Original datasets go in `data/original_datasets/` (see its README); the checker reads them there |
 
 ### Quick start (defect injection)
 

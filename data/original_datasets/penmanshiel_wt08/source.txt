@@ -1,0 +1,10 @@
+Dataset: Penmanshiel WT08 Hourly SCADA Time Series Dataset (one wind turbine, UK, hourly, 2016-08-18 to 2019-08-01)
+File: penmanshiel_hourly_wt08.csv (+ README.md and checksums.sha256 from the same record)
+Downloaded from: https://zenodo.org/records/23797057
+DOI: 10.5281/zenodo.23797057
+Version: 1.0.0 (published 30 Oct 2026)
+Download date: 2026-12-06
+Downloaded by: Wissam
+Licence: CC BY-SA 4.0
+Authors: Alexander Windmann, Philipp Wittenberg, Gianluca Manca, Marcel Dix, Jens U. Brandt, Oliver Niggemann
+Notes: original file, not modified. Checksum verified: yes / no

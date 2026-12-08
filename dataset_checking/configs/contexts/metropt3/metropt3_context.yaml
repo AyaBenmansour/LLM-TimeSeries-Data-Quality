@@ -1,0 +1,180 @@
+schema_version: '1.0'
+dataset_id: metropt3_uci791
+name: 'MetroPT-3: air production unit of an operational metro train'
+dataset_type: real_operational_cyber_physical
+source:
+  official_page: https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+  doi: https://doi.org/10.24432/C5VW3R
+  embedded_document: 'Data Description_Metro.pdf, inside the official uploaded ZIP'
+  introductory_paper: https://doi.org/10.1109/DSAA53316.2021.9564181
+  related_paper: https://doi.org/10.1038/s41597-022-01877-3
+  license: CC_BY_4_0
+  note: 'The related 2022 MetroPT paper also discusses a different, later collection; never import its 2022 event dates into this 2020 MetroPT-3 series.'
+context_provenance:
+  official_description: UCI dataset page and embedded PDF
+  observed_behavior: Verified by running full-data deterministic diagnostics on uploaded CSV
+  external_generalization: General physical interpretation, not confirmed installation-specific events
+scope:
+  location: 'Metro train air production unit, Porto metropolitan railway context, Portugal'
+  machine: 'Air Production Unit (APU) air compressor and pneumatic network'
+  measurement_period_observed: ['2020-02-01 00:00:00', '2020-09-01 03:59:50']
+  measurement_period_publisher: 'February-August 2020'
+  recorded_rows: 1516948
+  recorded_analog_channels: 7
+  recorded_digital_channels: 8
+  nominal_sample_interval_seconds: 10
+  cadence_evidence: 'Observed 9-13 second differences dominate; the original PDF contains contradictory 1 Hz and 0.1 Hz descriptions.'
+  timestamp_timezone: unknown
+  raw_individual_sensor_model: unknown
+  sensor_age: unknown
+  maintenance_calibration_history: unknown_except_published_failure_reports
+  exact_machine_or_train_identifier: unknown
+  manufacturer: unknown
+  data_truth_labels_available: false
+context_notes:
+  - 'The index column increases by 10 on every row; it is not the time axis and is not a missing-value label.'
+  - 'A >60 s timestamp gap is an observed recording interruption; it is NOT automatically proof of missing readings (operational downtime / logging can contribute).'
+  - 'Tiny negative pressure readings near zero may be zero offsets, not evidence of physically negative absolute pressure. Do not hard-cut negative TP2/H1.'
+  - 'Approximate motor currents describe typical operating modes, not hard bounds or fault labels.'
+  - 'Do not assume a constant digital state is a stuck-sensor defect. Some signals are expected to remain stable for long intervals.'
+  - 'Published air-leak intervals label process events; they do not label every sensor sample as corrupted.'
+channels:
+  TP2:
+    kind: analog
+    unit: bar
+    meaning: 'Pressure on the compressor'
+    context: 'Near-zero readings can occur when the compressor is not under load; large rises may accompany loaded operation.'
+    source: official_description
+  TP3:
+    kind: analog
+    unit: bar
+    meaning: 'Pressure at the pneumatic panel'
+    context: 'Should generally track Reservoirs; use observed differences as a review aid rather than an arbitrary physical threshold.'
+    source: official_description
+  H1:
+    kind: analog
+    unit: bar
+    meaning: 'Pressure associated with cyclonic separator/filter discharge'
+    source: official_description
+  DV_pressure:
+    kind: analog
+    unit: bar
+    meaning: 'Pressure differential when dryer towers discharge'
+    context: 'UCI reports near-zero readings when compressor is operating under load; nonzero readings can be normal during unloading or drainage.'
+    source: official_description
+  Reservoirs:
+    kind: analog
+    unit: bar
+    meaning: 'Pressure measured downstream of reservoirs'
+    context: 'Expected to be near TP3, not necessarily identical at every timestamp.'
+    source: official_description
+  Oil_temperature:
+    kind: analog
+    unit: degC
+    meaning: 'Compressor oil temperature'
+    context: 'Heating and cooling depend on operating history. Short transient rises do not prove sensor faults.'
+    source: official_description
+  Motor_current:
+    kind: analog
+    unit: A
+    meaning: 'Current measured on one phase of three-phase compressor motor'
+    context: 'Publisher illustrative modes: about 0 A off; 4 A unloaded; 7 A loaded; 9 A starting. Empirical medians are not exact mode labels.'
+    source: official_description
+  COMP:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Intake valve electrical signal'
+    critical_polarity: 'Active (1) indicates no air intake: compressor off OR offloaded, not simply compressor running.'
+    source: official_description
+  DV_eletric:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Compressor outlet valve electrical signal'
+    critical_polarity: 'Active (1) in loaded operation; inactive (0) in off/offloaded modes.'
+    note: 'Column spelling is DV_eletric in the official CSV.'
+    source: official_description
+  Towers:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Which air-drying tower is active'
+    critical_polarity: '0 means tower one in operation; 1 means tower two in operation.'
+    source: official_description
+  MPG:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Electrical signal controlling loading when APU pressure drops below nominal operating threshold'
+    threshold_publisher: '8.2 bar nominal switching description; hysteresis/delay not documented'
+    source: official_description
+  LPS:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Low-pressure detector signal'
+    threshold_publisher: '7 bar nominal description; not sufficient for pointwise consistency due to unspecified delay/hysteresis'
+    source: official_description
+  Pressure_switch:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Detects dryer tower discharge'
+    source: official_description
+  Oil_level:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Low-oil-level switch described as active if oil is below expected value'
+    caution: 'The polarity and baseline state should be verified on this exact installation before treating it as a fault label.'
+    source: official_description
+  Caudal_impulses:
+    kind: binary
+    unit: '0/1'
+    meaning: 'Air-flow pulse counter/signal'
+    caution: 'Observed values are binary. Do not treat this field as a monotonic cumulative meter reading.'
+    source: official_description
+contextual_relationships:
+  - id: panel_reservoir_pressure_agreement
+    channels: [TP3, Reservoirs]
+    type: empirical_and_documented
+    expectation: 'Similar pressures, with small differences; do not demand exact equality.'
+    use: supportive_review_only
+  - id: compressor_operating_mode
+    channels: [COMP, DV_eletric, Motor_current, TP2]
+    type: official_semantic_relationship
+    expectation: 'Correlated valve, motor, and pressure modes with transition lag; COMP=1 must not be decoded as running.'
+    use: contextual_review_only
+  - id: tower_drainage
+    channels: [Towers, Pressure_switch, DV_pressure, H1]
+    type: official_semantic_relationship
+    expectation: 'Dryer-tower switching can create legitimate pressure transients.'
+    use: contextual_review_only
+  - id: low_pressure_control
+    channels: [LPS, MPG, TP3, Reservoirs]
+    type: official_semantic_relationship
+    expectation: 'Below-threshold signals and loading control may respond to lower pressure but thresholds and hysteresis are not fully specified.'
+    use: contextual_review_only
+  - id: thermal_response
+    channels: [Oil_temperature, Motor_current, COMP]
+    type: inferred_general_physics
+    expectation: 'Oil temperature depends on previous operating load, not only instantaneous motor current.'
+    use: hypothesis_only
+screening_policy:
+  output_labels_are: candidates_not_ground_truth
+  do_not_cut_for:
+    - individual_analog_outlier_without_external_evidence
+    - operational_transitions
+    - pressure_near_zero_slightly_negative
+    - constant_digital_state
+    - timestamp_gap_alone_as_confirmed_missing_value
+    - published_air_leak_as_sensor_defect
+  mark_for_review:
+    - long_identical_all_7_analog_readings
+    - timestamp_gaps_longer_than_60_seconds
+    - unusual_panel_vs_reservoir_pressure_disagreement
+  default_reference_policy: 'Exclude analogue-freeze review holds and reserve published air-leak intervals separately; retain a structural-only candidate segment list for audit.'
+  segment_minimum_length: 'Do not globally reject short segments. Set a minimum per injection family/window.'
+label_leakage_policy:
+  reviewer_metadata_has_failure_timestamps: true
+  llm_static_metadata_has_failure_timestamps: false
+  leave_original_file_unchanged: true
+sources:
+  uci: https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+  dataset_doi: https://doi.org/10.24432/C5VW3R
+  dsaa2021: https://doi.org/10.1109/DSAA53316.2021.9564181
+  scientific_data2022: https://doi.org/10.1038/s41597-022-01877-3

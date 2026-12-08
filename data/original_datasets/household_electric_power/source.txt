@@ -1,0 +1,10 @@
+Dataset: UCI Individual Household Electric Power Consumption (one house near Paris, 1 minute, Dec 2006 to Nov 2010)
+File: individual+household+electric+power+consumption.zip (contains household_power_consumption.txt)
+Downloaded from: https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+DOI: 10.24432/C58K54
+Download date: 2026-12-06
+Downloaded by: Wissam
+Licence: CC BY 4.0
+Creators: Georges Hebrail, Alice Berard
+Citation: Hebrail, G. and Berard, A. (2006). Individual Household Electric Power Consumption [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54
+Notes: original zip, not unzipped, not modified. Missing values are written "?" in the file

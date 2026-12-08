@@ -1,0 +1,84 @@
+# Screening configuration — ETTh1. Versioned: any change => bump config_version (hash recorded per run).
+# Threshold provenance: "context" = etth1_context.yaml threshold_policy (prior audited pilot);
+# "heuristic" = generic documented screening parameter, NOT a physical limit.
+dataset: etth1
+config_version: etth1-screen-0.2.0
+inputs:
+  - job: full
+    path: etth1/data/ETTh1.csv
+    role: reference_candidate
+time:
+  nominal_interval_s: 3600          # context time_axis.expected_interval_seconds
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600             # any missing hour is a true recording gap
+discrete_states: {}
+constant_run:                       # per-channel exact persistence (review only; units undocumented)
+  channels: ["@continuous"]
+  min_points: 24                    # heuristic
+  category: uncertain_requires_review
+  action: review
+rules:
+  - type: joint_constant            # context: all_channels_exact_repeat_min_hours: 6
+    name: all7_exact_freeze
+    channels: ["@all"]
+    channel_label: <all 7>
+    min_points: 6
+    category: suspected_measurement_defect
+    evidence_level: deterministic_observation
+    action: hold
+    margin_points: 3                # context: temporal_margin_hours: 3
+    rationale: All seven channels bitwise identical over consecutive hours; probable logging/preprocessing artifact (cause undocumented).
+  - type: calendar_day_repeat       # "repeated calendar-day patterns"
+    name: calendar_day_copy_of_previous_day
+    channels: ["@all"]
+    category: suspected_measurement_defect
+    action: hold
+    margin_points: 3
+    rationale: A full 24-h day identical to the previous day across all channels (copy/padding artifact candidate).
+  - type: condition                 # context: six_loads_simultaneously_zero_min_hours: 12
+    name: six_loads_simultaneously_zero
+    expr: "HUFL == 0 and HULL == 0 and MUFL == 0 and MULL == 0 and LUFL == 0 and LULL == 0"
+    requires: [HUFL, HULL, MUFL, MULL, LUFL, LULL]
+    apply_to: [HUFL, HULL, MUFL, MULL, LUFL, LULL]
+    channel_label: <six loads>
+    min_points: 12
+    category: uncertain_requires_review
+    evidence_level: deterministic_observation
+    action: hold
+    margin_points: 3
+    rationale: Cannot distinguish real outage/shutdown from missingness coding; OT stays eligible (context review_policy).
+  - type: joint_constant            # context: both_lower_loads_constant_min_hours: 72
+    name: lower_load_pair_constant
+    channels: [LUFL, LULL]
+    channel_label: <LUFL+LULL>
+    min_points: 72
+    category: suspected_measurement_defect
+    action: hold
+    margin_points: 3
+    rationale: Joint stale-value suspicion for the two lower-load channels while others vary.
+statistical:
+  channels: ["@continuous"]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 8}
+  sudden_change: {k: 10}
+  local_outlier: {window: 25, k: 6, floor: {OT: 1.0}}   # context ot_exploratory_* parameters
+  level_shift: {window: 168, k: 6}
+  variance_change: {window: 168, ratio: 4}
+  low_variability: {window: 24, fraction: 0.05}
+calibration:
+  source_job: full
+  partition: {type: chronological_fraction, fraction: 0.5}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 24                    # context minimum_reference_points
+  multivariate_sets:
+    all7: ["@all"]
+    six_loads: [HUFL, HULL, MUFL, MULL, LUFL, LULL]
+review_queue:
+  dataset_questions:
+    - id: etth1_units_and_sign_conventions
+      question: Load units and sign convention are undocumented (negative loads observed). Confirm before any value-based rule or scaling-defect injection.
+      evidence: Dataset authors / original data owner.
+    - id: etth1_31st_day_origin
+      question: Are the frozen 31st calendar days padding produced by preprocessing? (Answer decides whether these holds become verified defects.)
+      evidence: Dataset authors.

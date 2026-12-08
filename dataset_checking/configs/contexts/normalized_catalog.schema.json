@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FYP normalized contexts catalog v2",
+  "description": "Structural index derived from the nine hash-pinned audited context packages. Not a scientific source; no physical limits are encoded here.",
+  "type": "object",
+  "required": ["schema_version", "datasets", "non_guarantee"],
+  "properties": {
+    "schema_version": {"const": "tsdq-normalized-context-2"},
+    "non_guarantee": {"type": "string", "minLength": 10},
+    "datasets": {
+      "type": "object",
+      "minProperties": 9,
+      "maxProperties": 9,
+      "propertyNames": {"enum": ["air_quality", "batadal", "bdg2", "etth1", "household_electric_power",
+                                  "metropt3", "penmanshiel_wt08", "smart_factory_iot", "tennessee_eastman_process"]},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "dataset_id", "context_sha256", "llm_static_sha256", "context_source_path",
+                     "llm_source_path", "cadence_seconds", "time_column", "time_format", "timezone",
+                     "sensors", "scope_note", "format", "group_columns", "parsing_notes"],
+        "properties": {
+          "key": {"type": "string", "minLength": 1},
+          "dataset_id": {"type": "string", "minLength": 1},
+          "context_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "llm_static_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "context_source_path": {"type": "string", "minLength": 1},
+          "llm_source_path": {"type": "string", "pattern": "llm_static_context_NO_LABELS\\.yaml$"},
+          "cadence_seconds": {"type": ["number", "null"], "exclusiveMinimum": 0},
+          "time_column": {"type": ["string", "null"]},
+          "time_format": {"type": ["string", "null"]},
+          "timezone": {"type": ["string", "null"]},
+          "scope_note": {"type": "string"},
+          "format": {"enum": ["wide", "long"]},
+          "group_columns": {"type": "array", "items": {"type": "string"}},
+          "parsing_notes": {"type": "array", "items": {"type": "string"}},
+          "sensors": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "kind", "role", "unit", "description", "source", "sample_and_hold_minutes", "group"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "kind": {"enum": ["continuous", "binary", "circular", "text", "vector3"]},
+                "role": {"enum": ["measurement", "reference_analyzer", "mox_sensor_response", "environmental_covariate",
+                                  "digital_signal", "actuator_status", "hourly_mean", "hourly_derived_statistic",
+                                  "building_meter", "control_variable", "sampled_analyzer", "context_state"]},
+                "unit": {"type": ["string", "null"]},
+                "description": {"type": ["string", "null"]},
+                "source": {"type": ["string", "null"]},
+                "sample_and_hold_minutes": {"type": ["number", "null"], "exclusiveMinimum": 0},
+                "group": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

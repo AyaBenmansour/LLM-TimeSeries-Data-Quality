@@ -1,0 +1,426 @@
+{
+ "n_cases": 2485,
+ "n_queue_items": 2431,
+ "n_queue_cases": 2438,
+ "n_collection_cases": 47,
+ "disposition_counts": {
+  "documented_process_event": 1884,
+  "plausible_normal_operation": 344,
+  "uncertain_requires_human_review": 189,
+  "probable_measurement_defect": 42,
+  "structurally_invalid": 25,
+  "confirmed_measurement_defect": 1
+ },
+ "disposition_by_dataset": {
+  "air_quality": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 0,
+   "plausible_normal_operation": 16,
+   "probable_measurement_defect": 0,
+   "structurally_invalid": 1,
+   "uncertain_requires_human_review": 10
+  },
+  "batadal": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 36,
+   "plausible_normal_operation": 30,
+   "probable_measurement_defect": 0,
+   "structurally_invalid": 0,
+   "uncertain_requires_human_review": 21
+  },
+  "bdg2": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 0,
+   "plausible_normal_operation": 17,
+   "probable_measurement_defect": 10,
+   "structurally_invalid": 1,
+   "uncertain_requires_human_review": 43
+  },
+  "etth1": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 0,
+   "plausible_normal_operation": 16,
+   "probable_measurement_defect": 18,
+   "structurally_invalid": 0,
+   "uncertain_requires_human_review": 15
+  },
+  "household_electric_power": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 0,
+   "plausible_normal_operation": 43,
+   "probable_measurement_defect": 5,
+   "structurally_invalid": 0,
+   "uncertain_requires_human_review": 8
+  },
+  "metropt3": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 4,
+   "plausible_normal_operation": 9,
+   "probable_measurement_defect": 9,
+   "structurally_invalid": 1,
+   "uncertain_requires_human_review": 24
+  },
+  "penmanshiel_wt08": {
+   "confirmed_measurement_defect": 1,
+   "documented_process_event": 0,
+   "plausible_normal_operation": 82,
+   "probable_measurement_defect": 0,
+   "structurally_invalid": 15,
+   "uncertain_requires_human_review": 46
+  },
+  "smart_factory_iot": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 2,
+   "plausible_normal_operation": 5,
+   "probable_measurement_defect": 0,
+   "structurally_invalid": 7,
+   "uncertain_requires_human_review": 12
+  },
+  "tennessee_eastman_process": {
+   "confirmed_measurement_defect": 0,
+   "documented_process_event": 1842,
+   "plausible_normal_operation": 126,
+   "probable_measurement_defect": 0,
+   "structurally_invalid": 0,
+   "uncertain_requires_human_review": 10
+  }
+ },
+ "confidence_counts": {
+  "high": 2019,
+  "medium": 305,
+  "low": 161
+ },
+ "human_decision_cases": 57,
+ "segments_by_status": [
+  {
+   "interval_type": "multivariate_aligned",
+   "status": "excluded",
+   "n": 23,
+   "points": 70834
+  },
+  {
+   "interval_type": "multivariate_aligned",
+   "status": "provisional_reference",
+   "n": 1054,
+   "points": 5239926
+  },
+  {
+   "interval_type": "multivariate_aligned",
+   "status": "qualified_reference",
+   "n": 681,
+   "points": 476660
+  },
+  {
+   "interval_type": "per_channel",
+   "status": "excluded",
+   "n": 486757,
+   "points": 46394012
+  },
+  {
+   "interval_type": "per_channel",
+   "status": "provisional_reference",
+   "n": 622362,
+   "points": 92731744
+  },
+  {
+   "interval_type": "per_channel",
+   "status": "qualified_reference",
+   "n": 50254,
+   "points": 43165696
+  },
+  {
+   "interval_type": "per_channel",
+   "status": "requires_human_approval",
+   "n": 52628,
+   "points": 39885109
+  }
+ ],
+ "segments_by_dataset_status": [
+  {
+   "dataset": "air_quality",
+   "job": "full",
+   "status": "provisional_reference",
+   "n": 249,
+   "points": 89000,
+   "median_len": 213.0
+  },
+  {
+   "dataset": "batadal",
+   "job": "train1_attack_free",
+   "status": "provisional_reference",
+   "n": 13,
+   "points": 113893,
+   "median_len": 8761.0
+  },
+  {
+   "dataset": "batadal",
+   "job": "train1_attack_free",
+   "status": "qualified_reference",
+   "n": 30,
+   "points": 262830,
+   "median_len": 8761.0
+  },
+  {
+   "dataset": "bdg2",
+   "job": "raw_electricity_pilot15",
+   "status": "requires_human_approval",
+   "n": 56,
+   "points": 262932,
+   "median_len": 1730.0
+  },
+  {
+   "dataset": "bdg2",
+   "job": "raw_fleet_all_types",
+   "status": "provisional_reference",
+   "n": 581,
+   "points": 1588628,
+   "median_len": 934.0
+  },
+  {
+   "dataset": "bdg2",
+   "job": "raw_fleet_all_types",
+   "status": "requires_human_approval",
+   "n": 52572,
+   "points": 39622177,
+   "median_len": 155.0
+  },
+  {
+   "dataset": "etth1",
+   "job": "full",
+   "status": "provisional_reference",
+   "n": 113,
+   "points": 118322,
+   "median_len": 1263.0
+  },
+  {
+   "dataset": "household_electric_power",
+   "job": "full",
+   "status": "provisional_reference",
+   "n": 261,
+   "points": 7874874,
+   "median_len": 29871.0
+  },
+  {
+   "dataset": "household_electric_power",
+   "job": "full",
+   "status": "qualified_reference",
+   "n": 229,
+   "points": 6467006,
+   "median_len": 26974.0
+  },
+  {
+   "dataset": "metropt3",
+   "job": "full",
+   "status": "provisional_reference",
+   "n": 4350,
+   "points": 21932999,
+   "median_len": 3240.0
+  },
+  {
+   "dataset": "penmanshiel_wt08",
+   "job": "hourly_parquet",
+   "status": "excluded",
+   "n": 13,
+   "points": 59,
+   "median_len": 4.0
+  },
+  {
+   "dataset": "penmanshiel_wt08",
+   "job": "hourly_parquet",
+   "status": "provisional_reference",
+   "n": 1025,
+   "points": 1673542,
+   "median_len": 681.0
+  },
+  {
+   "dataset": "smart_factory_iot",
+   "job": "cleaned_full",
+   "status": "provisional_reference",
+   "n": 613585,
+   "points": 58477440,
+   "median_len": 49.0
+  },
+  {
+   "dataset": "smart_factory_iot",
+   "job": "five_pairs",
+   "status": "provisional_reference",
+   "n": 1180,
+   "points": 68906,
+   "median_len": 48.0
+  },
+  {
+   "dataset": "smart_factory_iot",
+   "job": "issues_full",
+   "status": "excluded",
+   "n": 486744,
+   "points": 46393953,
+   "median_len": 49.0
+  },
+  {
+   "dataset": "tennessee_eastman_process",
+   "job": "fault_free_testing",
+   "status": "provisional_reference",
+   "n": 634,
+   "points": 608640,
+   "median_len": 960.0
+  },
+  {
+   "dataset": "tennessee_eastman_process",
+   "job": "fault_free_testing",
+   "status": "qualified_reference",
+   "n": 24866,
+   "points": 23871360,
+   "median_len": 960.0
+  },
+  {
+   "dataset": "tennessee_eastman_process",
+   "job": "fault_free_training",
+   "status": "provisional_reference",
+   "n": 371,
+   "points": 185500,
+   "median_len": 500.0
+  },
+  {
+   "dataset": "tennessee_eastman_process",
+   "job": "fault_free_training",
+   "status": "qualified_reference",
+   "n": 25129,
+   "points": 12564500,
+   "median_len": 500.0
+  }
+ ],
+ "accounting_identity_ok": true,
+ "accounting_rows": 1092604,
+ "accounting_by_dataset": {
+  "air_quality": {
+   "n_original": 121641,
+   "phase3_invalid": 16701,
+   "phase3_held": 0,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 15940,
+   "phase3_retained": 89000,
+   "phase4_qualified": 0,
+   "phase4_provisional": 89000,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "batadal": {
+   "n_original": 646161,
+   "phase3_invalid": 0,
+   "phase3_held": 0,
+   "phase3_reserved_event": 38657,
+   "phase3_not_reference_split": 230781,
+   "phase3_short_excluded": 0,
+   "phase3_retained": 376723,
+   "phase4_qualified": 262830,
+   "phase4_provisional": 113893,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "bdg2": {
+   "n_original": 263160,
+   "phase3_invalid": 57,
+   "phase3_held": 171,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 0,
+   "phase3_retained": 262932,
+   "phase4_qualified": 0,
+   "phase4_provisional": 0,
+   "phase4_requires_approval": 262932,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "etth1": {
+   "n_original": 121940,
+   "phase3_invalid": 0,
+   "phase3_held": 3618,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 0,
+   "phase3_retained": 118322,
+   "phase4_qualified": 0,
+   "phase4_provisional": 118322,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "household_electric_power": {
+   "n_original": 14526813,
+   "phase3_invalid": 181853,
+   "phase3_held": 2870,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 210,
+   "phase3_retained": 14341880,
+   "phase4_qualified": 6467006,
+   "phase4_provisional": 7874874,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "metropt3": {
+   "n_original": 22754220,
+   "phase3_invalid": 0,
+   "phase3_held": 352975,
+   "phase3_reserved_event": 448928,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 19245,
+   "phase3_retained": 21933072,
+   "phase4_qualified": 0,
+   "phase4_provisional": 21932999,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 73
+  },
+  "penmanshiel_wt08": {
+   "n_original": 1681355,
+   "phase3_invalid": 0,
+   "phase3_held": 5250,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 0,
+   "phase3_short_excluded": 2401,
+   "phase3_retained": 1673704,
+   "phase4_qualified": 0,
+   "phase4_provisional": 1673542,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 59,
+   "phase4_removed_by_exclusion": 103
+  },
+  "smart_factory_iot": {
+   "n_original": 140441,
+   "phase3_invalid": 0,
+   "phase3_held": 0,
+   "phase3_reserved_event": 0,
+   "phase3_not_reference_split": 68289,
+   "phase3_short_excluded": 3246,
+   "phase3_retained": 68906,
+   "phase4_qualified": 0,
+   "phase4_provisional": 68906,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  },
+  "tennessee_eastman_process": {
+   "n_original": 797160000,
+   "phase3_invalid": 0,
+   "phase3_held": 15330000,
+   "phase3_reserved_event": 653820000,
+   "phase3_not_reference_split": 90780000,
+   "phase3_short_excluded": 0,
+   "phase3_retained": 37230000,
+   "phase4_qualified": 36435860,
+   "phase4_provisional": 794140,
+   "phase4_requires_approval": 0,
+   "phase4_excluded_short_after_cut": 0,
+   "phase4_removed_by_exclusion": 0
+  }
+ },
+ "registry_rows": {
+  "documented": 58,
+  "phase4_inferred": 28
+ }
+}

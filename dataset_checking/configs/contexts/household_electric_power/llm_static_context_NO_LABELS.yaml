@@ -1,0 +1,90 @@
+schema_version: '1.0'
+dataset_id: uci_household_235
+purpose: static_context_for_llm_evaluation_without_labels
+source: https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+context:
+  system: Minute-level electrical measurements from a single household in Sceaux, France (2006-2010).
+  recorded_phenomenon: Household power, voltage, current, and energy use of three appliance groups.
+  nominal_sampling_interval_seconds: 60
+  timestamp_timezone: unknown; not established by source documentation
+  channels:
+    Global_active_power:
+      description: Minute-averaged household active power
+      unit_as_documented: kW
+      source_id: UCI235
+    Global_reactive_power:
+      description: Minute-averaged household reactive power
+      unit_as_documented: kilowatt (kW)
+      source_id: UCI235
+      unit_caution: UCI says kW for reactive power; conventionally reactive power is expressed in kVAr.
+        No unit conversion is assumed.
+    Voltage:
+      description: Minute-averaged supply voltage
+      unit_as_documented: V
+      source_id: UCI235
+    Global_intensity:
+      description: Minute-averaged household current intensity
+      unit_as_documented: A
+      source_id: UCI235
+    Sub_metering_1:
+      description: 'Active energy attributed to kitchen group: primarily dishwasher, oven, microwave;
+        hot plates gas-powered'
+      unit_as_documented: Wh within each minute
+      source_id: UCI235
+    Sub_metering_2:
+      description: Active energy in laundry group including washing machine, tumble dryer, refrigerator,
+        and light
+      unit_as_documented: Wh within each minute
+      source_id: UCI235
+    Sub_metering_3:
+      description: Active energy attributed to electric water heater and air conditioner
+      unit_as_documented: Wh within each minute
+      source_id: UCI235
+  documented_relationships:
+  - expression: Global_active_power * 1000 / 60 - Sub_metering_1 - Sub_metering_2 - Sub_metering_3
+    interpretation: Estimated household energy consumed outside the three submeters, in Wh per minute.
+    caution: This is a documented derived quantity, not an exact independent defect detector; synchronized
+      means and rounding introduce deviations.
+    source_id: UCI235
+  domain_background:
+  - statement: An appliance switching on or off can produce a legitimate abrupt change in aggregate electrical
+      demand.
+    applicability: general_technical_context_not_a_timestamped_event
+    source_id: NILM_SURVEY
+  - statement: Nominal 230 V low-voltage context in metropolitan France must not be used as an absolute
+      single-minute sensor correctness threshold.
+    applicability: regional_technical_context_not_verified_for_exact_household
+    source_id: FR_ELECTRICITY_2007
+  known_unknowns:
+  - sensor_device_manufacturer_and_model
+  - meter_installation_date_and_age
+  - sensor_calibration_record
+  - meter_channel_synchronization
+  - whether_hour_is_in_UTC_or_civil_time_and_dst_policy
+  - resident_occupancy_schedule
+  - timestamped_real_appliance_events
+  - timestamped_grid_outages_and_maintenance
+  - confirmed_true_anomaly_labels
+  timestamped_verified_events_available: false
+  sources:
+    UCI235:
+      title: Individual Household Electric Power Consumption — UCI Machine Learning Repository
+      url: https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption
+      relevance: exact_dataset
+    UCI_DOI:
+      title: Hebrail & Berard dataset citation, DOI 10.24432/C58K54
+      url: https://doi.org/10.24432/C58K54
+      relevance: exact_dataset
+    FR_ELECTRICITY_2007:
+      title: 'France: Arrêté du 24 décembre 2007 — electricity distribution voltage-quality provisions'
+      url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000017755016/
+      relevance: general_domain_historical_not_measurement_truth
+    NILM_SURVEY:
+      title: 'Non-Intrusive Load Monitoring Approaches for Disaggregated Energy Sensing: A Survey'
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3571813/
+      relevance: general_domain_not_specific_household
+  limitations:
+  - Documentation identifies appliance groups but not time-indexed appliance activations.
+  - No sensor make/model, age, calibration or independently confirmed anomalies are available.
+  - This file intentionally omits screening flags, suspicious intervals, provisional defect labels, and
+    reviewer decisions.

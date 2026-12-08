@@ -1,0 +1,122 @@
+schema_version: '1.0'
+dataset_id: etth1
+name: Electricity Transformer Temperature - hourly transformer 1
+context_status: source_backed_with_unknowns
+provenance:
+  uploaded_file_sha256: f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066
+  verified_official_git_blob_sha1: a52c4925778c07c1ef1a2cf6fd01594919717d9e
+  exact_match_to_official_git_blob: true
+  original_data_file: https://github.com/zhouhaoyi/ETDataset/blob/main/ETT-small/ETTh1.csv
+  primary_readme: https://github.com/zhouhaoyi/ETDataset/blob/main/README.md
+  originating_paper: https://arxiv.org/abs/2012.07436
+  repository_license: https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE
+  license_label: CC BY-ND 4.0
+  redistribution_caution: Do not distribute modified versions of raw ETTh1 under the repository license without permission or other appropriate legal basis.
+collection:
+  scenario: Transformer load and oil-temperature monitoring; collected for long-sequence forecasting
+  region: China; two regions of one province for ETT-small (precise ETTh1 site undisclosed)
+  transformer_identifier: h1 / transformer 1 in ETT-small
+  site_identifier: not_published
+  transformer_type_or_rating: not_published
+  instrument_manufacturer_model: not_published
+  instrument_age: not_published
+  sensor_calibration: not_published
+  process_maintenance_log: not_published
+  known_outage_log: not_published
+  original_31st_day_processing: not_published
+  evidence: [S1,S2]
+time_axis:
+  column: date
+  format: '%Y-%m-%d %H:%M:%S'
+  naive_local_or_utc: unspecified
+  timezone: unknown
+  expected_interval_seconds: 3600
+  first_observed_timestamp: '2016-07-01 00:00:00'
+  last_observed_timestamp: '2018-06-26 19:00:00'
+  row_count: 17420
+  observations_are_regular: true
+  provenance: [S1,S3]
+channels:
+  HUFL: {meaning: High Useful Load, unit: undocumented, category: load, evidence: [S1]}
+  HULL: {meaning: High Useless Load, unit: undocumented, category: load, evidence: [S1]}
+  MUFL: {meaning: Middle Useful Load, unit: undocumented, category: load, evidence: [S1]}
+  MULL: {meaning: Middle Useless Load, unit: undocumented, category: load, evidence: [S1]}
+  LUFL: {meaning: Low Useful Load, unit: undocumented, category: load, evidence: [S1]}
+  LULL: {meaning: Low Useless Load, unit: undocumented, category: load, evidence: [S1]}
+  OT:
+    meaning: Oil Temperature (forecast target)
+    unit: not_explicitly_stated_in_official_readme
+    likely_unit: Celsius (not independently confirmed)
+    category: transformer_thermal_state
+    evidence: [S1,S2]
+expected_behavior:
+  load_patterns:
+    description: Daily (24-hour) and weekly (7-day) periodic patterns reported by dataset authors.
+    evidence: [S1]
+    implication: Do not mark abrupt or negative load values as defects without validated units, conventions, and operating context.
+  oil_temperature:
+    description: Thermal state is related to loading, losses, ambient temperature and cooling response; not necessarily synchronized instantaneously with load changes.
+    context_specificity: general_transformer_physics_not_measured_site_model
+    evidence: [S1,S4]
+    implication: A fixed no-lag relation or hardcoded temperature limit is not justified without sensor and equipment specifications.
+  cross_channel_relations:
+    description: The six loads and oil temperature are related through transformer operation, but exact algebraic identities are not documented.
+    no_assumed_identity: true
+    no_unverified_summation_rule: true
+  negative_load_values:
+    known_in_uploaded_file: true
+    physical_interpretation: unresolved_without_units_and_sign_conventions
+    default_action: report_not_auto_exclude
+  zero_load_values:
+    known_in_uploaded_file: true
+    interpretation: May arise from outage, equipment state, placeholder coding, preprocessing, or true low demand; do not assume.
+    default_action: flag_prolonged_simultaneous_zero_periods_for_review
+contextual_events:
+  documented_timestamped_events: []
+  label_policy: No confirmed outage, repair or anomaly timestamps in original README or published file; do not invent event labels.
+  candidate_ledger: outputs/candidate_flags.csv
+  verified_ground_truth_for_real_defects: unavailable
+threshold_policy:
+  screening_is_deterministic: true
+  always_record_parameters: true
+  threshold_values_are_heuristic_not_ground_truth: true
+  all_channels_exact_repeat_min_hours: 6
+  six_loads_simultaneously_zero_min_hours: 12
+  both_lower_loads_constant_min_hours: 72
+  temporal_margin_hours: 3
+  minimum_reference_points: 24
+  ot_exploratory_rolling_window_hours: 25
+  ot_exploratory_scaled_mad_multiplier: 6.0
+  ot_exploratory_absolute_difference_floor: 1.0
+  statistical_violations_are_review_only: true
+review_policy:
+  suspicious_segments: provisional_hold_not_confirmed_defect
+  review_outcomes: [probable_data_quality_issue, legitimate_process_event, real_process_anomaly, uncertain]
+  unknown_cases: exclude_provisionally_from_default_injection_reference
+  multivariate_reference: intersection_of_eligible_intervals_for_all_participating_channels
+  final_labels_require_independent_review: true
+  no_source_for_timestamp_specific_process_event: true
+llm_information_policy:
+  usable_at_inference: sensor_names_and_documented_meanings; operating_background; sampling_interval; vetted_general_physics
+  kept_out_of_llm_input: flagged_intervals; candidate_labels; true_synthetic_injection_labels; quality_screening_decisions
+sources:
+  S1:
+    title: Original ETDataset README
+    url: https://github.com/zhouhaoyi/ETDataset/blob/main/README.md
+    authority: dataset_author
+  S2:
+    title: Informer - Beyond Efficient Transformer for Long Sequence Time-Series Forecasting (AAAI 2021)
+    url: https://arxiv.org/abs/2012.07436
+    authority: originating_publication
+  S3:
+    title: Original ETTh1.csv in GitHub
+    url: https://github.com/zhouhaoyi/ETDataset/blob/main/ETT-small/ETTh1.csv
+    authority: original_dataset_file
+  S4:
+    title: IEC 60076-7 transformer loading guide - general thermal context
+    url: https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iec-60076-7-2022-en.html
+    authority: international_standard_background_not_dataset_specific
+  S5:
+    title: Repository license CC BY-ND 4.0
+    url: https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE
+    authority: publisher_licensing

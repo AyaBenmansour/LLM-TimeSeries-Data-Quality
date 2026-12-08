@@ -1,0 +1,19 @@
+{
+  "csv_physical_lines_incl_final_empty": 9473,
+  "csv_header_lines": 1,
+  "csv_data_lines": 9357,
+  "csv_blank_separator_lines": 115,
+  "csv_parsed_records": 9357,
+  "first_timestamp": "2004-03-10 18:00:00",
+  "last_timestamp": "2005-04-04 14:00:00",
+  "hours_first_to_last_inclusive": 9357,
+  "duplicate_timestamps": 0,
+  "all_steps_one_hour": true,
+  "xlsx_rows_after_header": 9357,
+  "xlsx_nonempty_rows_after_header": 9357,
+  "uci_documented_instances": 9358,
+  "nmhc_missing": 0.9023191193758683,
+  "nmhc_last_observed": "2004-05-01 00:00:00",
+  "nmhc_n_observed": 914,
+  "conclusion": "Both files hold 9,357 records forming a complete, gap-free, duplicate-free hourly grid from the first to the last timestamp. A 9,358th record cannot exist inside that span, and no truncated terminal record is present (the CSV ends with blank ';' separator lines). The UCI figure 9,358 equals the CSV data lines + header (9,357 + 1) - most likely a documentation count that includes the header. Treated as a documentation discrepancy; no data are missing."
+}

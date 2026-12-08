@@ -1,0 +1,95 @@
+# Screening configuration — MetroPT-3 (UCI 791). Nominal 10 s with observed 9-13 s jitter.
+dataset: metropt3
+config_version: metropt3-screen-0.2.1
+inputs:
+  - job: full
+    path: metropt3/data/metropt+3+dataset.zip
+    member: MetroPT3(AirCompressor).csv
+    role: reference_candidate
+time:
+  nominal_interval_s: 10
+  interval_tolerance_s: 3           # observed 9-13 s dominate (context cadence_evidence)
+  gap_threshold_s: 60               # context screening_policy: gaps > 60 s split
+constant_run:
+  channels: ["@continuous"]
+  min_points: 360
+  min_duration_s: 7200              # heuristic: single analogue channel bitwise constant for 2 h
+  category: uncertain_requires_review
+  action: review
+rules:
+  - type: joint_constant            # context mark_for_review: long_identical_all_7_analog_readings
+    name: all7_analog_freeze
+    channels: ["@continuous"]
+    channel_label: <7 analogue>
+    min_points: 6
+    min_duration_s: 3600
+    category: suspected_measurement_defect
+    action: hold
+    rationale: All seven analogue channels bitwise identical >= 1 h while digital channels change; stale analogue acquisition candidate.
+  - type: condition                 # context relationship panel_reservoir_pressure_agreement (review only)
+    name: tp3_reservoirs_disagreement_gt_0_05bar
+    expr: "abs(TP3 - Reservoirs) > 0.05"
+    requires: [TP3, Reservoirs]
+    apply_to: [TP3, Reservoirs]
+    channel_label: <TP3 vs Reservoirs>
+    category: uncertain_requires_review
+    action: review
+    rationale: Exploratory 0.05 bar (prior pilot), not a manufacturer limit; transients may differ legitimately.
+  - type: condition                 # context compressor_operating_mode; publisher: COMP=1 => no intake
+    name: intake_valve_and_outlet_valve_both_active
+    expr: "COMP == 1 and DV_eletric == 1"
+    requires: [COMP, DV_eletric]
+    apply_to: [COMP, DV_eletric]
+    channel_label: <COMP=1 & DV_eletric=1>
+    min_points: 30
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: review
+    rationale: Publisher semantics make sustained (>=5 min) simultaneous 'no intake' and 'loaded' contradictory; transition lag undocumented.
+  - type: condition
+    name: loaded_intake_with_motor_off
+    expr: "COMP == 0 and Motor_current < 1"
+    requires: [COMP, Motor_current]
+    apply_to: [COMP, Motor_current]
+    channel_label: <COMP=0 & current<1A>
+    min_points: 30
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: review
+    rationale: Intake active (loaded) while motor current ~0 A (publisher 'off' mode) sustained >= 5 min.
+  - type: condition
+    name: low_pressure_switch_at_high_pressure
+    expr: "LPS == 1 and TP3 > 8.5"
+    requires: [LPS, TP3]
+    apply_to: [LPS]
+    min_points: 30
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: review
+    rationale: LPS documented to activate below 7 bar; sustained activation at > 8.5 bar (1.5 bar margin for hysteresis) is suspicious.
+statistical:
+  channels: ["@continuous"]
+  # TP2, H1, DV_pressure and Motor_current follow the compressor load/unload duty cycle (bimodal); a global
+  # median/MAD test flags whole operating states there (v0.2.0: 1.24 M obs), so it is limited to the three
+  # non-duty-cycle analog channels. Spikes use max(MAD sigma, std) of first differences for the same reason.
+  global_outlier: {k: 10, channels: [Oil_temperature, TP3, Reservoirs]}
+  isolated_spike: {k: 12, diff_scale: max}
+  level_shift: {window: 360, k: 8}
+  variance_change: {window: 360, ratio: 10}
+calibration:                        # documented-event-aware: before the first published air leak
+  source_job: full
+  partition: {type: time_range, start: "2020-02-01 00:00:00", end: "2020-04-10 23:59:59"}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 60                    # 10 min; families set their own minimum later
+  multivariate_sets:
+    analog7: ["@continuous"]
+    all15: ["@all"]
+review_queue:
+  dataset_questions:
+    - id: metropt_cadence_documentation
+      question: The PDF states 1 Hz / 15,169,480 points; the file holds 1,516,948 rows at ~10 s. Accept observed cadence as the reference?
+      evidence: Publisher clarification.
+    - id: metropt_timezone
+      question: Timezone of timestamps and of leak report times is unspecified; is the alignment of leak intervals to the file clock acceptable?
+      evidence: Publisher / operator.

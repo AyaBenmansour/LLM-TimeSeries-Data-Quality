@@ -1,0 +1,37 @@
+# Screening configuration: Smart Factory IoT-enriched event log, COMPLETE collections (figshare 20130794).
+# Both publisher versions are screened file by file with a streaming parser (src/fyp_checker/sf_full.py).
+#   cleaned = "Cleaned Event Log"              -> reference-candidate version, also the calibration partition
+#   issues  = "Data Quality Issues Event Log"  -> publisher's version with quality issues (diagnostics only)
+# Stream kind comes from the publisher's own XES attribute stream:procedure_type (continuous / discrete / binary),
+# with 3-component "[x, y, z]" values detected as vector3 by content. No units or value ranges are applied
+# (FTOnto ontology ranges not yet reviewed).
+dataset: smart_factory_iot
+config_version: smart_factory_full-screen-0.3.0
+collections:
+  cleaned:
+    dir: smart_factory_iot/data/20130794/Cleaned Event Log/Cleaned Event Log
+    zip: smart_factory_iot/data/20130794/Cleaned Event Log.zip
+    role: reference_candidate
+  issues:
+    dir: smart_factory_iot/data/20130794/Data Quality Issues Event Log/Data Quality Issues Event Log
+    zip: smart_factory_iot/data/20130794/Data Quality Issues Event Log.zip
+    role: not_reference_split
+main_process_file: MainProcess.xes
+execution:
+  workers: 8                      # 14 logical cores; leaves headroom; peak RSS per worker < ~1.5 GB (largest file 1.5 GB)
+time:
+  # Hierarchical boundaries: subprocess file (trace) > sub-event > stream. Nothing crosses a sub-event boundary.
+  gap_factor_of_event_median: 5   # prior pilot definition: > 5x the within-event median step of the stream
+  min_intervals_for_gap: 3
+constant_run:                     # same parameters as the reviewed five-pair configuration
+  min_points: 50
+  min_duration_s: 5
+  category: uncertain_requires_review
+  action: review
+binary_allowed: ["0", "1", "true", "false", "True", "False", "0.0", "1.0"]
+statistical:                      # continuous + vector3 axes; frozen per stream type (system|observation|axis)
+  global_outlier: {k: 12}
+  isolated_spike: {k: 12, return_ratio: 0.5, diff_scale: max}
+  calibration_sample_per_type: 2000000   # deterministic every-k-th subsample of the cleaned collection (calibration only)
+segments:
+  min_points: 10

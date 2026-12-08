@@ -1,0 +1,35 @@
+schema_version: '1.0'
+dataset_id: metropt3_uci791
+intended_use: Static, source-backed process context provided alongside time-series windows; no failure
+  dates, flags or classification targets.
+source: https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+equipment: Metro train air-production-unit compressor and pneumatic reservoirs
+nominal_sample_interval_seconds: 10
+timezone: unknown
+analog_channels:
+  TP2: Compressor pressure, bar
+  TP3: Pneumatic panel pressure, bar
+  H1: Cyclonic separator/filter discharge pressure, bar
+  DV_pressure: Dryer-tower discharge differential pressure, bar
+  Reservoirs: Reservoir downstream pressure, bar
+  Oil_temperature: Compressor oil temperature, Celsius
+  Motor_current: Compressor motor current on one phase, A
+digital_channels:
+  COMP: 'Intake valve signal: 1 indicates no intake (off or unloaded), NOT simply ON.'
+  DV_eletric: 'Outlet valve: 1 during loaded compressor operation.'
+  Towers: '0: drying tower one; 1: drying tower two.'
+  MPG: Loading control signal associated with nominal 8.2 bar threshold.
+  LPS: Low pressure switch associated with nominal 7 bar threshold.
+  Pressure_switch: Air-dryer tower discharge detection.
+  Oil_level: Oil-level switch; polarity on this installation not independently validated.
+  Caudal_impulses: Binary air-flow-pulse signal; not necessarily an accumulated count.
+physical_context:
+- Panel and reservoir pressures should generally track one another.
+- Motor current nominal modes are approximately 0 A (off), 4 A (unloaded), 7 A (loaded), and 9 A (startup).
+- Compressor switching, drying tower cycling, pressure release, and motor thermal lag create valid nonstationary
+  behavior.
+- Small negative pressure readings around zero can result from sensor zero offsets.
+limitations:
+- Exact sensor manufacturers, ages, calibration history and timestamp timezone not documented.
+- Sensor-specific hard physiological/physical ranges and switch hysteresis not documented.
+- Context offers explanations, not verified timestamp-level labels.

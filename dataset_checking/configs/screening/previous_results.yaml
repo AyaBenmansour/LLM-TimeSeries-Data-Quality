@@ -1,0 +1,151 @@
+# Headline metrics of the PREVIOUS dataset-specific screening (Phase 3 v0.1 / per-dataset audits), transcribed
+# from the audit documents named in `source`. Used ONLY by `python -m fyp_checker compare` to reconcile the
+# unified checker against earlier work. Values are what those documents state; they were not recomputed here.
+#
+# Metric `current` selectors (evaluated on results/screening/<dataset>/<job>/):
+#   summary: [key, key, ...]          -> value in screening_summary.json
+#   rule: <name>, stat: obs|flags     -> sum of n_observations / number of flags in candidate_flags.csv
+#        (optional channel: <name>, channel_contains: <text>, group_prefix: <text>)
+#   annotation: <file stem>, column: <col>, agg: sum   -> publisher_annotation__<stem>.csv
+#   time_audit: <column>               -> column sum in time_axis_audit.csv
+# `definition_note` records known definitional differences; `match` is decided by exact equality unless
+# `tolerance` (absolute) is given.
+schema: tsdq-previous-results-1
+datasets:
+  household_electric_power:
+    source: Datasets/household_electric_power/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: rows, previous: 2075259, current: {job: full, summary: [n_rows]}}
+      - {id: invalid_or_duplicate_timestamps, previous: 0, current: {job: full, summary: [time_axis, n_duplicate_timestamp_rows]}}
+      - {id: missing_value_rows, previous: 25979, current: {job: full, rule: missing_value_empty, stat: obs}}
+      - {id: missing_value_intervals, previous: 71, current: {job: full, rule: missing_value_empty, stat: flags}}
+      - {id: all7_exact_freeze_minutes, previous: 400, current: {job: full, rule: all7_exact_freeze, stat: obs}}
+      - {id: rest_Wh_below_minus_1_5_rows, previous: 10, current: {job: full, rule: submeter_energy_exceeds_total, stat: obs}}
+      - {id: voltage_gt_253_points, previous: 57, current: {job: full, rule: voltage_above_253V_one_minute, stat: obs}}
+      - {id: voltage_gt_253_intervals, previous: 24, current: {job: full, rule: voltage_above_253V_one_minute, stat: flags}}
+      - id: all7_structural_candidate_points
+        previous: 2048170
+        current: {job: full, summary: [multivariate_sets, "[set] all7", n_eligible_before_min_length]}
+        definition_note: Prior also put 5-record margins around each of the 71 missing intervals (~700 rows); v0.2 margins only the freeze.
+      - id: voltage_local_deviation_points
+        previous: 162
+        current: {job: full, rule: local_outlier, stat: obs, channel: Voltage}
+        definition_note: Prior used a two-pass robust local test on Voltage only; v0.2 uses rolling median/MAD with frozen diff-scale floor on four electrical channels.
+  air_quality:
+    source: Datasets/air_quality/context/CONTEXT_AND_AUDIT.md + air_quality_context.yaml
+    metrics:
+      - {id: rows_after_dropping_blank_records, previous: 9357, current: {job: full, summary: [n_rows]}}
+      - {id: missing_NMHC_GT, previous: 8443, current: {job: full, rule: missing_value_marker, stat: obs, channel: NMHC(GT)}}
+      - {id: missing_C6H6_GT, previous: 366, current: {job: full, rule: missing_value_marker, stat: obs, channel: C6H6(GT)}}
+      - {id: missing_PT08_S1, previous: 366, current: {job: full, rule: missing_value_marker, stat: obs, channel: PT08.S1(CO)}}
+      - id: full_screening_previous
+        previous: null
+        current: {job: full, summary: [flags_by_category, statistical_candidate, flags]}
+        definition_note: No complete previous statistical screening existed for Air Quality (first full run in v0.2).
+  batadal:
+    source: Datasets/batadal/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: rows_train1, previous: 8761, current: {job: train1_attack_free, summary: [n_rows]}}
+      - {id: rows_train2, previous: 4177, current: {job: train2_partially_labeled, summary: [n_rows]}}
+      - {id: rows_test, previous: 2089, current: {job: test, summary: [n_rows]}}
+      - {id: missing_train1, previous: 0, current: {job: train1_attack_free, summary: [missing_cells]}}
+      - {id: duplicate_ts_train1, previous: 0, current: {job: train1_attack_free, summary: [time_axis, n_duplicate_timestamp_rows]}}
+      - {id: negative_flow_train2, previous: 1, current: {job: train2_partially_labeled, rule: negative_flow, stat: obs}}
+      - {id: zero_flow_status_on_test_channel_hours, previous: 6, current: {job: test, rule: zero_flow_while_status_on_V2, stat: obs}}
+      - id: local_spikes_train1
+        previous: 522
+        current: {job: train1_attack_free, rule: isolated_spike, stat: obs}
+        definition_note: Prior counted local spikes over 19 level/pressure channels with its own scale; v0.2 isolated_spike uses frozen train1 diff scale (k=12).
+      - {id: local_spikes_train2, previous: 323, current: {job: train2_partially_labeled, rule: isolated_spike, stat: obs}, definition_note: see train1}
+      - {id: local_spikes_test, previous: 161, current: {job: test, rule: isolated_spike, stat: obs}, definition_note: see train1}
+  tennessee_eastman_process:
+    source: Datasets/tennessee_eastman _process/context/SCREENING_AND_CONTEXT_AUDIT.md
+    metrics:
+      - {id: rows_training, previous: 250000, current: {job: fault_free_training, summary: [n_rows]}}
+      - {id: rows_testing, previous: 480000, current: {job: fault_free_testing, summary: [n_rows]}}
+      - {id: runs_training, previous: 500, current: {job: fault_free_training, summary: [n_groups]}}
+      - {id: runs_testing, previous: 500, current: {job: fault_free_testing, summary: [n_groups]}}
+      - {id: xmeas_37_negative_training, previous: 9280, current: {job: fault_free_training, rule: negative_mole_percent, stat: obs, channel: xmeas_37}}
+      - {id: xmeas_37_negative_testing, previous: 18010, current: {job: fault_free_testing, rule: negative_mole_percent, stat: obs, channel: xmeas_37}}
+      - id: large_change_flags_training
+        previous: 5
+        current: {job: fault_free_training, rule: sudden_change, stat: flags}
+        definition_note: Prior flagged 9 (5+4) changes, all at analyser refresh points and judged non-defects; v0.2 uses k=12 x max(MAD, std) diff scale and finds none.
+      - {id: large_change_flags_testing, previous: 4, current: {job: fault_free_testing, rule: sudden_change, stat: flags}, definition_note: see training}
+  etth1:
+    source: Datasets/etth1/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: frozen_31st_days, previous: 14, current: {job: full, rule: all7_exact_freeze, stat: flags}}
+      - {id: frozen_31st_day_observations, previous: 336, current: {job: full, rule: all7_exact_freeze, stat: obs}}
+      - {id: six_load_zero_hours, previous: 58, current: {job: full, rule: six_loads_simultaneously_zero, stat: obs}}
+      - {id: LUFL_LULL_constant_hours, previous: 141, current: {job: full, rule: lower_load_pair_constant, stat: obs}}
+      - id: OT_statistical_candidates
+        previous: 71
+        current: {job: full, rule: local_outlier, stat: obs, channel: OT}
+        definition_note: Prior used a 25 h / k=6 robust local test on OT; v0.2 uses the configured local test with a 1.0 floor and frozen calibration on the first half.
+  penmanshiel_wt08:
+    source: Datasets/penmanshiel_wt08/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: rows, previous: 25867, current: {job: hourly_parquet, summary: [n_rows]}}
+      - {id: missing_cells, previous: 0, current: {job: hourly_parquet, summary: [missing_cells]}}
+      - {id: full_row_repeat_runs, previous: 13, current: {job: hourly_parquet, rule: full_row_exact_repeat_forward_fill_candidate, stat: flags}}
+      - {id: full_row_repeat_observations, previous: 70, current: {job: hourly_parquet, rule: full_row_exact_repeat_forward_fill_candidate, stat: obs}}
+      - {id: partial_staleness_hours, previous: 19, current: {job: hourly_parquet, rule: partial_multichannel_staleness, stat: obs}}
+      - {id: wind_sensor_disagreement_obs, previous: 32, current: {job: hourly_parquet, rule: wind_sensor_disagreement_gt_2ms, stat: obs}}
+      - {id: low_power_strong_wind_obs, previous: 96, current: {job: hourly_parquet, rule: low_power_in_strong_wind_operating_mode, stat: obs}}
+      - id: scale_shift_transitions
+        previous: 1
+        current: {job: hourly_parquet, rule: value_resolution_regime_change, stat: flags}
+        definition_note: Prior reported a single scale shift; v0.2 finds three switches of an export regime (2018-04-05, 2018-04-21, 2018-05-16) affecting grid voltage (~sqrt 3), gear-oil pressures (~85-100x), drive-train acceleration (~7-10x) and the 1/600 value-resolution signature of all channels.
+      - id: wind_sensor1_min_mean_max_rows
+        previous: 334
+        current: {job: hourly_parquet, rule: min_mean_max_order_linear_channels, stat: obs, channel_contains: "Wind speed Sensor 1"}
+        definition_note: v0.2 checks linear channels only (angular and signed power-factor triples excluded as not interpretable).
+  bdg2:
+    source: Datasets/bdg2/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: missing_measurements, previous: 57, current: {job: raw_electricity_pilot15, rule: missing_value_empty, stat: obs}}
+      - {id: missing_intervals, previous: 28, current: {job: raw_electricity_pilot15, rule: missing_value_empty, stat: flags}}
+      - {id: zero_readings, previous: 2, current: {job: raw_electricity_pilot15, rule: zero_electricity_reading, stat: obs}}
+      - {id: constant_ge12h_observations, previous: 169, current: {job: raw_electricity_pilot15, rule: long_exact_constant, stat: obs}}
+      - id: constant_ge12h_intervals
+        previous: 12
+        current: {job: raw_electricity_pilot15, rule: long_exact_constant, stat: flags}
+        definition_note: Same 169 observations; v0.2 merges two adjacent runs into one interval (11 vs 12).
+      - id: local_deviation_observations
+        previous: 924
+        current: {job: raw_electricity_pilot15, rule: local_outlier, stat: obs}
+        definition_note: Same window/k (49/12) but v0.2 floors the local scale with the frozen first-difference scale.
+  metropt3:
+    source: Datasets/metropt3/context/CONTEXT_AND_AUDIT.md
+    metrics:
+      - {id: rows, previous: 1516948, current: {job: full, summary: [n_rows]}}
+      - {id: missing_or_nonfinite, previous: 0, current: {job: full, summary: [missing_cells]}}
+      - {id: duplicate_timestamps, previous: 0, current: {job: full, summary: [time_axis, n_duplicate_timestamp_rows]}}
+      - {id: gaps_gt_60s, previous: 331, current: {job: full, summary: [time_axis, n_recording_gaps]}}
+      - {id: analog_freeze_intervals, previous: 8, current: {job: full, rule: all7_analog_freeze, stat: flags}}
+      - {id: analog_freeze_rows, previous: 50425, current: {job: full, rule: all7_analog_freeze, stat: obs}}
+      - {id: tp3_reservoirs_disagreement_points, previous: 7, current: {job: full, rule: tp3_reservoirs_disagreement_gt_0_05bar, stat: obs}}
+      - id: default_candidate_reference_points
+        previous: 1436660
+        current: {job: full, summary: [multivariate_sets, "[set] all15", n_eligible_before_min_length]}
+        definition_note: Exactly explained - the event registry treats each published leak end minute as inclusive (end + 59 s), reserving 6+6+0+5 = 17 more rows than the prior exact-minute cut.
+  smart_factory_iot:
+    source: configs/contexts/smart_factory_iot/README.md + smart_factory_context.yaml
+    metrics:
+      - {id: cleaned_only_points_total, previous: 1397, current: {job: five_pairs, annotation: original_vs_cleaned_comparison, column: cleaned_only_points, agg: sum}}
+      - {id: issues_only_points_total, previous: 0, current: {job: five_pairs, annotation: original_vs_cleaned_comparison, column: issues_only_points, agg: sum}}
+      - {id: invalid_timestamps, previous: 0, current: {job: five_pairs, summary: [time_axis, n_invalid_timestamps]}}
+      - {id: duplicate_timestamps, previous: 0, current: {job: five_pairs, summary: [time_axis, n_duplicate_timestamp_rows]}}
+      - id: empty_color_values_SM_1_cleaned
+        previous: 30
+        current: {job: five_pairs, rule: uncatalogued_stream_points, stat: obs, group_prefix: "cleaned::"}
+        definition_note: The 30 empty values belong to 50 SM_1 points without an observation attribute (30 empty + 20 'red'); v0.2 reports all 50 as uncatalogued_stream_points.
+      - id: NaT_tokens
+        previous: 46
+        current: {job: five_pairs, rule: NaT_identifier_token, stat: obs}
+        definition_note: Only 2 'NaT' byte sequences exist in the ten pairs.zip XES files; the prior 46 cannot come from this file set (likely a different sample). Not reproducible here.
+      - id: long_interval_flags_vibration_cleaned
+        previous: 663
+        current: {job: five_pairs, rule: recording_gap, stat: flags, group_prefix: "cleaned::"}
+        definition_note: Prior used >5x the within-event median step per stream x event (12 combinations); v0.2 uses >5x the per-stream median within one subprocess.

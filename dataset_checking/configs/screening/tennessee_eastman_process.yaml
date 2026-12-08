@@ -1,0 +1,471 @@
+# Screening configuration — Tennessee Eastman (Rieth 2017): ALL four partitions (fault-free + faulty, 42 jobs).
+# Each simulationRun is an independent group: nothing (gaps, diffs, rolling windows) crosses runs.
+dataset: tennessee_eastman_process
+config_version: tep-screen-0.3.0
+# Publisher manifest (Harvard Dataverse doi:10.7910/DVN/6C3JR1, version 1.0, released 2017-07-06): MD5 per file,
+# faultNumber 1-20 in Faulty files (0 in FaultFree), simulationRun 1-500, sample 1-500 (training) / 1-960 (testing),
+# 3-minute sampling; 'faults were introduced 1 and 8 hours into the Faulty Training and Faulty Testing datasets'.
+inputs:
+  - job: fault_free_training
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_FaultFree_Training.RData
+    expected_md5: ec126484534331f85001d8c4ebce6d17
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: reference_candidate
+  - job: fault_free_testing
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_FaultFree_Testing.RData
+    expected_md5: 38ad9810fc871026157086ae2c2f0ee9
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: reference_candidate
+  - job: faulty_training_fault01
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 1
+    expected_fault: 1
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 1 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault02
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 2
+    expected_fault: 2
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 2 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault03
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 3
+    expected_fault: 3
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 3 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault04
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 4
+    expected_fault: 4
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 4 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault05
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 5
+    expected_fault: 5
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 5 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault06
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 6
+    expected_fault: 6
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 6 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault07
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 7
+    expected_fault: 7
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 7 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault08
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 8
+    expected_fault: 8
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 8 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault09
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 9
+    expected_fault: 9
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 9 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault10
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 10
+    expected_fault: 10
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 10 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault11
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 11
+    expected_fault: 11
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 11 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault12
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 12
+    expected_fault: 12
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 12 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault13
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 13
+    expected_fault: 13
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 13 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault14
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 14
+    expected_fault: 14
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 14 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault15
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 15
+    expected_fault: 15
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 15 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault16
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 16
+    expected_fault: 16
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 16 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault17
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 17
+    expected_fault: 17
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 17 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault18
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 18
+    expected_fault: 18
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 18 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault19
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 19
+    expected_fault: 19
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 19 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_training_fault20
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Training.RData
+    expected_md5: c5f594d54c47e620ff877feb58407fda
+    fault_filter: 20
+    expected_fault: 20
+    expected_samples_per_run: 500
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 20 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault01
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 1
+    expected_fault: 1
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 1 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault02
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 2
+    expected_fault: 2
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 2 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault03
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 3
+    expected_fault: 3
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 3 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault04
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 4
+    expected_fault: 4
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 4 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault05
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 5
+    expected_fault: 5
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 5 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault06
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 6
+    expected_fault: 6
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 6 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault07
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 7
+    expected_fault: 7
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 7 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault08
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 8
+    expected_fault: 8
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 8 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault09
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 9
+    expected_fault: 9
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 9 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault10
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 10
+    expected_fault: 10
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 10 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault11
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 11
+    expected_fault: 11
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 11 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault12
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 12
+    expected_fault: 12
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 12 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault13
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 13
+    expected_fault: 13
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 13 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault14
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 14
+    expected_fault: 14
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 14 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault15
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 15
+    expected_fault: 15
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 15 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault16
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 16
+    expected_fault: 16
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 16 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault17
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 17
+    expected_fault: 17
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 17 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault18
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 18
+    expected_fault: 18
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 18 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault19
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 19
+    expected_fault: 19
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 19 (documented process disturbance, NOT a measurement-defect label); never a reference.
+  - job: faulty_testing_fault20
+    path: "tennessee_eastman _process/data/dataverse_files.zip"
+    member: TEP_Faulty_Testing.RData
+    expected_md5: 556bdb64c83021bc0c5f92e427753565
+    fault_filter: 20
+    expected_fault: 20
+    expected_samples_per_run: 960
+    expected_runs: 500
+    role: not_reference_split
+    note: Simulated process fault 20 (documented process disturbance, NOT a measurement-defect label); never a reference.
+time:
+  nominal_interval_s: 180           # 3-minute export grid (publisher)
+  interval_tolerance_s: 0
+  gap_threshold_s: 180
+constant_run:
+  channels: ["@continuous"]
+  min_points: 10                    # heuristic: 30 min of identical 3-min values
+  sample_and_hold_multiplier: 3     # analyzers: >= 3 documented update periods (18 / 45 min)
+  category: uncertain_requires_review
+  action: review
+rules:
+  - type: per_channel_condition
+    name: negative_mole_percent
+    channels: ["@role:sampled_analyzer"]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: review
+    rationale: Negative mole % is not physical; tiny values may be simulated analyzer noise (unverified).
+  - type: channel_hold              # context injection_recommendations.held_for_contextual_review
+    name: channel_qualification_hold_xmeas_37
+    channels: [xmeas_37]
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: hold
+    rationale: Prior audit holds xmeas_37 (small negative simulated mole fractions) pending noise-model review.
+statistical:
+  channels: ["@continuous"]
+  global_outlier: {k: 10}
+  # First differences use the frozen TRAINING diff scale. diff_scale: max = max(robust MAD sigma, std):
+  # several channels (e.g. xmeas_1, xmv_3) have heavy-tailed differences (MAD sigma ~5x below std) so a
+  # MAD-only scale flagged ~25 routine control steps per fault-free run (v0.2.0 run, 2026-12-06).
+  sudden_change: {k: 12, diff_scale: max}
+  isolated_spike: {k: 10, diff_scale: max}
+  level_shift: {window: 40, k: 8}
+  variance_change: {window: 40, ratio: 6}
+calibration:                        # context screening_policy.freeze_thresholds: fit on training, apply to testing
+  source_job: fault_free_training
+  partition: {type: whole_job}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 20
+  multivariate_sets:
+    default_measurement_targets: ["@role:measurement", "@role:sampled_analyzer", "!xmeas_37"]
+    all52: ["@all"]
+review_queue:
+  dataset_questions:
+    - id: tep_xmv_role
+      question: xmv_1..11 are control commands (context_only_by_default). Confirm they are excluded as injection targets but kept as context.
+      evidence: Study design decision; teprob.f variable definitions.

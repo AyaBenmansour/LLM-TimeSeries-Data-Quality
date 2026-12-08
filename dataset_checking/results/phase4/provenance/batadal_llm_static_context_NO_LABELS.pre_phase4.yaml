@@ -1,0 +1,443 @@
+dataset_id: BATADAL_C_TOWN
+context_version: 1.0.0
+dataset_name: BATtle of the Attack Detection ALgorithms (BATADAL), C-Town
+origin: simulated SCADA telemetry for a water distribution system based on C-Town
+domain: water distribution, industrial control/SCADA
+observation_times:
+  column: DATETIME
+  format: dd/mm/yy HH
+  observed_interval: 1 hour per record
+  timezone: 'not documented: do not assign geographic timezone or DST'
+  not_to_confuse_with: CTOWN.INP hydraulic/report timestep (15 min) does NOT define dataset sampling
+  evidence:
+  - B1
+  - U2
+  - U1
+network:
+  junctions: 388
+  pipes: 429
+  reservoirs: 1
+  tanks: 7
+  pumps: 11
+  valves_all: 4
+  actuated_recorded_valve: V2
+  five_district_metered_areas: five DMAs described in research; INP uses DMA-specific demand patterns
+  evidence:
+  - U1
+  - B2
+  - B5
+units:
+  L_T1..L_T7: water-level above tank bottom (m)
+  F_PU1..F_PU11: pump flow (L/s)
+  S_PU1..S_PU11: binary actuator status (0 closed/off, 1 open/on)
+  F_V2: actuated valve V2 flow (L/s)
+  S_V2: binary valve status (0 closed, 1 open)
+  P_J*: pressure head at measured junction (m of water), not bar/psi
+  evidence:
+  - B1
+  - B2
+  - U1
+measured_channels:
+  count: 43
+  L_T:
+  - L_T1
+  - L_T2
+  - L_T3
+  - L_T4
+  - L_T5
+  - L_T6
+  - L_T7
+  flow:
+  - F_PU1
+  - F_PU2
+  - F_PU3
+  - F_PU4
+  - F_PU5
+  - F_PU6
+  - F_PU7
+  - F_PU8
+  - F_PU9
+  - F_PU10
+  - F_PU11
+  - F_V2
+  status:
+  - S_PU1
+  - S_PU2
+  - S_PU3
+  - S_PU4
+  - S_PU5
+  - S_PU6
+  - S_PU7
+  - S_PU8
+  - S_PU9
+  - S_PU10
+  - S_PU11
+  - S_V2
+  pressure:
+  - P_J280
+  - P_J269
+  - P_J300
+  - P_J256
+  - P_J289
+  - P_J415
+  - P_J302
+  - P_J306
+  - P_J307
+  - P_J317
+  - P_J14
+  - P_J422
+  extra_nonmeasurement_fields:
+  - DATETIME
+  - ATT_FLAG only in training files
+  evidence:
+  - U2
+  - U1
+tanks_model_limits:
+  T1:
+    elevation_m: 71.5
+    initial_level_m: 3.0
+    min_level_m: 0.0
+    max_level_m: 6.5
+    diameter_m: 31.3
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T2:
+    elevation_m: 65.0
+    initial_level_m: 0.5
+    min_level_m: 0.0
+    max_level_m: 5.9
+    diameter_m: 20.78
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T3:
+    elevation_m: 112.9
+    initial_level_m: 3.0
+    min_level_m: 0.0
+    max_level_m: 6.75
+    diameter_m: 13.73
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T4:
+    elevation_m: 132.5
+    initial_level_m: 2.5
+    min_level_m: 0.0
+    max_level_m: 4.7
+    diameter_m: 11.64
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T5:
+    elevation_m: 105.8
+    initial_level_m: 1.0
+    min_level_m: 0.0
+    max_level_m: 4.5
+    diameter_m: 11.89
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T6:
+    elevation_m: 101.5
+    initial_level_m: 5.2
+    min_level_m: 0.0
+    max_level_m: 5.5
+    diameter_m: 8.33
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+  T7:
+    elevation_m: 102.0
+    initial_level_m: 2.5
+    min_level_m: 0.0
+    max_level_m: 5.0
+    diameter_m: 7.14
+    min_volume_m3: 0.0
+    evidence: U1
+    scope: nominal EPANET model bounds; violation may indicate real process attack rather than data defect
+pumps:
+  PU1:
+    from_junction: J285
+    to_junction: J273
+    head_curve: '8'
+    evidence: U1
+  PU10:
+    from_junction: J307
+    to_junction: J317
+    head_curve: '11'
+    evidence: U1
+  PU11:
+    from_junction: J309
+    to_junction: J323
+    head_curve: '11'
+    evidence: U1
+  PU2:
+    from_junction: J280
+    to_junction: J269
+    head_curve: '8'
+    evidence: U1
+  PU3:
+    from_junction: J276
+    to_junction: J274
+    head_curve: '8'
+    evidence: U1
+  PU4:
+    from_junction: J299
+    to_junction: J292
+    head_curve: '9'
+    evidence: U1
+  PU5:
+    from_junction: J300
+    to_junction: J256
+    head_curve: '9'
+    evidence: U1
+  PU6:
+    from_junction: J289
+    to_junction: J415
+    head_curve: '10'
+    evidence: U1
+  PU7:
+    from_junction: J290
+    to_junction: J291
+    head_curve: '10'
+    evidence: U1
+  PU8:
+    from_junction: J301
+    to_junction: J304
+    head_curve: '9'
+    evidence: U1
+  PU9:
+    from_junction: J302
+    to_junction: J306
+    head_curve: '9'
+    evidence: U1
+valves:
+  V1:
+    from_junction: J35
+    to_junction: J88
+    type: PRV
+    setting: 40.0
+    evidence: U1
+  V2:
+    from_junction: J14
+    to_junction: J422
+    type: FCV
+    setting: 200.0
+    evidence: U1
+  V45:
+    from_junction: J253
+    to_junction: J130
+    type: PRV
+    setting: 40.0
+    evidence: U1
+  V47:
+    from_junction: J129
+    to_junction: J169
+    type: PRV
+    setting: 40.0
+    evidence: U1
+controls:
+- actuator: PU1
+  action: OPEN
+  tank: T1
+  direction: BELOW
+  threshold_level_m: 4.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU1
+  action: CLOSED
+  tank: T1
+  direction: ABOVE
+  threshold_level_m: 6.3
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU2
+  action: OPEN
+  tank: T1
+  direction: BELOW
+  threshold_level_m: 1.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU2
+  action: CLOSED
+  tank: T1
+  direction: ABOVE
+  threshold_level_m: 4.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: V2
+  action: OPEN
+  tank: T2
+  direction: BELOW
+  threshold_level_m: 0.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: V2
+  action: CLOSED
+  tank: T2
+  direction: ABOVE
+  threshold_level_m: 5.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU4
+  action: OPEN
+  tank: T3
+  direction: BELOW
+  threshold_level_m: 3.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU4
+  action: CLOSED
+  tank: T3
+  direction: ABOVE
+  threshold_level_m: 5.3
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU5
+  action: OPEN
+  tank: T3
+  direction: BELOW
+  threshold_level_m: 1.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU5
+  action: CLOSED
+  tank: T3
+  direction: ABOVE
+  threshold_level_m: 3.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU6
+  action: OPEN
+  tank: T4
+  direction: BELOW
+  threshold_level_m: 2.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU6
+  action: CLOSED
+  tank: T4
+  direction: ABOVE
+  threshold_level_m: 3.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU7
+  action: OPEN
+  tank: T4
+  direction: BELOW
+  threshold_level_m: 3.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU7
+  action: CLOSED
+  tank: T4
+  direction: ABOVE
+  threshold_level_m: 4.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU8
+  action: OPEN
+  tank: T5
+  direction: BELOW
+  threshold_level_m: 1.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU8
+  action: CLOSED
+  tank: T5
+  direction: ABOVE
+  threshold_level_m: 4.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU10
+  action: OPEN
+  tank: T7
+  direction: BELOW
+  threshold_level_m: 2.5
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU10
+  action: CLOSED
+  tank: T7
+  direction: ABOVE
+  threshold_level_m: 4.8
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU11
+  action: OPEN
+  tank: T7
+  direction: BELOW
+  threshold_level_m: 1.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+- actuator: PU11
+  action: CLOSED
+  tank: T7
+  direction: ABOVE
+  threshold_level_m: 3.0
+  evidence: U1
+  interpretation_note: threshold describes intended control switching, not a universal normal-data interval
+    or proof of corruption
+known_exceptions:
+- name: v2_rules_figure_label_mismatch
+  fact: V2 is the single actuated recorded valve; some BATADAL challenge rules labeled it V1 in a figure.
+  evidence: B2
+- name: pump_off_constant_zero
+  fact: An OFF pump having zero flow for a long period is legitimate. Do not flag this as flat-line defect.
+  evidence: U1,U2
+- name: tank_level_at_maximum
+  fact: A tank may sit at its allowed maximum for many hours. Do not assume a stuck sensor.
+  evidence: U1,U2
+- name: pressure_transients
+  fact: Large one-hour pressure variations can occur during simulated normal operation; generic spike
+    detectors can overflag.
+  evidence: U2
+evaluation_safeguard: This file contains NO attack start/end times, labels, or file-level screening outcomes.
+  No web retrieval during held-out evaluation.
+source_registry:
+  B1:
+    url_or_local_path: https://www.batadal.net/data.html
+    evidence_type: official BATADAL
+    notes: dataset roles, hourly sampling, units, attack free vs partially labeled
+  B2:
+    url_or_local_path: https://www.batadal.net/faq.html
+    evidence_type: official BATADAL
+    notes: V2 labeling correction, demand-pattern limitation, PLC attack context
+  B5:
+    url_or_local_path: https://doi.org/10.1061/(ASCE)WR.1943-5452.0000969
+    evidence_type: peer-reviewed original paper
+    notes: background and official challenge characterization
+  B6:
+    url_or_local_path: https://www.epa.gov/water-research/epanet
+    evidence_type: official EPA manual
+    notes: meaning of network components, controls and hydraulic simulations
+  U1:
+    url_or_local_path: CTOWN.INP (user-uploaded)
+    evidence_type: user file
+    notes: exact model network topology, tank bounds, pump connections, control thresholds
+  U2:
+    url_or_local_path: BATADAL_dataset03.csv / BATADAL_dataset04.csv / BATADAL_test_dataset.zip (user-uploaded)
+    evidence_type: user files
+    notes: actual timestamps, sensor values and partial label codes
+source_provenance_note: References resolved from source_registry in this file. Official attack-interval
+  figures and benchmark attack labels intentionally omitted.

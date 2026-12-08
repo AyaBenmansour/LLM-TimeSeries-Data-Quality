@@ -1,0 +1,59 @@
+# Screening configuration — BDG2 selected 15-meter electricity pilot (publisher RAW table).
+# Meters are independent buildings: NO cross-building multivariate intersection.
+dataset: bdg2
+config_version: bdg2-screen-0.2.0
+inputs:
+  - job: raw_electricity_pilot15
+    path: bdg2/data/building-data-genome-project-2/data/meters/raw/electricity.csv
+    cleaned_path: bdg2/data/building-data-genome-project-2/data/meters/cleaned/electricity_cleaned.csv
+    metadata_path: bdg2/data/building-data-genome-project-2/data/metadata/metadata.csv
+    weather_path: bdg2/data/building-data-genome-project-2/data/weather/weather.csv
+    role: reference_candidate
+time:
+  nominal_interval_s: 3600
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600
+constant_run:
+  channels: ["@all"]
+  min_points: 12                    # prior pilot: exact constant runs >= 12 h
+  category: uncertain_requires_review
+  action: hold
+  rationale: Stale value or genuine flat load (weekend/limited resolution); cause unknown.
+rules:
+  - type: per_channel_condition
+    name: zero_electricity_reading
+    channels: ["@all"]
+    expr: "x == 0"
+    category: uncertain_requires_review
+    action: hold
+    rationale: Zero may be missingness, shutdown or inactivity (context); publisher-cleaned table masks zeros (annotation, not ground truth).
+  - type: per_channel_condition
+    name: negative_electricity_reading
+    channels: ["@all"]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: hold
+    rationale: Negative hourly kWh unexpected for a consumption meter; sign convention unverified.
+statistical:
+  channels: ["@all"]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 10}
+  local_outlier: {window: 49, k: 12}  # prior pilot parameters
+  level_shift: {window: 336, k: 6}
+  variance_change: {window: 336, ratio: 4}
+  low_variability: {window: 24, fraction: 0.05}
+calibration:
+  source_job: raw_electricity_pilot15
+  partition: {type: chronological_fraction, fraction: 0.5}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 24
+  multivariate_sets: {}
+review_queue:
+  dataset_questions:
+    - id: bdg2_meter_selection
+      question: The 15 meters are a provisional deterministic selection, not the collaborator's list. Confirm or replace the IDs before freezing.
+      evidence: Collaborator's list.
+    - id: bdg2_timezone_dst
+      question: Site-local timestamps; DST convention unverified. Accept naive hourly index?
+      evidence: BDG2 metadata wiki.

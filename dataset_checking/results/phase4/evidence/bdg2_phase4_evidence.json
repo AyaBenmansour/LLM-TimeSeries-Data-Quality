@@ -1,0 +1,333 @@
+{
+ "constants": {
+  "chilledwater": {
+   "runs": 13651,
+   "hours": 1445027,
+   "zero_runs": 12663,
+   "zero_hours": 1379743,
+   "nonzero_runs": 988,
+   "nonzero_hours": 65284,
+   "nonzero_runs_with_stale_signature": 896,
+   "nonzero_hours_with_stale_signature": 63990,
+   "zero_hours_by_month": {
+    "1": 324588,
+    "2": 69411,
+    "3": 186606,
+    "4": 80874,
+    "5": 48361,
+    "6": 19625,
+    "7": 24323,
+    "8": 33040,
+    "9": 42497,
+    "10": 209799,
+    "11": 207092,
+    "12": 133527
+   },
+   "publisher_masked_share_zero_runs": 0.0,
+   "publisher_masked_share_nonzero_runs": 0.007
+  },
+  "electricity": {
+   "runs": 12403,
+   "hours": 3086709,
+   "zero_runs": 5262,
+   "zero_hours": 1123803,
+   "nonzero_runs": 7141,
+   "nonzero_hours": 1962906,
+   "nonzero_runs_with_stale_signature": 4427,
+   "nonzero_hours_with_stale_signature": 1764816,
+   "zero_hours_by_month": {
+    "1": 497277,
+    "2": 52781,
+    "3": 119922,
+    "4": 59485,
+    "5": 161576,
+    "6": 18448,
+    "7": 34673,
+    "8": 53296,
+    "9": 40586,
+    "10": 33823,
+    "11": 24764,
+    "12": 27172
+   },
+   "publisher_masked_share_zero_runs": 0.933,
+   "publisher_masked_share_nonzero_runs": 0.019
+  },
+  "gas": {
+   "runs": 17726,
+   "hours": 967869,
+   "zero_runs": 16980,
+   "zero_hours": 847697,
+   "nonzero_runs": 746,
+   "nonzero_hours": 120172,
+   "nonzero_runs_with_stale_signature": 453,
+   "nonzero_hours_with_stale_signature": 115960,
+   "zero_hours_by_month": {
+    "1": 104657,
+    "2": 49374,
+    "3": 73914,
+    "4": 56646,
+    "5": 140122,
+    "6": 71894,
+    "7": 80933,
+    "8": 58166,
+    "9": 52960,
+    "10": 48063,
+    "11": 53327,
+    "12": 57641
+   },
+   "publisher_masked_share_zero_runs": 0.0,
+   "publisher_masked_share_nonzero_runs": 0.0
+  },
+  "hotwater": {
+   "runs": 12910,
+   "hours": 1023866,
+   "zero_runs": 8609,
+   "zero_hours": 865047,
+   "nonzero_runs": 4301,
+   "nonzero_hours": 158819,
+   "nonzero_runs_with_stale_signature": 860,
+   "nonzero_hours_with_stale_signature": 79889,
+   "zero_hours_by_month": {
+    "1": 100107,
+    "2": 43685,
+    "3": 104344,
+    "4": 73645,
+    "5": 167435,
+    "6": 81558,
+    "7": 55398,
+    "8": 72573,
+    "9": 57040,
+    "10": 37951,
+    "11": 34111,
+    "12": 37200
+   },
+   "publisher_masked_share_zero_runs": 0.001,
+   "publisher_masked_share_nonzero_runs": 0.022
+  },
+  "irrigation": {
+   "runs": 9040,
+   "hours": 435029,
+   "zero_runs": 9025,
+   "zero_hours": 434814,
+   "nonzero_runs": 15,
+   "nonzero_hours": 215,
+   "nonzero_runs_with_stale_signature": 7,
+   "nonzero_hours_with_stale_signature": 111,
+   "zero_hours_by_month": {
+    "1": 42264,
+    "2": 30854,
+    "3": 44305,
+    "4": 32222,
+    "5": 33781,
+    "6": 45647,
+    "7": 31856,
+    "8": 41890,
+    "9": 37981,
+    "10": 30848,
+    "11": 31400,
+    "12": 31766
+   },
+   "publisher_masked_share_zero_runs": 0.0,
+   "publisher_masked_share_nonzero_runs": 0.112
+  },
+  "solar": {
+   "runs": 156,
+   "hours": 16403,
+   "zero_runs": 156,
+   "zero_hours": 16403,
+   "nonzero_runs": 0,
+   "nonzero_hours": 0,
+   "nonzero_runs_with_stale_signature": 0,
+   "nonzero_hours_with_stale_signature": 0,
+   "zero_hours_by_month": {
+    "1": 2400,
+    "2": 2319,
+    "3": 2452,
+    "4": 1603,
+    "5": 632,
+    "6": 518,
+    "7": 950,
+    "8": 1545,
+    "9": 586,
+    "10": 687,
+    "11": 12,
+    "12": 2699
+   },
+   "publisher_masked_share_zero_runs": 0.0,
+   "publisher_masked_share_nonzero_runs": 0.0
+  },
+  "steam": {
+   "runs": 8877,
+   "hours": 613613,
+   "zero_runs": 7771,
+   "zero_hours": 540640,
+   "nonzero_runs": 1106,
+   "nonzero_hours": 72973,
+   "nonzero_runs_with_stale_signature": 736,
+   "nonzero_hours_with_stale_signature": 57466,
+   "zero_hours_by_month": {
+    "1": 82413,
+    "2": 15560,
+    "3": 39029,
+    "4": 25991,
+    "5": 100843,
+    "6": 62990,
+    "7": 58468,
+    "8": 42124,
+    "9": 38871,
+    "10": 41115,
+    "11": 19475,
+    "12": 13761
+   },
+   "publisher_masked_share_zero_runs": 0.001,
+   "publisher_masked_share_nonzero_runs": 0.011
+  },
+  "water": {
+   "runs": 22139,
+   "hours": 776012,
+   "zero_runs": 21872,
+   "zero_hours": 772292,
+   "nonzero_runs": 267,
+   "nonzero_hours": 3720,
+   "nonzero_runs_with_stale_signature": 43,
+   "nonzero_hours_with_stale_signature": 712,
+   "zero_hours_by_month": {
+    "1": 72444,
+    "2": 37798,
+    "3": 76744,
+    "4": 60260,
+    "5": 87480,
+    "6": 60643,
+    "7": 59063,
+    "8": 68713,
+    "9": 51811,
+    "10": 54749,
+    "11": 49017,
+    "12": 93570
+   },
+   "publisher_masked_share_zero_runs": 0.0,
+   "publisher_masked_share_nonzero_runs": 0.018
+  }
+ },
+ "empty_meters": {
+  "n": 29,
+  "all_cleaned_also_empty": true,
+  "metadata_flag_yes": 29,
+  "by_site": {
+   "Bobcat": 4,
+   "Cockatoo": 20,
+   "Eagle": 1,
+   "Peacock": 3,
+   "Rat": 1
+  },
+  "by_type": {
+   "chilledwater": 5,
+   "electricity": 2,
+   "solar": 1,
+   "steam": 19,
+   "water": 2
+  }
+ },
+ "weather_negative_precip": {
+  "precipDepth1HR": {
+   "n_negative": 12313,
+   "negative_values": {
+    "-1.0": 12313
+   },
+   "sites_with_negative": [
+    "Bear",
+    "Bobcat",
+    "Bull",
+    "Cockatoo",
+    "Eagle",
+    "Fox",
+    "Gator",
+    "Hog",
+    "Panther",
+    "Peacock",
+    "Rat",
+    "Swan"
+   ],
+   "n_positive": 12918,
+   "n_zero": 172749,
+   "min_positive": 2.0
+  },
+  "precipDepth6HR": {
+   "n_negative": 3582,
+   "negative_values": {
+    "-1.0": 3582
+   },
+   "sites_with_negative": [
+    "Bear",
+    "Bobcat",
+    "Bull",
+    "Cockatoo",
+    "Eagle",
+    "Fox",
+    "Gator",
+    "Hog",
+    "Mouse",
+    "Panther",
+    "Peacock",
+    "Rat",
+    "Robin",
+    "Shrew",
+    "Swan",
+    "Wolf"
+   ],
+   "n_positive": 6630,
+   "n_zero": 7950,
+   "min_positive": 1.0
+  }
+ },
+ "kaggle_ratio_rows": 39,
+ "dst_spring_forward_single_hour_missing": {
+  "n_meter_hours": 1693,
+  "n_meters": 791,
+  "sites": [
+   "Bear",
+   "Bobcat",
+   "Cockatoo",
+   "Eagle",
+   "Gator",
+   "Panther",
+   "Peacock",
+   "Rat"
+  ]
+ },
+ "subset": {
+  "n": 91,
+  "by_type": {
+   "electricity": 48,
+   "chilledwater": 16,
+   "steam": 12,
+   "water": 8,
+   "gas": 5,
+   "hotwater": 2
+  },
+  "n_sites": 10,
+  "by_site": {
+   "Hog": 20,
+   "Wolf": 16,
+   "Fox": 15,
+   "Bull": 9,
+   "Peacock": 8,
+   "Bear": 7,
+   "Rat": 7,
+   "Panther": 5,
+   "Moose": 3,
+   "Robin": 1
+  },
+  "n_primary_uses": 14,
+  "weather_ok_share": 1.0,
+  "pool_by_type": {
+   "electricity": 461,
+   "chilledwater": 63,
+   "steam": 44,
+   "water": 8,
+   "gas": 5,
+   "hotwater": 2
+  },
+  "pool_sites": 10
+ }
+}

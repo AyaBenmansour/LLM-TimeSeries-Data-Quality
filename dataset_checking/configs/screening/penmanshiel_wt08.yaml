@@ -1,0 +1,167 @@
+# Screening configuration — Penmanshiel WT08 hourly (Zenodo 23797057; canonical Parquet).
+# SCOPE: this is the hourly WT08 derivative only. The upstream 10-minute Penmanshiel SCADA (Zenodo 16807304,
+# all turbines) is a separate dataset and is NOT screened here.
+# Publisher-documented recording convention: shorter 10-min gaps were FORWARD-FILLED before hourly
+# aggregation, with no per-row provenance. Exact repeats are therefore classified as artifacts
+# consistent with that documented convention (held, not "confirmed defects").
+dataset: penmanshiel_wt08
+config_version: penmanshiel-screen-0.3.1
+inputs:
+  - job: hourly_parquet
+    path: penmanshiel_wt08/dataset/penmanshiel_hourly_wt08.parquet
+    role: reference_candidate
+    # Regime segments at the observed export-regime transitions (2018-04-05 14:00, 2018-04-21 07:00,
+    # 2018-05-16 11:00; value_resolution_regimes.csv of the 0.2.1 run). Observation in the data, NOT a
+    # publisher-documented event. Each segment is its own group (no comparison across a transition) and
+    # calibration is fitted separately per regime class (A = values on the 1/600 grid, B = off-grid).
+    regime_segments:
+      - {label: A1_until_2018-04-05, class: A_grid600, start: "2016-01-01 00:00:00", end: "2018-04-05 13:00:00"}
+      - {label: B1_2018-04-05_to_2018-04-21, class: B_offgrid, start: "2018-04-05 14:00:00", end: "2018-04-21 06:00:00"}
+      - {label: A2_2018-04-21_to_2018-05-16, class: A_grid600, start: "2018-04-21 07:00:00", end: "2018-05-16 10:00:00"}
+      - {label: B2_from_2018-05-16, class: B_offgrid, start: "2018-05-16 11:00:00", end: "2030-01-01 00:00:00"}
+time:
+  nominal_interval_s: 3600
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600
+constant_run:
+  channels: ["@continuous", "@kind:circular"]
+  min_points: 24
+  category: uncertain_requires_review
+  action: review
+  overrides:
+    "Long Term Wind (m/s)": {enabled: false}   # context: aggregated reference; long repeats not necessarily stuck
+rules:
+  - type: value_resolution_regime
+    name: value_resolution_regime_change
+    channels: ["@continuous"]
+    grid_denominator: 600
+    atol: 1.0e-6
+    row_fraction: 0.95
+    min_run_points: 24
+    category: uncertain_requires_review
+    action: boundary
+    rationale: >-
+      Observed in the data (not documented): until 2018-04-05 every hourly value is an exact multiple of 1/600;
+      the signature breaks at the same timestamps where grid voltage drops by ~sqrt(3), gear-oil pressures rise
+      ~85-100x and drive-train acceleration rises ~7-10x. Treated as an export/definition regime switch; segments
+      are split so no reference interval mixes regimes. Cause unverified.
+  - type: joint_constant
+    name: full_row_exact_repeat_forward_fill_candidate
+    channels: ["@all"]
+    channel_label: <all 65>
+    min_points: 2
+    category: suspected_measurement_defect
+    action: hold
+    rationale: All 65 hourly statistics identical to the previous hour; consistent with documented publisher forward-fill (not a real measurement).
+  - type: partial_joint_constant
+    name: partial_multichannel_staleness
+    channels: ["@all"]
+    min_fraction: 0.5
+    min_points: 6
+    category: suspected_measurement_defect
+    action: hold
+    rationale: Most channels unchanged for >= 6 h while some vary; forward-fill/stale-value candidate.
+  - type: scale_shift
+    name: scale_or_definition_shift
+    channels: ["@group:gearbox_lubrication", "Grid voltage (V)", "Grid voltage, Max (V)", "Grid voltage, Min (V)", "Grid frequency (Hz)"]
+    window_points: 168
+    ratio_threshold: 1.5
+    abs_floor: 0.5
+    category: uncertain_requires_review
+    action: hold
+    margin_points: 2
+    rationale: Regime-stable quantities (grid voltage/frequency, lubrication pressure) changing level by >= 1.5x between adjacent weeks suggest a unit/definition change; only the transition is held. Channel choice = domain interpretation (unverified).
+  - type: per_channel_condition
+    name: negative_rotational_speed
+    channels: ["Generator RPM (RPM)", "Rotor speed (RPM)", "Generator RPM, Min (RPM)", "Rotor speed, Min (RPM)"]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: review
+    rationale: Negative RPM unusual for ordinary operation; source mapping/conversion unverified.
+  - type: condition
+    name: wind_sensor_disagreement_gt_2ms
+    expr: "abs(`Wind speed Sensor 1 (m/s)` - `Wind speed Sensor 2 (m/s)`) > 2"
+    requires: ["Wind speed Sensor 1 (m/s)", "Wind speed Sensor 2 (m/s)"]
+    apply_to: ["Wind speed Sensor 1 (m/s)", "Wind speed Sensor 2 (m/s)"]
+    channel_label: <anemometer pair>
+    category: uncertain_requires_review
+    action: review
+    rationale: Prior-pilot heuristic 2 m/s; no documented installation tolerance.
+  - type: condition
+    name: low_power_in_strong_wind_operating_mode
+    expr: "`Power (kW)` < 10 and `Wind speed (m/s)` > 8"
+    requires: ["Power (kW)", "Wind speed (m/s)"]
+    apply_to: ["Power (kW)"]
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: review
+    rationale: Curtailment/shutdown/disconnection plausible (operating-mode dependent); no event log available.
+  - type: min_mean_max
+    name: min_mean_max_order_linear_channels
+    tolerance: 1.0e-6
+    triples:
+      - ["Wind speed, Minimum (m/s)", "Wind speed (m/s)", "Wind speed, Maximum (m/s)"]
+      - ["Wind speed Sensor 1, Minimum (m/s)", "Wind speed Sensor 1 (m/s)", "Wind speed Sensor 1, Maximum (m/s)"]
+      - ["Wind speed Sensor 2, Minimum (m/s)", "Wind speed Sensor 2 (m/s)", "Wind speed Sensor 2, Maximum (m/s)"]
+      - ["Grid voltage, Min (V)", "Grid voltage (V)", "Grid voltage, Max (V)"]
+      - ["Generator RPM, Min (RPM)", "Generator RPM (RPM)", "Generator RPM, Max (RPM)"]
+      - ["Rotor speed, Min (RPM)", "Rotor speed (RPM)", "Rotor speed, Max (RPM)"]
+      - ["Reactive power, Min (kvar)", "Reactive power (kvar)", "Reactive power, Max (kvar)"]
+      - ["Generator bearing front temperature, Min (°C)", "Generator bearing front temperature (°C)", "Generator bearing front temperature, Max (°C)"]
+      - ["Generator bearing rear temperature, Min (°C)", "Generator bearing rear temperature (°C)", "Generator bearing rear temperature, Max (°C)"]
+    category: uncertain_requires_review
+    action: review
+    rationale: Hourly min/mean/max ordering; aggregation/mapping semantics unverified. Circular angles and signed power factor deliberately excluded.
+  - type: calibrated_relation
+    name: generator_to_rotor_speed_ratio
+    model: ratio
+    y: "Generator RPM (RPM)"
+    x: "Rotor speed (RPM)"
+    where: "`Rotor speed (RPM)` >= 8 and `Generator RPM (RPM)` > 800"
+    k: 8
+    category: statistical_candidate
+    rationale: Mechanical coupling when generating; ratio fitted on calibration partition only (not a certified gear ratio).
+statistical:
+  channels: ["@role:hourly_mean", "!Long Term Wind (m/s)"]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 8}
+  # sudden_change disabled: hourly wind-driven first differences are heavy-tailed (11.7k review flags in a trial run, uninformative)
+  local_outlier: {window: 25, k: 8}
+  level_shift: {window: 168, k: 6}
+  variance_change: {window: 168, ratio: 4}
+  low_variability: {window: 24, fraction: 0.05}
+calibration:
+  source_job: hourly_parquet
+  # regime-specific: chronological first half of the rows of EACH regime class, one frozen profile per class
+  partition: {type: per_regime_class, fraction: 0.5}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 24
+  multivariate_sets:
+    core_power_curve: ["Wind speed (m/s)", "Power (kW)", "Rotor speed (RPM)", "Generator RPM (RPM)"]
+    thermal_hourly_means: ["@group:thermal", "!Generator bearing front temperature, Max (°C)", "!Generator bearing front temperature, Min (°C)", "!Generator bearing rear temperature, Max (°C)", "!Generator bearing rear temperature, Min (°C)"]
+    all65: ["@all"]
+review_queue:
+  # Group simultaneous per-channel freezes for review only; raw flags unchanged.
+  group_simultaneous_review_rules: [long_exact_constant]
+  dataset_questions:
+    - id: penmanshiel_export_regime_switch
+      priority: 1
+      action: boundary
+      evidence_level: deterministic_observation
+      channels: "Grid voltage*; Gear oil*; Drive train acceleration; all (resolution signature)"
+      observation: >-
+        Regime A (all values on a 1/600 grid) 2016-08-18..2018-04-05 13:00 and 2018-04-21..2018-05-16;
+        regime B otherwise. Grid voltage ~703 V (A) vs ~405 V (B), ratio 1.73 (~sqrt 3); gear-oil pressures ~85-100x
+        higher in B; drive-train acceleration ~7-10x higher in B. See value_resolution_regimes.csv.
+      question: >-
+        Are regimes A and B different export pipelines/definitions (e.g. line-to-line vs phase voltage, bar vs
+        other pressure unit)? Decide whether regime-B values of the affected channels may serve as reference
+        and as injection targets, and whether calibration should be fitted per regime.
+      evidence: Upstream Zenodo 10-minute data for both periods; SCADA channel definitions / firmware change log.
+    - id: penmanshiel_upstream_10min
+      question: Obtain WT08 10-minute upstream rows and event logs to verify forward-fill repeats, the scale shift(s) and low-power-in-wind hours.
+      evidence: Zenodo 16807304 upstream SCADA + event records.
+    - id: penmanshiel_power_factor_semantics
+      question: Signed power-factor min/max ordering is not interpretable without channel mapping. Exclude power factor from injection targets?
+      evidence: Upstream channel mapping.

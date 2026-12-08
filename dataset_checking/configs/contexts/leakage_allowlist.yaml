@@ -1,0 +1,24 @@
+# Reviewed exceptions to the LLM static-context leakage scan (`python -m fyp_checker validate-contexts`).
+# The scan is deliberately strict (any line containing a label/screening term fails). Only META-statements
+# that carry no label, timestamp or finding may be `accepted`. Anything that informs the evaluated model
+# about labels stays `pending_user_decision` until the project owner decides; the audited, hash-pinned
+# static files are NOT edited by the checker.
+entries:
+  - dataset: air_quality
+    term: screening flag
+    line_contains: This file intentionally omits screening flags
+    status: accepted
+    justification: Omission statement; contains no flag, interval or label.
+  - dataset: household_electric_power
+    term: screening flag
+    line_contains: This file intentionally omits screening flags
+    status: accepted
+    justification: Omission statement; contains no flag, interval or label.
+  - dataset: bdg2
+    term: screening flag
+    line_contains: Do not use private screening flags
+    status: accepted
+    justification: Handling warning; contains no flag, interval or label.
+  # batadal / ATT_FLAG: entry removed in Phase 4 (2026-12-06). The sentence "ATT_FLAG only in training files"
+  # and the 'partially labeled' / 'partial label codes' source notes were deleted from the static context
+  # (pre-revision copy: results/phase4/provenance/). A reappearance of the term now fails the scan.

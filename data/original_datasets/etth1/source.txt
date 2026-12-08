@@ -1,0 +1,9 @@
+Dataset: ETTh1 (Electricity Transformer Temperature, hourly, transformer 1)
+File: ETTh1.csv
+Downloaded from: https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small
+Repository version (commit): 450ea77
+Download date: 2026-12-06
+Downloaded by: Wissam
+Licence: CC BY-ND 4.0
+Paper: Zhou et al. 2021, Informer, AAAI (arXiv 2012.07436)
+Notes: original file, not modified

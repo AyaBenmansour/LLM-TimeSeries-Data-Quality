@@ -23,6 +23,12 @@ env/
 # Datasets
 data/*
 !data/.gitkeep
+# Original datasets: only their notes are pushed (README.md, each source.txt); the data files stay local
+!data/original_datasets/
+data/original_datasets/**
+!data/original_datasets/**/
+!data/original_datasets/README.md
+!data/original_datasets/*/source.txt
 
 # Model checkpoints
 *.pt
@@ -47,3 +53,9 @@ Thumbs.db
 
 # Defect-injection run outputs
 defect_injection/results/
+
+# Dataset checker: generated screening results (recreate with dataset_checking/1_run_checks.bat)
+dataset_checking/results/screening/
+
+# Editor/tool runtime files
+.github/modernize/

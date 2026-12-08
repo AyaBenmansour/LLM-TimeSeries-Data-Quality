@@ -1,0 +1,10 @@
+Dataset: MetroPT-3 (air compressor of a Porto metro train)
+File: metropt+3+dataset.zip (contains MetroPT3(AirCompressor).csv and Data Description_Metro.pdf)
+Downloaded from: https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+DOI: 10.24432/C5VW3R
+Download date: 2026-12-06
+Downloaded by: Wissam
+Licence: CC BY 4.0
+Creators: Narjes Davari, Bruno Veloso, Rita Ribeiro, Joao Gama (INESC TEC, University of Porto)
+Paper: Davari et al. 2021, "Predictive maintenance based on anomaly detection using deep learning for air production unit in the railway industry", IEEE DSAA 2021
+Notes: original zip, not unzipped, not modified
