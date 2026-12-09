@@ -27,6 +27,8 @@ from typing import Any
 import yaml
 
 SCHEMA_VERSION = "tsdq-normalized-context-2"
+# Datasets with a built-in context reader. Any other key listed in context_index.yaml is read
+# with the generic layout (_generic_context); datasets are no longer limited to this list.
 CANONICAL_KEYS = (
     "air_quality", "batadal", "bdg2", "etth1", "household_electric_power",
     "metropt3", "penmanshiel_wt08", "smart_factory_iot", "tennessee_eastman_process",
@@ -97,6 +99,46 @@ def _sensor(name, kind="continuous", unit=None, desc=None, source=None, hold=Non
 def smart_factory_stream_id(pair: int | str, sensor_uri: str, observation_uri: str) -> str:
     """Exact, unique stream identifier (no URI shortening, so identifiers stay exact)."""
     return f"pair{int(pair)}|{sensor_uri}|{observation_uri}"
+
+
+ROLES = ("measurement", "reference_analyzer", "mox_sensor_response", "environmental_covariate",
+         "digital_signal", "actuator_status", "hourly_mean", "hourly_derived_statistic",
+         "building_meter", "control_variable", "sampled_analyzer", "context_state")
+
+
+def _generic_context(k: str, d: dict):
+    """Context of a dataset added later (any key not in CANONICAL_KEYS).
+
+    Standard layout (see configs/contexts/TEMPLATE/TEMPLATE_context.yaml):
+    ``time: {column, format, cadence_seconds, timezone, group_columns}`` and
+    ``channels:`` as a list of ``{name, unit, description, kind, role, group, source}``
+    (or a mapping name -> fields). Only ``name`` is required per channel.
+    """
+    chans = d.get("channels")
+    if isinstance(chans, dict):
+        items = [{"name": n, **(c or {})} for n, c in chans.items()]
+    elif isinstance(chans, list):
+        items = chans
+    else:
+        raise ValueError(f"{k}: the context file has no 'channels:' list. A new dataset's context needs "
+                         "'time:' and 'channels:' (create it with: python -m fyp_checker new-dataset ...).")
+    sensors: dict[str, Sensor] = {}
+    for c in items:
+        if "name" not in c:
+            raise ValueError(f"{k}: a channel in the context has no 'name'")
+        n = str(c["name"])
+        role = c.get("role") or "measurement"
+        if role not in ROLES:
+            raise ValueError(f"{k}/{n}: role {role!r} unknown; use one of {', '.join(ROLES)}")
+        if n in sensors:
+            raise ValueError(f"{k}: channel {n!r} listed twice in the context")
+        sensors[n] = _sensor(n, c.get("kind") or "continuous", c.get("unit"), c.get("description"),
+                             c.get("source"), c.get("sample_and_hold_minutes"), role=role, group=c.get("group"))
+    t = d.get("time") or {}
+    cadence = t.get("cadence_seconds")
+    return (sensors, t.get("column"), t.get("format"), t.get("timezone"),
+            None if cadence is None else float(cadence), list(t.get("group_columns") or []),
+            [str(x) for x in (d.get("parsing_notes") or [])])
 
 
 def _normalize(k: str, id_: str, d: dict, stat: dict, path: str, llm: str, full_hash: str,
@@ -202,7 +244,7 @@ def _normalize(k: str, id_: str, d: dict, stat: dict, path: str, llm: str, full_
                  "Hierarchical XES; streams keyed by (pair, sensor URI, observation URI).",
                  "Original vs cleaned comparison is a publisher-version artifact, never LLM input."]
     else:
-        raise ValueError(f"Unrecognized dataset key {k}")
+        sensors, time_col, fmt, tz, cadence, groups, notes = _generic_context(k, d)
     return Dataset(k, id_, full_hash, llm_hash, path, llm, cadence, time_col, fmt, tz, sensors,
                    scope, datatype, groups, notes)
 
@@ -214,8 +256,10 @@ def load_catalog(context_root: str | Path, strict_hashes: bool = True) -> dict[s
         raise FileNotFoundError(f"Missing {index_file}. Pass the audited contexts folder.")
     index = yaml.safe_load(index_file.read_text(encoding="utf-8"))
     entries = index.get("datasets", [])
-    if {e["key"] for e in entries} != set(CANONICAL_KEYS):
-        raise ValueError("Context index must declare exactly the nine expected dataset keys.")
+    keys = [e["key"] for e in entries]
+    dup = sorted({x for x in keys if keys.count(x) > 1})
+    if dup:
+        raise ValueError(f"Context index declares these dataset keys twice: {dup}")
     out: dict[str, Dataset] = {}
     for entry in entries:
         k = entry["key"]

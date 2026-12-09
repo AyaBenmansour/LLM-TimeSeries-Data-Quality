@@ -5,11 +5,11 @@ if not exist .venv\Scripts\python.exe (
   echo First start: creating the Python environment in this folder...
   py -3 -m venv .venv || python -m venv .venv
 )
-.venv\Scripts\python.exe -c "import pandas, numpy, yaml, pyarrow, lxml, jsonschema, rdata, streamlit, plotly" 2>nul
+.venv\Scripts\python.exe -c "import pandas, numpy, yaml, pyarrow, lxml, jsonschema, rdata, openpyxl, streamlit, plotly" 2>nul
 if errorlevel 1 (
   echo Installing the Python packages, this takes a few minutes. Do not close this window...
-  .venv\Scripts\python.exe -m pip install numpy pandas pyyaml pyarrow lxml jsonschema rdata streamlit plotly
-  .venv\Scripts\python.exe -c "import pandas, numpy, yaml, pyarrow, lxml, jsonschema, rdata, streamlit, plotly"
+  .venv\Scripts\python.exe -m pip install numpy pandas pyyaml pyarrow lxml jsonschema rdata openpyxl streamlit plotly
+  .venv\Scripts\python.exe -c "import pandas, numpy, yaml, pyarrow, lxml, jsonschema, rdata, openpyxl, streamlit, plotly"
   if errorlevel 1 (
     echo.
     echo ERROR: the installation did not finish. Take a screenshot of this window.
@@ -19,10 +19,11 @@ if errorlevel 1 (
 )
 echo.
 rem The data is read from ..\data\original_datasets (set FYP_DATA_ROOT to use another folder).
-rem To check other datasets, change the list after --datasets (names = files in configs\screening).
-echo Running the checker on: etth1 metropt3 household_electric_power penmanshiel_wt08 bdg2
+rem Every dataset whose files are in data\original_datasets is checked; the others are skipped.
+rem Datasets already checked with the same data, config and code are not recomputed (add --force to redo all).
+echo Checking every dataset whose data is in ..\data\original_datasets ...
 .venv\Scripts\python.exe -m fyp_checker validate-contexts
-.venv\Scripts\python.exe -m fyp_checker run-all --datasets etth1 metropt3 household_electric_power penmanshiel_wt08 bdg2 --force
+.venv\Scripts\python.exe -m fyp_checker run-all
 if errorlevel 1 (
   echo.
   echo ERROR during the check. Take a screenshot of this window.

@@ -1,4 +1,5 @@
-"""Dataset adapters for the nine datasets. Original files are opened read-only and never modified.
+"""Dataset adapters: built-in readers for the nine original datasets, plus a generic reader
+(``load_generic``) for datasets added later. Original files are opened read-only and never modified.
 
 Every adapter returns a :class:`Loaded` with
 * ``df``: ``__row_id__`` (source order), ``__ts__`` (datetime64 or relative float seconds),
@@ -583,6 +584,83 @@ def load_smart_factory(ds, job, spec, root) -> Loaded:
     return loaded
 
 
+def _read_table(path: Path, spec: dict) -> pd.DataFrame:
+    """Read a plain table (CSV/TXT/TSV, Excel or Parquet, optionally a member of a ZIP) as text."""
+    member = spec.get("member")
+    fmt = (spec.get("format") or Path(member or path.name).suffix.lstrip(".")).lower()
+    if fmt in ("parquet", "pq"):
+        if member:
+            zf, fp = _open_member(path, member)
+            with zf, fp:
+                raw = pd.read_parquet(io.BytesIO(fp.read()))
+        else:
+            raw = pd.read_parquet(path)
+        return raw.astype("string")
+    if fmt in ("xlsx", "xls", "excel"):
+        if member:
+            zf, fp = _open_member(path, member)
+            with zf, fp:
+                return pd.read_excel(io.BytesIO(fp.read()), sheet_name=spec.get("sheet", 0), dtype=str)
+        return pd.read_excel(path, sheet_name=spec.get("sheet", 0), dtype=str)
+    sep = spec.get("sep") or ("\t" if fmt == "tsv" else ",")
+    kw = dict(sep=sep, dtype=str, keep_default_na=False, na_values=[], encoding=spec.get("encoding", "utf-8"),
+              skiprows=spec.get("skiprows"), engine="python" if len(sep) > 1 else "c")
+    if member:
+        zf, fp = _open_member(path, member)
+        with zf, fp:
+            return pd.read_csv(fp, **kw)
+    return pd.read_csv(path, **kw)
+
+
+def load_generic(ds, job, spec, root) -> Loaded:
+    """Generic reader for datasets added later: one table, one time column, one column per channel.
+
+    Everything comes from the config (input spec) or the dataset context, so no Python is needed:
+    ``path`` (+ ``member`` inside a ZIP), ``format`` (csv/tsv/txt/xlsx/parquet, default from the
+    extension), ``sep``, ``decimal`` ("," for decimal commas), ``encoding``, ``skiprows``, ``sheet``,
+    ``time_column`` (one name, or a list of columns joined with a space, e.g. [Date, Time]),
+    ``time_format`` (strptime format, or ``relative_seconds`` for a numeric clock),
+    ``missing_markers`` (text codes meaning missing, e.g. ['?', 'NA']), ``missing_numeric`` (numbers
+    meaning missing, e.g. [-200]), ``group_column`` (independent units, e.g. a machine id).
+    Defaults for the time column and format come from the context's ``time:`` section.
+    """
+    path = _resolve(root, spec["path"])
+    raw = _read_table(path, spec)
+    raw.columns = [str(c).strip() for c in raw.columns]
+    tcol = spec.get("time_column") or ds.time_column
+    if not tcol:
+        raise ValueError(f"{ds.key}: no time column; set time_column in the config or time.column in the context")
+    tcols = [tcol] if isinstance(tcol, str) else list(tcol)
+    miss = [c for c in tcols if c not in raw.columns]
+    if miss:
+        raise ValueError(f"{ds.key}: time column(s) {miss} not in the file; columns are {list(raw.columns)[:20]}")
+    ttext = raw[tcols[0]].astype("string").str.strip()
+    for c in tcols[1:]:
+        ttext = ttext + " " + raw[c].astype("string").str.strip()
+    tfmt = spec.get("time_format") or ds.time_format
+    time_kind = "datetime"
+    if tfmt == "relative_seconds":
+        ts = pd.to_numeric(ttext, errors="coerce").to_numpy(dtype="float64")
+        time_kind = "relative_seconds"
+    elif tfmt:
+        ts = pd.to_datetime(ttext, format=tfmt, errors="coerce").to_numpy()
+    else:
+        raise ValueError(f"{ds.key}: no time format; set time_format in the config (e.g. '%Y-%m-%d %H:%M:%S')")
+    chans = _expected(ds, raw.columns)
+    vals, masks = _numeric_frame(raw, chans, markers=tuple(str(m) for m in spec.get("missing_markers", [])),
+                                 decimal_comma=str(spec.get("decimal", ".")) == ",",
+                                 numeric_markers=tuple(spec.get("missing_numeric", [])))
+    groups = None
+    gcol = spec.get("group_column")
+    if gcol:
+        if gcol not in raw.columns:
+            raise ValueError(f"{ds.key}: group_column {gcol!r} not in the file")
+        groups = raw[gcol].astype("string").fillna("").to_numpy(dtype=object)
+    meta = {"files": [_file_meta(path, spec.get("member"))], "reader": "generic",
+            "time_columns": tcols, "time_format": tfmt}
+    return _finish(ds, job, ts, vals, masks, groups=groups, meta=meta, time_kind=time_kind)
+
+
 ADAPTERS = {
     "household_electric_power": load_household, "air_quality": load_air_quality, "batadal": load_batadal,
     "etth1": load_etth1, "penmanshiel_wt08": load_penmanshiel, "bdg2": load_bdg2,
@@ -590,8 +668,16 @@ ADAPTERS = {
 }
 
 
+ADAPTERS["generic"] = load_generic
+
+
 def read_job(ds: Dataset, job: str, spec: dict, data_root: str | Path) -> Loaded:
-    loaded = ADAPTERS[ds.key](ds, job, spec, Path(data_root))
+    """Use the reader named in the job spec ('reader: generic'), else the dataset's built-in
+    reader; a dataset without a built-in reader uses the generic one."""
+    reader = spec.get("reader") or (ds.key if ds.key in ADAPTERS else "generic")
+    if reader not in ADAPTERS:
+        raise ValueError(f"{ds.key}: unknown reader {reader!r}; available: {sorted(ADAPTERS)}")
+    loaded = ADAPTERS[reader](ds, job, spec, Path(data_root))
     loaded.metadata["job_role"] = spec.get("role", "reference_candidate")
     if not loaded.group_reference_role:
         loaded.group_reference_role = {g: spec.get("role", "reference_candidate")

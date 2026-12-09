@@ -9,10 +9,8 @@
     "non_guarantee": {"type": "string", "minLength": 10},
     "datasets": {
       "type": "object",
-      "minProperties": 9,
-      "maxProperties": 9,
-      "propertyNames": {"enum": ["air_quality", "batadal", "bdg2", "etth1", "household_electric_power",
-                                  "metropt3", "penmanshiel_wt08", "smart_factory_iot", "tennessee_eastman_process"]},
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z0-9_]+$"},
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,

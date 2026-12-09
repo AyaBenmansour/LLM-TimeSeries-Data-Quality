@@ -9,6 +9,7 @@ For each dataset config (``configs/screening/<dataset>.yaml``) and each declared
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import json
@@ -24,7 +25,7 @@ import pandas as pd
 import yaml
 
 from . import __version__
-from .context import CANONICAL_KEYS, load_catalog, sha256_file
+from .context import load_catalog, sha256_file
 from .ingest import read_job
 from .review import build_review_queue
 from .screen import Screener, fit_profile
@@ -86,9 +87,88 @@ def _fingerprint(paths: list[Path]) -> list[dict]:
     return [{"path": str(p), "bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns} for p in paths]
 
 
+INPUT_KEYS = ("path", "cleaned_path", "metadata_path", "weather_path", "full_context")
+
+
+def dataset_keys(configs=None) -> list[str]:
+    """Datasets known to the checker = every configs/screening/<key>.yaml whose 'dataset:' is <key>
+    and that declares 'inputs:' (helper files such as expected_coverage.yaml are ignored)."""
+    keys = []
+    for f in sorted(Path(configs or DEFAULTS["configs"]).glob("*.yaml")):
+        try:
+            cfg = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError:
+            continue
+        if isinstance(cfg, dict) and cfg.get("dataset") == f.stem and cfg.get("inputs"):
+            keys.append(f.stem)
+    return keys
+
+
+def _simple(name: str) -> str:
+    return "".join(ch for ch in name.lower() if ch.isalnum())
+
+
+def locate_input(root: Path, rel: str) -> Path:
+    """Find an input file. First the exact path from the config (``<data root>/<rel>``).
+    If it is not there, look for a file with the same name (1) inside the dataset's folder
+    (the first folder of ``rel``, also matched ignoring case, spaces and '_'/'-'), then
+    (2) anywhere in the data folder, accepted only if exactly one file has that name. So a
+    different folder layout still works. Returns the expected path when nothing is found."""
+    return _locate(str(Path(root)), str(rel))
+
+
+@functools.lru_cache(maxsize=4096)
+def _locate(root_s: str, rel: str) -> Path:
+    root = Path(root_s)
+    p = root / rel
+    if p.exists():
+        return p
+    rel_p = Path(rel)
+    name = rel_p.name
+    bases = []
+    if root.is_dir():
+        if len(rel_p.parts) > 1:
+            top = _simple(rel_p.parts[0])
+            bases = [d for d in sorted(root.iterdir()) if d.is_dir() and _simple(d.name) == top]
+        bases.append(root)
+    for base in bases:
+        hits = sorted(h for h in base.rglob(name) if h.is_file())
+        if len(hits) == 1:
+            return hits[0]
+        if len(hits) > 1:
+            if base == root:      # same file name in several datasets: do not guess
+                break
+            raise ValueError(f"Several files named {name!r} in {base}: {[str(h) for h in hits]}. "
+                             "Keep only one, or write the exact path in the dataset's config.")
+    return p
+
+
 def _job_inputs(spec: dict, root: Path) -> list[Path]:
-    keys = ("path", "cleaned_path", "metadata_path", "weather_path", "full_context")
-    return [root / spec[k] for k in keys if spec.get(k)]
+    return [locate_input(root, spec[k]) for k in INPUT_KEYS if spec.get(k)]
+
+
+def _resolved_spec(spec: dict, root: Path) -> dict:
+    """Same job spec, with every input path replaced by the file actually found."""
+    out = dict(spec)
+    for k in INPUT_KEYS:
+        if spec.get(k):
+            found = locate_input(root, spec[k])
+            if found != Path(root) / spec[k]:
+                out[k] = str(found.resolve())
+    return out
+
+
+def has_data(key: str, configs=None, data_root=None) -> bool:
+    """True when at least one (non-blocked) job of the dataset has all its input files present."""
+    cfg, _ = load_config(Path(configs or DEFAULTS["configs"]) / f"{key}.yaml")
+    root = Path(data_root or DEFAULTS["data_root"])
+    for spec in cfg.get("inputs", []):
+        if spec.get("status") == "blocked":
+            continue
+        ins = _job_inputs(spec, root)
+        if ins and all(p.exists() for p in ins):
+            return True
+    return False
 
 
 def software_versions() -> dict:
@@ -191,6 +271,11 @@ def run_dataset(key: str, *, contexts=None, configs=None, events=None, data_root
     data_root = Path(data_root or DEFAULTS["data_root"])
     output = Path(output or DEFAULTS["output"])
     catalog = load_catalog(contexts)
+    if not (configs / f"{key}.yaml").exists():
+        raise ValueError(f"No config for dataset {key!r}: expected {configs / (key + '.yaml')}")
+    if key not in catalog:
+        raise ValueError(f"No context for dataset {key!r} in {contexts / 'context_index.yaml'} "
+                         "(create it with: python -m fyp_checker new-dataset ...)")
     ds = catalog[key]
     cfg, cfg_hash = load_config(configs / f"{key}.yaml")
     if cfg.get("dataset") != key:
@@ -237,7 +322,8 @@ def run_dataset(key: str, *, contexts=None, configs=None, events=None, data_root
                 shutil.rmtree(tmp)
             tmp.mkdir(parents=True)
             log(f"[{key}/{job}] loading ...")
-            loaded = read_job(ds, job, {**spec, "_contexts_root": str(contexts)}, data_root)
+            loaded = read_job(ds, job, {**_resolved_spec(spec, data_root), "_contexts_root": str(contexts)},
+                              data_root)
             if spec.get("regime_segments"):
                 assign_regime_segments(loaded, spec["regime_segments"])
             t_load = time.time() - t0
@@ -401,10 +487,18 @@ def _summary(ds, loaded, cfg, flags, scr, seg, queue) -> dict:
 
 
 def run_all(keys=None, **kw) -> dict:
-    keys = keys or list(CANONICAL_KEYS)
+    """Check the given datasets, or every dataset that has a config. A dataset whose files are not
+    in the data folder is skipped (status 'no_data'), so each person checks the datasets they have."""
+    log = kw.get("log", print)
+    keys = keys or dataset_keys(kw.get("configs"))
     status = {}
     for k in keys:
         try:
+            if not has_data(k, kw.get("configs"), kw.get("data_root")):
+                root = Path(kw.get("data_root") or DEFAULTS["data_root"])
+                log(f"[{k}] no data found in {root / k} - skipped")
+                status[k] = {"_dataset": {"status": "no_data"}}
+                continue
             status[k] = run_dataset(k, **kw)
         except Exception as ex:  # noqa: BLE001
             status[k] = {"_dataset": {"status": "failed", "error": repr(ex)}}
@@ -412,4 +506,11 @@ def run_all(keys=None, **kw) -> dict:
     out = Path(kw.get("output") or DEFAULTS["output"])
     out.mkdir(parents=True, exist_ok=True)
     (out / "run_status.json").write_text(json.dumps(status, indent=2))
+    checked = [k for k, v in status.items() if "_dataset" not in v]
+    nodata = [k for k, v in status.items() if v.get("_dataset", {}).get("status") == "no_data"]
+    failed = [k for k, v in status.items() if any(j.get("status") == "failed" for j in v.values())]
+    log("")
+    log(f"Checked : {', '.join(checked) or '-'}")
+    log(f"No data : {', '.join(nodata) or '-'}")
+    log(f"Failed  : {', '.join(failed) or '-'}")
     return status

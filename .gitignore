@@ -59,3 +59,4 @@ dataset_checking/results/screening/
 
 # Editor/tool runtime files
 .github/modernize/
+dataset_checking/results/datasets/

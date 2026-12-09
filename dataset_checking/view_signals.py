@@ -19,7 +19,7 @@ from plotly.subplots import make_subplots  # noqa: E402
 
 from fyp_checker.context import load_catalog  # noqa: E402
 from fyp_checker.ingest import read_job  # noqa: E402
-from fyp_checker.pipeline import DEFAULTS, load_config  # noqa: E402
+from fyp_checker.pipeline import DEFAULTS, _resolved_spec, load_config  # noqa: E402
 import json  # noqa: E402
 
 RESULTS = HERE / "results" / "screening"
@@ -31,7 +31,7 @@ WINDOWS = {"10 minutes": "10min", "1 hour": "1h", "6 hours": "6h", "1 day": "1D"
 DEFAULT_WINDOW = {"etth1": "1 week", "metropt3": "1 hour", "household_electric_power": "6 hours",
                   "penmanshiel_wt08": "1 week", "bdg2": "1 week"}
 DECISION_WORDS = {"confirmed_measurement_defect": "Taken out (defect)", "structurally_invalid": "Taken out (invalid)",
-                  "plausible_normal_operation": "Kept (normal)", "documented_process_event": "Kept apart (real event)",
+                  "plausible_normal_operation": "Kept (normal)", "documented_process_event": "Kept apart (real event)", "observed_process_event": "Kept apart (real event, seen in the data)", "boundary": "Break, not a defect (cut in A)",
                   "uncertain_requires_human_review": "Not decided"}
 PLAIN = {
     "missing_value_empty": "Empty value", "missing_value_marker": "Missing-value code", "global_outlier": "Very rare value",
@@ -78,7 +78,7 @@ def load(dataset, job, data_root):
     cat = load_catalog(HERE / "configs" / "contexts")
     cfg, _ = load_config(HERE / "configs" / "screening" / f"{dataset}.yaml")
     spec = next(s for s in cfg["inputs"] if s["job"] == job)
-    L = read_job(cat[dataset], job, spec, data_root)
+    L = read_job(cat[dataset], job, _resolved_spec(spec, Path(data_root)), data_root)
     df = L.df
     chans = [c for c in L.channels if c in df.columns]
     out = df[["__ts__"] + chans].copy()

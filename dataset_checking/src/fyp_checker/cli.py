@@ -5,10 +5,10 @@ import argparse
 import json
 from pathlib import Path
 
-from .context import (CANONICAL_KEYS, export_llm_static, load_catalog, save_catalog,
+from .context import (export_llm_static, load_catalog, save_catalog,
                       scan_static_context_for_leakage, validate_catalog,
                       apply_leakage_allowlist)
-from .pipeline import DEFAULTS, run_all, run_dataset
+from .pipeline import DEFAULTS, dataset_keys, run_all, run_dataset
 
 
 def validate_contexts(contexts: Path, events: Path) -> list[str]:
@@ -58,13 +58,36 @@ def main(argv=None) -> int:
     e.add_argument("--dataset", required=True)
     e.add_argument("--to", required=True)
     r = sub.add_parser("run", help="Screen one dataset (all or selected jobs)")
-    r.add_argument("--dataset", required=True, choices=CANONICAL_KEYS)
+    r.add_argument("--dataset", required=True, help="dataset key = file name in configs/screening")
     r.add_argument("--jobs", nargs="*")
     r.add_argument("--force", action="store_true", help="Recompute even if an up-to-date run exists")
-    a = sub.add_parser("run-all", help="Screen every dataset; completed jobs are skipped (restartable)")
-    a.add_argument("--datasets", nargs="*", choices=CANONICAL_KEYS)
+    a = sub.add_parser("run-all", help="Screen every dataset whose data is present (or --datasets ...); "
+                                       "datasets without data are skipped; completed jobs are skipped")
+    a.add_argument("--datasets", nargs="*")
     a.add_argument("--force", action="store_true")
     sub.add_parser("compare", help="Compare outputs with previous dataset-specific screening")
+    nd = sub.add_parser("new-dataset", help="Add a dataset from one CSV/TXT/Excel/Parquet file (no Python needed)")
+    nd.add_argument("key", help="short name, lowercase letters/digits/_ (e.g. my_plant)")
+    nd.add_argument("file", help="the data file, inside the data folder (e.g. my_plant/data/plant.csv)")
+    nd.add_argument("--member", help="file name inside a ZIP")
+    nd.add_argument("--sep", help="column separator (found automatically)")
+    nd.add_argument("--decimal", help="',' for decimal commas (found automatically)")
+    nd.add_argument("--time-column", nargs="+", help="time column, or two columns such as: Date Time")
+    nd.add_argument("--time-format", help="e.g. %%Y-%%m-%%d %%H:%%M:%%S (found automatically)")
+    nd.add_argument("--sheet", default=0, help="Excel sheet")
+    nd.add_argument("--missing-markers", nargs="*", default=[], help="text codes meaning missing, e.g. ? NA")
+    nd.add_argument("--missing-numeric", nargs="*", type=float, default=[], help="numbers meaning missing, e.g. -200")
+    nd.add_argument("--overwrite", action="store_true")
+    bd = sub.add_parser("build-datasets", help="Step 2: label the full series (dataset B) and cut the clean "
+                                               "pieces (dataset A) from the decisions files")
+    bd.add_argument("--datasets", nargs="*")
+    ap_ = sub.add_parser("approve", help="Step 3: approve a dataset's labels and pieces (locks them)")
+    ap_.add_argument("dataset")
+    ap_.add_argument("--reviewer", required=True)
+    ap_.add_argument("--note", default="")
+    sub.add_parser("datasets-status", help="Which datasets are approved, changed since approval, or not approved")
+    rh = sub.add_parser("rehash-context", help="Record the new SHA-256 of a dataset's context files after editing them")
+    rh.add_argument("key")
     sf = sub.add_parser("sf-full", help="Screen the COMPLETE Smart Factory collections (streaming, checkpointed)")
     sf.add_argument("--workers", type=int, default=None)
     sf.add_argument("--force", action="store_true")
@@ -92,7 +115,7 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "validate-contexts":
         problems = validate_contexts(Path(args.contexts), Path(args.events))
-        print("schema: OK (9 datasets)")
+        print(f"schema: OK ({len(load_catalog(Path(args.contexts)))} datasets)")
         if problems:
             print("LEAKAGE PROBLEMS:\n  " + "\n  ".join(problems))
             return 1
@@ -101,6 +124,39 @@ def main(argv=None) -> int:
     if args.cmd == "export-llm-context":
         export_llm_static(args.contexts, args.dataset, args.to)
         print(f"Verified label-free context copied to {args.to}")
+        return 0
+    if args.cmd in ("run", "run-all"):
+        known = dataset_keys(args.configs)
+        asked = [args.dataset] if args.cmd == "run" else (args.datasets or [])
+        unknown = [k for k in asked if k not in known]
+        if unknown:
+            print(f"Unknown dataset(s): {unknown}. Known: {', '.join(known)}")
+            return 2
+    if args.cmd == "new-dataset":
+        from .newdataset import create
+        tc = args.time_column[0] if args.time_column and len(args.time_column) == 1 else args.time_column
+        sheet = int(args.sheet) if str(args.sheet).isdigit() else args.sheet
+        create(args.key, args.file, data_root=Path(args.data_root), configs=Path(args.configs),
+               contexts=Path(args.contexts), member=args.member, sep=args.sep, decimal=args.decimal,
+               time_column=tc, time_format=args.time_format, sheet=sheet, missing_markers=args.missing_markers,
+               missing_numeric=args.missing_numeric, overwrite=args.overwrite)
+        return 0
+    if args.cmd == "build-datasets":
+        from .datasets import build_all
+        res = build_all(args.datasets, data_root=args.data_root, contexts=args.contexts, configs=args.configs,
+                        screening=args.output)
+        return 1 if any("error" in v for v in res.values()) else 0
+    if args.cmd == "approve":
+        from .datasets import approve
+        approve(args.dataset, args.reviewer.strip().lower(), args.note)
+        return 0
+    if args.cmd == "datasets-status":
+        from .datasets import status
+        status()
+        return 0
+    if args.cmd == "rehash-context":
+        from .newdataset import rehash
+        rehash(args.key, Path(args.contexts))
         return 0
     if args.cmd == "run":
         res = run_dataset(args.dataset, force=args.force, jobs=args.jobs, **kw)
