@@ -150,6 +150,10 @@ add extra lines with the exact periods (copy the line, add `-p1`, `-p2`... at th
 `item_id`, and change `start_time` / `end_time`). See `decisions_wissam.csv`, item
 `RQ-bdg2-raw_electricity_pilot15-0038`, for an example.
 
+Help from an AI assistant: give it the file `reviews/LLM_DECISION_GUIDE.md` first, then the items
+with a screenshot or the values around each flag. It answers with CSV lines ready to paste and a
+short list of points to check. You stay the reviewer: check each answer in the viewer.
+
 ### 4.3 Check it
 
 Save the file (if Excel asks, keep the CSV format), then double-click

@@ -6,8 +6,9 @@
    (results/screening/<dataset>/<job>/contextual_review_queue.csv).
 2. If reviews/decisions_<name>.csv already exists, it is read and repaired first:
    - a file saved by Excel (';' separator, other encoding, dates rewritten) is read correctly;
-   - rule, channels, start_time and end_time are restored from the review item (matched by
-     item_id), so a date changed by Excel can never break the matching;
+   - a date that Excel rewrote (other format, seconds lost) or an emptied cell is restored from
+     the review item (matched by item_id); a period changed on purpose (a proper
+     YYYY-MM-DD HH:MM:SS time) is kept;
    - decision words are checked; a decided line without a decision_date gets the current time.
    Your decisions are never deleted or changed.
 3. Adds the review items that are not in the file yet, with an empty decision.
@@ -45,6 +46,25 @@ DECISIONS = {
 # Optional column defect_type (only for real defects): leave empty to use the type of the rule.
 DEFECT_TYPES = ("Missing Values", "Flat Line", "Point Outlier", "Burst", "Noise", "Bias", "Drift", "Scaling",
                 "Timestamp", "Invalid Value")
+
+
+def _excel_damaged(col: str, value: str, queue_value: str) -> bool:
+    """True when a cell was only damaged by Excel (empty, or a date rewritten in another format or
+    without its seconds). A period or channel list changed on purpose is never overwritten."""
+    value, queue_value = value.strip(), queue_value.strip()
+    if value == queue_value:
+        return False
+    if not value:
+        return True
+    if col not in ("start_time", "end_time"):
+        return False
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}( \d{2}:\d{2}(:\d{2}(\.\d+)?)?)?", value):
+        return False                       # a proper ISO time: keep it, even if it differs
+    t = pd.to_datetime(value, dayfirst=True, errors="coerce")
+    q = pd.to_datetime(queue_value, errors="coerce")
+    if pd.isna(t) or pd.isna(q):
+        return pd.isna(t)
+    return t.floor("min") == q.floor("min")    # same moment, other format: repair
 
 
 def read_any_csv(path: Path) -> pd.DataFrame:
@@ -113,11 +133,17 @@ def main(argv=None) -> int:
                 cur[c] = ""
         extra = [c for c in cur.columns if c not in COLUMNS]
         cur = cur[COLUMNS + extra].copy()
+        for c in ("observation", "question_for_reviewer"):   # filled again below from the queue
+            m = (cur[c].str.strip() == "") & cur.item_id.isin(by_id.index)
+            if c in by_id.columns:
+                cur.loc[m, c] = by_id.loc[cur.loc[m, "item_id"], c].to_numpy()
         cur["reviewer_decision"] = cur["reviewer_decision"].str.strip()
         for i, r in cur.iterrows():
             if r.item_id in by_id.index:
                 for c in FROM_QUEUE:
-                    cur.at[i, c] = by_id.at[r.item_id, c]
+                    q = by_id.at[r.item_id, c]
+                    if _excel_damaged(c, str(r[c]), str(q)):
+                        cur.at[i, c] = q
             dec = r.reviewer_decision
             if dec and dec not in DECISIONS:
                 problems.append(f"line {i + 2} ({r.item_id}): unknown decision {dec!r}")

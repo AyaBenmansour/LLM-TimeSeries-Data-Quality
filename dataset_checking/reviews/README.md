@@ -17,3 +17,6 @@ To create or check your own decisions file (decisions_<name>.csv): double-click
 4_make_decisions_file.bat. Full steps: ../README.md (Step 4).
 
 approvals/<dataset>.json: step-3 approval of a dataset (6_approve_dataset.bat).
+
+LLM_DECISION_GUIDE.md: instructions to give an AI assistant (Claude, ChatGPT...) so it can help fill a
+decisions file and answer in the right format. The person still checks every answer and signs it.
