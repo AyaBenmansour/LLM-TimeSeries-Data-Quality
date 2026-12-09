@@ -1,0 +1,23 @@
+{
+  "dataset": "metropt3",
+  "jobs": [
+    "full"
+  ],
+  "approved_by": "wissam",
+  "approved_on": "2026-12-09T19:09:03",
+  "note": "",
+  "fingerprint": "e38411b81a9fbf599680e34e04b6b11ada17ee9906aba3f2bd7e4cc6e552cf8b",
+  "counts": {
+    "full": {
+      "rows": 1516948,
+      "pieces": 4947,
+      "cells_by_label": {
+        "allowed": 21895012,
+        "event": 506160,
+        "boundary": 0,
+        "pending": 0,
+        "real_defect": 353048
+      }
+    }
+  }
+}

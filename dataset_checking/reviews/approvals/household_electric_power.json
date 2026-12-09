@@ -1,0 +1,23 @@
+{
+  "dataset": "household_electric_power",
+  "jobs": [
+    "full"
+  ],
+  "approved_by": "wissam",
+  "approved_on": "2026-12-09T19:08:46",
+  "note": "",
+  "fingerprint": "4313817f9357f66cec4894d0bf5c3e591f3903cbc2bcaef7a7d2fed26c7b22d6",
+  "counts": {
+    "full": {
+      "rows": 2075259,
+      "pieces": 560,
+      "cells_by_label": {
+        "allowed": 14342155,
+        "event": 0,
+        "boundary": 0,
+        "pending": 0,
+        "real_defect": 184658
+      }
+    }
+  }
+}

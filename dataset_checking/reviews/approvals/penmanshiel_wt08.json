@@ -1,0 +1,23 @@
+{
+  "dataset": "penmanshiel_wt08",
+  "jobs": [
+    "hourly_parquet"
+  ],
+  "approved_by": "wissam",
+  "approved_on": "2026-12-09T19:09:18",
+  "note": "",
+  "fingerprint": "8d34e74ff3ca9f0e56ad46b31c0d8c0886567439f63e2274f3980ba117081941",
+  "counts": {
+    "hourly_parquet": {
+      "rows": 25867,
+      "pieces": 1373,
+      "cells_by_label": {
+        "allowed": 1674890,
+        "event": 0,
+        "boundary": 0,
+        "pending": 0,
+        "real_defect": 6465
+      }
+    }
+  }
+}

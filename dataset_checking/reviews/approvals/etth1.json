@@ -1,0 +1,23 @@
+{
+  "dataset": "etth1",
+  "jobs": [
+    "full"
+  ],
+  "approved_by": "wissam",
+  "approved_on": "2026-12-09T19:08:29",
+  "note": "",
+  "fingerprint": "4dd19da6ab70478ed065dcd40164621edac6a813597ad1a974146eda1fa5f2b9",
+  "counts": {
+    "full": {
+      "rows": 17420,
+      "pieces": 139,
+      "cells_by_label": {
+        "allowed": 118789,
+        "event": 511,
+        "boundary": 0,
+        "pending": 0,
+        "real_defect": 2640
+      }
+    }
+  }
+}

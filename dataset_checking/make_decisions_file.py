@@ -126,8 +126,10 @@ def main(argv=None) -> int:
     now = dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
 
     problems = []
+    had_help = True
     if path.exists():
         cur = read_any_csv(path)
+        had_help = {"observation", "question_for_reviewer"} <= set(cur.columns)
         for c in COLUMNS:
             if c not in cur.columns:
                 cur[c] = ""
@@ -171,6 +173,8 @@ def main(argv=None) -> int:
                 new[c] = ""
         cur = pd.concat([cur, new[COLUMNS]], ignore_index=True)
 
+    if not had_help and not len(new):          # a finished file without the help columns: keep it as is
+        cur = cur.drop(columns=["observation", "question_for_reviewer"])
     REVIEWS.mkdir(exist_ok=True)
     cur.to_csv(path, index=False, quoting=csv.QUOTE_MINIMAL, encoding="utf-8")
 
