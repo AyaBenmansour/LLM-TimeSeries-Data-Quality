@@ -48,7 +48,8 @@ PLAIN = {
     "scale_or_definition_shift": "Scale change", "tp3_reservoirs_disagreement_gt_0_05bar": "Pressure sensors differ",
     "loaded_intake_with_motor_off": "Compressor does not restart", "recording_gap": "Recording gap",
 }
-COLORS = ["#2f5d8a", "#d08c2c", "#4a8a5a", "#7a5a9a"]
+COLORS = ["#2f5d8a", "#d08c2c", "#4a8a5a", "#7a5a9a", "#c0504d", "#2a9d8f", "#8c6d31", "#5b6abf",
+          "#d36ba6", "#6c8c3c"]
 MAX_DRAW = 6000  # points drawn per sensor; above this the window is thinned (zoom/shorter window for every point)
 
 st.set_page_config(page_title="Signal viewer", layout="wide")
@@ -176,7 +177,7 @@ if df is None:
 if df.empty or not chans:
     st.warning("This dataset has no numeric sensors to plot.")
     st.stop()
-sensors = c2.multiselect("Sensors (up to 4)", chans, default=chans[:1], max_selections=4, key=f"s_{dataset}")
+sensors = c2.multiselect("Sensors", chans, default=chans[:1], key=f"s_{dataset}")
 win_name = c3.selectbox("Window", list(WINDOWS), index=list(WINDOWS).index(DEFAULT_WINDOW.get(dataset, "1 day")),
                         key=f"w_{dataset}")
 win = pd.Timedelta(WINDOWS[win_name])
@@ -244,11 +245,13 @@ wd = w.iloc[::step]
 if step > 1:
     st.caption(f"Many points here: showing 1 of every {step}. Choose a shorter window to see every time step.")
 
-fig = make_subplots(rows=len(sensors), cols=1, shared_xaxes=True, vertical_spacing=0.04)
+n_s = len(sensors)
+row_px = 210 if n_s <= 4 else max(120, int(210 * 4 / n_s ** 0.5))
+fig = make_subplots(rows=n_s, cols=1, shared_xaxes=True, vertical_spacing=min(0.04, 0.25 / max(n_s - 1, 1)))
 inwin = Fs[(Fs.end_time >= start) & (Fs.start_time <= end)]
 for i, s in enumerate(sensors, start=1):
     mode = "lines+markers" if len(wd) <= 400 else "lines"
-    fig.add_trace(go.Scatter(x=wd["__ts__"], y=wd[s], mode=mode, name=s, line=dict(width=1.3, color=COLORS[i - 1]),
+    fig.add_trace(go.Scatter(x=wd["__ts__"], y=wd[s], mode=mode, name=s, line=dict(width=1.3, color=COLORS[(i - 1) % len(COLORS)]),
                              marker=dict(size=4), hovertemplate="%{x|%d %b %Y %H:%M:%S}<br>%{y}<extra>" + s + "</extra>"),
                   row=i, col=1)
     fig.update_yaxes(title_text=s[:28], row=i, col=1)
@@ -264,7 +267,7 @@ for i, s in enumerate(sensors, start=1):
             half = (w["__ts__"].diff().median() or pd.Timedelta("1min")) / 2
             a, b = a - half, b + half
         fig.add_vrect(x0=a, x1=b, fillcolor="#e03b3b", opacity=0.18, line_width=0, row=i, col=1)
-fig.update_layout(height=170 + 210 * len(sensors), showlegend=False, margin=dict(l=10, r=10, t=10, b=10),
+fig.update_layout(height=80 + row_px * n_s, showlegend=False, margin=dict(l=10, r=10, t=10, b=10),
                   hovermode="x unified")
 st.plotly_chart(fig, width="stretch")
 

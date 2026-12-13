@@ -82,3 +82,59 @@ def test_decisions_then_approval_lock(built):
     assert D.approval_status("demo").startswith("CHANGED")
     with pytest.raises(PermissionError):
         D.load_piece(pid, data_root=kw["data_root"], contexts=kw["contexts"], configs=kw["configs"])
+
+
+def test_decision_with_empty_period_covers_all_flags_of_its_rule(built):
+    """An empty start/end means 'any time' (pandas stores it as NaT, which must not be read as a period)."""
+    kw, scr, reviews = built
+    flags = pd.read_csv(scr / "demo" / "full" / "candidate_flags.csv", dtype=str, keep_default_na=False)
+    rules = sorted(set(flags.loc[~flags.category.isin(["structural_issue", "statistical_candidate",
+                                                       "documented_process_event"]), "rule"]))
+    assert rules
+    pd.DataFrame([{"item_id": f"T-{i}", "dataset": "demo", "job": "full", "rule": r, "channels": "*",
+                   "start_time": "", "end_time": "", "reviewer_decision": "plausible_normal_operation",
+                   "defect_type": "", "decision_evidence": "test", "reviewer": "tester",
+                   "decision_date": "2026-01-01T00:00:00"} for i, r in enumerate(rules)]
+                 # one other line with a real period, as in real files (the period columns then hold times)
+                 + [{"item_id": "T-dated", "dataset": "demo", "job": "full", "rule": "no_such_rule", "channels": "*",
+                     "start_time": str(flags.start_time.iloc[0]), "end_time": str(flags.end_time.iloc[0]),
+                     "reviewer_decision": "plausible_normal_operation", "defect_type": "",
+                     "decision_evidence": "test", "reviewer": "tester", "decision_date": "2026-01-01T00:00:00"}]
+                 ).to_csv(reviews / "decisions_tester.csv", index=False)
+    s = D.annotate_job("demo", "full", **kw)
+    assert s["flags_pending"] == 0
+
+
+def test_dataset_a_written_as_real_data(built):
+    """A_data.parquet holds exactly the original values of every clean piece, and nothing else."""
+    from pathlib import Path
+    from fyp_checker.context import load_catalog
+    from fyp_checker.ingest import read_job
+    from fyp_checker.pipeline import _resolved_spec, load_config
+    kw, scr, reviews = built
+    s = D.annotate_job("demo", "full", **kw)
+    out = D.DATASETS_OUT / "demo" / "full"
+    a = pd.read_parquet(out / "A_data.parquet")
+    pieces = pd.read_csv(out / "A_pieces.csv", dtype={"piece_id": str, "name": str, "channels": str})
+    pt = _labels(kw)
+    ds = load_catalog(Path(kw["contexts"]))["demo"]
+    cfg, _ = load_config(Path(kw["configs"]) / "demo.yaml")
+    spec = next(x for x in cfg["inputs"] if x["job"] == "full")
+    L = read_job(ds, "full", {**_resolved_spec(spec, kw["data_root"]), "_contexts_root": str(kw["contexts"])},
+                 kw["data_root"])
+    raw = L.df.set_index("__row_id__")
+    assert s["A_data_rows"] == len(a)
+    for i, p in enumerate(pieces.itertuples(index=False)):
+        col = f"{p.channels.split(';')[0]}__piece" if p.kind == "channel" else f"__set_{p.name}__piece"
+        rows = a[a[col] == i]
+        assert len(rows) == p.n_rows
+        assert rows.__row_id__.min() == p.start_row_id and rows.__row_id__.max() == p.end_row_id
+        for c in p.channels.split(";"):
+            assert (rows[c].to_numpy() == pd.to_numeric(raw.loc[rows.__row_id__, c]).to_numpy()).all()
+        x = D.load_piece(p.piece_id, require_approval=False)
+        assert len(x) == p.n_rows and int(x["__event__"].sum()) == p.n_event_rows
+    for c in L.channels:                                             # no value outside a piece of its channel
+        outside = a[f"{c}__piece"] < 0
+        assert a.loc[outside, c].isna().all()
+        lab = pt.set_index("__row_id__").loc[a.__row_id__, f"{c}__label"].to_numpy()
+        assert not pd.Series(lab[~outside.to_numpy()]).isin(["real_defect", "pending", "boundary"]).any()

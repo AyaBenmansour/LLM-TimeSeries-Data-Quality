@@ -1,7 +1,7 @@
 # Screening configuration — BDG2 selected 15-meter electricity pilot (publisher RAW table).
 # Meters are independent buildings: NO cross-building multivariate intersection.
 dataset: bdg2
-config_version: bdg2-screen-0.2.0
+config_version: bdg2-screen-0.2.1
 inputs:
   - job: raw_electricity_pilot15
     path: bdg2/data/building-data-genome-project-2/data/meters/raw/electricity.csv
@@ -15,7 +15,8 @@ time:
   gap_threshold_s: 3600
 constant_run:
   channels: ["@all"]
-  min_points: 12                    # prior pilot: exact constant runs >= 12 h
+  min_points: 3                     # exact repeats >= 3 h. Set from the data: 13 of the 15 meters never
+                                    # repeat a non-zero value for 3 h (the earlier pilot used 12 h, no stated reason)
   category: uncertain_requires_review
   action: hold
   rationale: Stale value or genuine flat load (weekend/limited resolution); cause unknown.

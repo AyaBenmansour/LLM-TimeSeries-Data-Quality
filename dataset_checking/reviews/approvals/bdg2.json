@@ -4,19 +4,19 @@
     "raw_electricity_pilot15"
   ],
   "approved_by": "wissam",
-  "approved_on": "2026-12-09T19:08:10",
+  "approved_on": "2026-12-13T14:15:35",
   "note": "",
-  "fingerprint": "a0991fa18d805683c4c7aecb7eba8bf47bbacf003732ab10bde36ce0053f6244",
+  "fingerprint": "8cbd948acc0d163299694ba7e298121ded743d3da211b523059592c251d06f0e",
   "counts": {
     "raw_electricity_pilot15": {
       "rows": 17544,
-      "pieces": 80,
+      "pieces": 65,
       "cells_by_label": {
-        "allowed": 262689,
+        "allowed": 259201,
         "event": 0,
         "boundary": 12,
         "pending": 0,
-        "real_defect": 459
+        "real_defect": 3947
       }
     }
   }

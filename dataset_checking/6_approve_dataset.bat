@@ -6,7 +6,7 @@ if not exist .venv\Scripts\python.exe (
   pause
   exit /b 1
 )
-echo Step 3: approve a dataset (its labels B and clean pieces A are then locked for injection)
+echo Step 3: approve a dataset (its labels B and its data A are then locked for injection)
 echo.
 .venv\Scripts\python.exe -m fyp_checker datasets-status
 echo.

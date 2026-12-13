@@ -11,12 +11,17 @@ Dataset A (clean + injected)
     Clean pieces of the same series: the series is cut at every real defect, pending value,
     boundary and gap, and never joined back. Events stay inside the pieces, marked so that
     nothing is injected on top of them. Pieces shorter than ``segments.min_points`` of the
-    dataset's config are dropped. The injector reads these pieces.
+    dataset's config are dropped. A is written as real data: ``A_data.parquet`` holds the clean
+    values only (one column per channel, empty outside its pieces), the piece number of every
+    value, and an event marker; ``A_pieces.csv`` is its table of contents. The injector reads A
+    with ``load_piece`` / ``load_dataset_a`` and never needs the original files.
 
 Step 3: approval per dataset
-    ``approve`` stores a fingerprint of B's labels and A's pieces in
-    ``reviews/approvals/<dataset>.json``. ``load_piece`` refuses a dataset that is not approved,
-    or whose labels or pieces changed after the approval (new decisions, new data, new code).
+    ``approve`` stores a fingerprint of B's labels, A's pieces and A's data in
+    ``reviews/approvals/<dataset>.json``. The data part is a hash of the table's content, not of
+    the file bytes, so the same data gives the same fingerprint on every computer.
+    ``load_piece`` refuses a dataset that is not approved, or that changed after the approval
+    (new decisions, new data, new code).
 
 Where the labels come from, in this order of authority:
 1. the human decisions (``reviews/decisions_*.csv``; latest ``decision_date`` per item wins);
@@ -111,6 +116,12 @@ def read_decisions(reviews: Path = REVIEWS) -> pd.DataFrame:
     d = d[d.reviewer_decision != ""]
     d = d.sort_values("decision_date", kind="stable").drop_duplicates("item_id", keep="last")
     return d.reset_index(drop=True)
+
+
+def _has_time(v) -> bool:
+    """True when a decision gives a time. An empty period is stored by pandas as NaT/NaN, not None,
+    so 'is None' is not enough: an empty period means the decision covers its rule and channels at any time."""
+    return v is not None and not pd.isna(v)
 
 
 def _chan_list(s: str, all_channels: list[str]) -> list[str]:
@@ -222,7 +233,7 @@ def annotate_job(key: str, job: str, *, data_root=None, contexts=None, configs=N
             if dch not in ("*", "") and dset != {c.strip() for c in f.channels.split(";")} \
                     and f.channel not in dset and not fch <= dset:
                 continue
-            if d.tstart is not None and not (d.tstart <= f.tstart <= d.tend):
+            if _has_time(d.tstart) and not (d.tstart <= f.tstart <= d.tend):
                 continue
             cover[i] = j                                  # dec is sorted by date: last match = latest
 
@@ -274,11 +285,11 @@ def annotate_job(key: str, job: str, *, data_root=None, contexts=None, configs=N
     # --- decisions with their own period: events, boundaries, and defects that cover no flag
     for j, d in dec.iterrows():
         label = DECISION_LABEL.get(d.reviewer_decision)
-        if label is None or label == ALLOWED or d.tstart is None:
+        if label is None or label == ALLOWED or not _has_time(d.tstart):
             continue
         if label == DEFECT and j in covered_dec:
             continue
-        lo, hi = (d.tstart, d.tend if d.tend is not None else d.tstart)
+        lo, hi = (d.tstart, d.tend if _has_time(d.tend) else d.tstart)
         sel = np.where((tnum >= lo) & (tnum <= hi))[0]
         if not len(sel):
             continue
@@ -362,6 +373,7 @@ def annotate_job(key: str, job: str, *, data_root=None, contexts=None, configs=N
                                            "n_event_rows", "injectable_rows"])
     pieces["piece_id"] = [f"{key}:{job}:P{i:05d}" for i in range(len(pieces))]
     pieces.to_csv(out / "A_pieces.csv", index=False)
+    a_rows = _write_a_data(out, df, chans, rid, ts, groups, lab, pieces)
 
     # --- summary
     summ = {"dataset": key, "job": job, "rows": n, "channels": len(chans), "cells": n * len(chans),
@@ -369,7 +381,7 @@ def annotate_job(key: str, job: str, *, data_root=None, contexts=None, configs=N
             "cells_by_label": {LABEL_NAMES[k]: int(sum((lab.code[c] == k).sum() for c in chans)) for k in LABEL_NAMES},
             "rows_with_real_defect": int(np.any([lab.code[c] == DEFECT for c in chans], axis=0).sum()),
             "defect_cells_by_type": _type_counts(lab, chans),
-            "pieces": int(len(pieces)), "min_points": min_pts,
+            "pieces": int(len(pieces)), "min_points": min_pts, "A_data_rows": a_rows,
             "rows_in_channel_pieces_mean_share": float(np.mean([
                 pieces.loc[pieces.name == c, "n_rows"].sum() / n for c in chans])) if n else 0.0,
             "built": dt.datetime.now().isoformat(timespec="seconds")}
@@ -384,6 +396,58 @@ def annotate_job(key: str, job: str, *, data_root=None, contexts=None, configs=N
         f"{summ['cells_by_label']['event']} event cells, {summ['cells_by_label']['pending']} pending, "
         f"{len(gap_labels)} gaps) | A: {len(pieces)} pieces")
     return summ
+
+
+def _set_col(name: str) -> str:
+    return f"__set_{name}__piece"
+
+
+def _write_a_data(out: Path, df: pd.DataFrame, chans, rid, ts, groups, lab: _Labels, pieces: pd.DataFrame) -> int:
+    """Write dataset A as real data (A_data.parquet): only rows that belong to a clean piece.
+
+    Columns: __row_id__, __ts__, __group__; per channel <c> (its value inside one of its channel
+    pieces, empty elsewhere), <c>__piece (piece number, -1 outside) and <c>__event (a real event:
+    do not inject there); per group of channels __set_<name>__piece."""
+    n = len(rid)
+    piece_no = {c: np.full(n, -1, np.int32) for c in chans}
+    set_no: dict[str, np.ndarray] = {}
+    for i, p in enumerate(pieces.itertuples(index=False)):
+        a, b = int(np.searchsorted(rid, p.start_row_id)), int(np.searchsorted(rid, p.end_row_id))
+        if p.kind == "channel":
+            piece_no[p.name][a:b + 1] = i
+        else:
+            set_no.setdefault(p.name, np.full(n, -1, np.int32))[a:b + 1] = i
+    keep = np.zeros(n, bool)
+    for arr in list(piece_no.values()) + list(set_no.values()):
+        keep |= arr >= 0
+    cols = {"__row_id__": rid[keep], "__ts__": ts.to_numpy()[keep], "__group__": groups[keep]}
+    for c in chans:
+        inside = piece_no[c] >= 0
+        v = pd.to_numeric(df[c], errors="coerce").to_numpy(dtype="float64")
+        cols[c] = np.where(inside, v, np.nan)[keep]
+        cols[f"{c}__piece"] = piece_no[c][keep]
+        cols[f"{c}__event"] = ((lab.code[c] == EVENT) & inside)[keep]
+    for name, arr in set_no.items():
+        cols[_set_col(name)] = arr[keep]
+    a = pd.DataFrame(cols)
+    a.columns = [str(c) for c in a.columns]
+    a.to_parquet(out / "A_data.parquet", index=False)
+    return int(keep.sum())
+
+
+_HASH_CACHE: dict[tuple, str] = {}
+
+
+def _content_hash(path: Path) -> str:
+    """Hash of a parquet table's content (column names + values), independent of the parquet writer."""
+    st = path.stat()
+    k = (str(path), st.st_mtime_ns, st.st_size)
+    if k not in _HASH_CACHE:
+        d = pd.read_parquet(path)
+        h = hashlib.sha256("|".join(map(str, d.columns)).encode())
+        h.update(pd.util.hash_pandas_object(d, index=False).to_numpy().tobytes())
+        _HASH_CACHE[k] = h.hexdigest()
+    return _HASH_CACHE[k]
 
 
 def _type_counts(lab: _Labels, chans) -> dict:
@@ -443,9 +507,13 @@ def fingerprint(key: str) -> tuple[str, list[str]]:
         raise FileNotFoundError(f"{key}: datasets not built yet (run 5_build_datasets.bat)")
     h = hashlib.sha256()
     for j in jobs:
+        if not (j / "A_data.parquet").exists():
+            raise FileNotFoundError(f"{key}/{j.name}: dataset A data missing (run 5_build_datasets.bat again)")
         for f in ("B_labels.csv", "A_pieces.csv"):
             h.update(f"{j.name}/{f}".encode())
             h.update((j / f).read_bytes())
+        h.update(f"{j.name}/A_data.parquet".encode())
+        h.update(_content_hash(j / "A_data.parquet").encode())
     return h.hexdigest(), [j.name for j in jobs]
 
 
@@ -487,34 +555,40 @@ def status(log=print) -> dict:
     return out
 
 
-def load_piece(piece_id: str, *, data_root=None, contexts=None, configs=None, require_approval=True) -> pd.DataFrame:
-    """Values of one clean piece of dataset A, for the injector.
+def _require_approved(key: str) -> None:
+    st = approval_status(key)
+    if not st.startswith("approved by"):
+        raise PermissionError(f"{key}: {st}. Approve the dataset first (6_approve_dataset.bat).")
+
+
+def load_piece(piece_id: str, *, require_approval=True, **_ignored) -> pd.DataFrame:
+    """Values of one clean piece of dataset A, for the injector (read from A_data.parquet).
 
     Columns: __row_id__, __ts__, the piece's channels, and __event__ (True on rows of a real event:
     do not inject there). Refuses a dataset that is not approved or changed since its approval."""
-    key, job, _ = piece_id.split(":")
+    key, job, num = piece_id.split(":")
     if require_approval:
-        st = approval_status(key)
-        if not st.startswith("approved by"):
-            raise PermissionError(f"{key}: {st}. Approve the dataset first (6_approve_dataset.bat).")
-    pieces = pd.read_csv(DATASETS_OUT / key / job / "A_pieces.csv", dtype={"piece_id": str})
+        _require_approved(key)
+    d = DATASETS_OUT / key / job
+    pieces = pd.read_csv(d / "A_pieces.csv", dtype={"piece_id": str, "name": str, "channels": str})
     p = pieces[pieces.piece_id == piece_id].iloc[0]
     chans = p.channels.split(";")
-    contexts = Path(contexts or DEFAULTS["contexts"])
-    configs = Path(configs or DEFAULTS["configs"])
-    data_root = Path(data_root or DEFAULTS["data_root"])
-    ds = load_catalog(contexts)[key]
-    cfg, _ = load_config(configs / f"{key}.yaml")
-    spec = next(s for s in cfg["inputs"] if s["job"] == job)
-    L = read_job(ds, job, {**_resolved_spec(spec, data_root), "_contexts_root": str(contexts)}, data_root)
-    df = L.df.sort_values("__row_id__", kind="stable")
-    df = df[(df.__row_id__ >= p.start_row_id) & (df.__row_id__ <= p.end_row_id)]
-    lab = pd.read_parquet(DATASETS_OUT / key / job / "B_point_labels.parquet",
-                          columns=["__row_id__"] + [f"{c}__label" for c in chans])
-    lab = lab[(lab.__row_id__ >= p.start_row_id) & (lab.__row_id__ <= p.end_row_id)]
-    ev = np.zeros(len(lab), bool)
-    for c in chans:
-        ev |= (lab[f"{c}__label"] == "event").to_numpy()
-    out = df[["__row_id__", "__ts__"] + chans].reset_index(drop=True)
-    out["__event__"] = ev
+    col = f"{chans[0]}__piece" if p.kind == "channel" else _set_col(p["name"])
+    i = int(num.lstrip("P"))
+    x = pd.read_parquet(d / "A_data.parquet", columns=["__row_id__", "__ts__", col] + chans
+                        + [f"{c}__event" for c in chans], filters=[(col, "==", i)])
+    x = x.sort_values("__row_id__", kind="stable").reset_index(drop=True)
+    if len(x) != p.n_rows or x[chans].isna().any().any():
+        raise ValueError(f"{piece_id}: A_data.parquet does not match A_pieces.csv (rebuild with 5_build_datasets.bat)")
+    out = x[["__row_id__", "__ts__"] + chans].copy()
+    out["__event__"] = x[[f"{c}__event" for c in chans]].any(axis=1).to_numpy()
     return out
+
+
+def load_dataset_a(key: str, job: str, *, require_approval=True) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The whole dataset A of one dataset job: (A_data table, A_pieces table)."""
+    if require_approval:
+        _require_approved(key)
+    d = DATASETS_OUT / key / job
+    return (pd.read_parquet(d / "A_data.parquet"),
+            pd.read_csv(d / "A_pieces.csv", dtype={"piece_id": str, "name": str, "channels": str}))

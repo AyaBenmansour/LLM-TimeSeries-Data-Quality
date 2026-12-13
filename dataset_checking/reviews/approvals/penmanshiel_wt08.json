@@ -4,9 +4,9 @@
     "hourly_parquet"
   ],
   "approved_by": "wissam",
-  "approved_on": "2026-12-09T19:09:18",
+  "approved_on": "2026-12-13T14:17:46",
   "note": "",
-  "fingerprint": "8d34e74ff3ca9f0e56ad46b31c0d8c0886567439f63e2274f3980ba117081941",
+  "fingerprint": "7a5f340639ee56fdbe55694ad9f19d4b901176c41fad201b5880683f80902a65",
   "counts": {
     "hourly_parquet": {
       "rows": 25867,

@@ -107,11 +107,14 @@ datasets:
       - {id: missing_measurements, previous: 57, current: {job: raw_electricity_pilot15, rule: missing_value_empty, stat: obs}}
       - {id: missing_intervals, previous: 28, current: {job: raw_electricity_pilot15, rule: missing_value_empty, stat: flags}}
       - {id: zero_readings, previous: 2, current: {job: raw_electricity_pilot15, rule: zero_electricity_reading, stat: obs}}
-      - {id: constant_ge12h_observations, previous: 169, current: {job: raw_electricity_pilot15, rule: long_exact_constant, stat: obs}}
+      - id: constant_ge12h_observations
+        previous: 169
+        current: {job: raw_electricity_pilot15, rule: long_exact_constant, stat: obs}
+        definition_note: Threshold lowered from 12 h to 3 h (bdg2-screen-0.2.1), so the current count is larger by design.
       - id: constant_ge12h_intervals
         previous: 12
         current: {job: raw_electricity_pilot15, rule: long_exact_constant, stat: flags}
-        definition_note: Same 169 observations; v0.2 merges two adjacent runs into one interval (11 vs 12).
+        definition_note: Threshold lowered from 12 h to 3 h (bdg2-screen-0.2.1), so the current count is larger by design.
       - id: local_deviation_observations
         previous: 924
         current: {job: raw_electricity_pilot15, rule: local_outlier, stat: obs}

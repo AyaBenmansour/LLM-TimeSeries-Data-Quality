@@ -23,6 +23,7 @@ Everything is done by double-clicking the `.bat` files of this folder, in this o
 | `4_make_decisions_file.bat` | creates / checks your decisions file |
 | `5_build_datasets.bat` | step 2: builds dataset B (labels) and dataset A (clean pieces) |
 | `6_approve_dataset.bat` | step 3: you approve a dataset; it is then locked for injection |
+| `7_view_datasets.bat` | shows datasets A and B: plots and lists (after step 5) |
 
 You need Windows and Python 3 installed (`py` or `python` in a terminal). The first run of
 `1_run_checks.bat` installs the Python packages by itself (a few minutes, once).
@@ -94,7 +95,7 @@ not recomputed.
 
 Double-click **`2_view_signals.bat`**; it opens in the browser.
 
-- Choose the dataset and up to 4 sensors at the top.
+- Choose the dataset and the sensors at the top (as many as you want).
 - Move in time with **back / next**, or jump with **previous flag / next flag**.
 - Flags are the red bands. The table under the plot lists the flags of the window shown,
   with a plain-language name and a **Decision** column (what the decisions files say, or
@@ -188,6 +189,7 @@ it reads all the decisions files and writes, in `results/datasets/<dataset>/<job
 | `B_labels.csv` | dataset B as a list: every labelled period (label, type, channels, start, end, which decision it comes from) |
 | `B_point_labels.parquet` | dataset B value by value: for each row and channel, its label and type; `__gap_after__` marks a gap after the row |
 | `A_pieces.csv` | dataset A: the clean pieces (one channel, or a group of channels), their start/end, length, and how many rows are a real event (no injection there) |
+| `A_data.parquet` | dataset A as real data: only the clean values (one column per sensor, empty outside its pieces), the piece number of every value (`<sensor>__piece`, and `__set_<group>__piece` for groups of sensors) and `<sensor>__event` (a real event: no injection there). The injector reads this file, not the original data |
 | `summary.json` | counts: real defects by type, events, gaps, pieces |
 
 How each value is labelled:
@@ -205,13 +207,25 @@ pieces shorter than the minimum length of the dataset's config are dropped.
 
 If the window says some flags are **not decided yet**, decide them (Step 4) and build again.
 
+### Look at A and B
+
+Double-click **`7_view_datasets.bat`** (it opens in the browser). Four tabs:
+
+| Tab | What you see |
+|---|---|
+| Overview | one line per sensor: green = clean pieces of A, red = real defects, blue = real events, purple = boundaries, orange = not decided, grey = gaps |
+| Dataset B | the original series step by step, every value coloured by its label; jump to the next real defect / event / gap; table of the labels in the window |
+| Dataset A | one clean piece at a time (per sensor or per group), with what was cut around it in grey and why it stops there; event rows in blue (no injection there) |
+| As a list | the labelled periods of B, the pieces of A, and the data rows with their label and their piece, with filters and a CSV download |
+
 ## Step 6. Approve each dataset
 
 Look at the summary (and at the signals if needed). If it is right, double-click
 **`6_approve_dataset.bat`**, type the dataset name and your name. This saves
-`reviews/approvals/<dataset>.json` with a fingerprint of that dataset's A and B.
+`reviews/approvals/<dataset>.json` with a fingerprint of that dataset's A (pieces and data) and B.
 
-- The injector only takes pieces of an **approved** dataset.
+- The injector only takes pieces of an **approved** dataset (in Python: `load_piece(piece_id)`
+  for one piece, or `load_dataset_a(dataset, job)` for the whole of A).
 - If anything changes afterwards (a decision, the data, the code), the fingerprint no longer
   matches: the dataset shows **CHANGED since approval** and must be approved again.
 - A dataset with undecided flags cannot be approved.
