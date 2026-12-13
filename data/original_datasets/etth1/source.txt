@@ -7,3 +7,5 @@ Downloaded by: Wissam
 Licence: CC BY-ND 4.0
 Paper: Zhou et al. 2021, Informer, AAAI (arXiv 2012.07436)
 Notes: original file, not modified
+SHA-256 of the files as stored here (recomputed on 13 Dec 2026; any change to a file gives a different code):
+  data/ETTh1.csv  f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066

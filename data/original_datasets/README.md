@@ -64,6 +64,9 @@ To use data stored somewhere else, either give the folder on the command line
 3. Add a `source.txt` in the dataset folder: where it was downloaded (link), the date, the
    licence and the SHA-256 checksum of each file. This is the only file of the dataset that goes
    to GitHub.
+   To get the SHA-256 of a file on Windows, open a terminal in the folder and type
+   `certutil -hashfile <file name> SHA256`. The checker also records it, in
+   `dataset_checking/results/screening/<dataset>/<job>/run_manifest.json` (`input_files`).
 
 ## Adding a new dataset later (no Python needed)
 

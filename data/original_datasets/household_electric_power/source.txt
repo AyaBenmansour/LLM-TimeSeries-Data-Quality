@@ -8,3 +8,5 @@ Licence: CC BY 4.0
 Creators: Georges Hebrail, Alice Berard
 Citation: Hebrail, G. and Berard, A. (2006). Individual Household Electric Power Consumption [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54
 Notes: original zip, not unzipped, not modified. Missing values are written "?" in the file
+SHA-256 of the files as stored here (recomputed on 13 Dec 2026; any change to a file gives a different code):
+  data/individual+household+electric+power+consumption.zip  9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff

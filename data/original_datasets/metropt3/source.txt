@@ -8,3 +8,5 @@ Licence: CC BY 4.0
 Creators: Narjes Davari, Bruno Veloso, Rita Ribeiro, Joao Gama (INESC TEC, University of Porto)
 Paper: Davari et al. 2021, "Predictive maintenance based on anomaly detection using deep learning for air production unit in the railway industry", IEEE DSAA 2021
 Notes: original zip, not unzipped, not modified
+SHA-256 of the files as stored here (recomputed on 13 Dec 2026; any change to a file gives a different code):
+  data/metropt+3+dataset.zip  aab991a970e58210de853bb8078ce0e63abb4d9412fdc5c79792dae3d8e1721a
