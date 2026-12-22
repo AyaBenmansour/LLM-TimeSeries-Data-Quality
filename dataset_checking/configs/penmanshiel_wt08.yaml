@@ -1,0 +1,16 @@
+# Senvion MM82, 2,050 kW: rotor up to 17.1 rpm, generator up to 1,800 rpm.
+# The maximum of these three channels is the turbine's own maximum + 20 %.
+file: penmanshiel_wt08/dataset/penmanshiel_hourly_wt08.parquet
+
+time:
+  column: datetime
+  interval: 1h
+
+channels:
+  Wind speed (m/s): {min: 0, max: 50}
+  Power (kW): {min: -100, max: 2460}      # slightly negative when the turbine is stopped
+  Rotor speed (RPM): {min: 0, max: 20.5}
+  Generator RPM (RPM): {min: 0, max: 2160}
+
+windows:
+  length: 128

@@ -1,0 +1,20 @@
+# Copy this file to configs/<dataset>.yaml and fill it in.
+file: my_dataset/data.csv        # inside the data folder; .csv, .csv.gz, .zip (one csv), .parquet or .nc
+
+time:
+  column: timestamp
+  interval: 1min                 # normal time between two rows
+  tolerance: 0s                  # accepted deviation, e.g. 3s for an irregular logger
+  format: null                   # e.g. "%d/%m/%Y %H:%M"; null = found automatically
+
+group_column: null               # column with the station, node or run, if the file has several
+missing_codes: []                # codes that mean "missing", e.g. [-9999, "?"]
+read_options: {}                 # extra options for the pandas reader, e.g. {sep: ";", decimal: ","}
+
+channels:                        # only these channels are read and checked
+  temperature: {min: -40, max: 60}
+  power: {min: 0}                # leave out min or max if there is no physical limit
+
+windows:
+  length: 256                    # in rows
+  stride: 256                    # leave out for windows that do not overlap

@@ -1,0 +1,9 @@
+numpy
+pandas>=2.0
+pyyaml
+pyarrow
+pytest
+
+# only for .nc files
+xarray
+netCDF4
