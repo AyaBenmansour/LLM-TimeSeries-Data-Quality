@@ -19,8 +19,9 @@ def exceedance(values: np.ndarray, lower: float, upper: float) -> float:
 
 def error_matches(clean: np.ndarray, values: np.ndarray, expected, tolerance: float) -> bool:
     """Compare in error units, accounting for rounding when adding to a large baseline."""
-    roundoff = np.spacing(np.maximum(np.abs(values), np.abs(clean)))
-    return bool(np.all(np.abs((values - clean) - expected) <= np.maximum(tolerance, roundoff)))
+    roundoff = np.spacing(np.nan_to_num(np.maximum(np.abs(values), np.abs(clean))))
+    gap = np.isnan(clean) & np.isnan(values)  # already missing in the original record
+    return bool(np.all(gap | (np.abs((values - clean) - expected) <= np.maximum(tolerance, roundoff))))
 
 
 def range_checks(c: Context, values: np.ndarray, local=None) -> tuple[list, dict]:
@@ -73,14 +74,15 @@ def burst_checks(c: Context, values: np.ndarray, profile: np.ndarray, amplitude:
     return checks + intervals, metrics
 
 
-def noise_checks(c: Context, values: np.ndarray, target: float) -> tuple[list, dict]:
+def noise_checks(c: Context, values: np.ndarray, target: float, natural=None) -> tuple[list, dict]:
     residuals = c.reference.residuals[c.idx]
     clean_std = float(np.std(residuals))
-    checks = [check("healthy_segment_residual_variation", np.isfinite(clean_std) and clean_std > 0,
+    start = clean_std if natural is None else natural
+    checks = [check("healthy_segment_residual_variation", np.isfinite(start) and start > 0,
                     clean_residual_std=clean_std)]
     # Keep the same clean smoother on both sides of the ratio.
     corrupt_std = float(np.std(residuals + (values - c.x[c.idx])))
-    achieved = corrupt_std / clean_std
+    achieved = corrupt_std / start
     checks.append(check("increased_residual_variability", achieved > 1,
                         achieved_ratio=achieved, target_ratio=target))
     tolerance = c.p["ratio_relative_tolerance"]

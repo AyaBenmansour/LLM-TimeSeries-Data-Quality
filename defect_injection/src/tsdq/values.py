@@ -8,6 +8,7 @@ import numpy as np
 
 from .config import map_severity
 from .core import Candidate, Context, Phase, Reject, check
+from .resolution import quantize
 from .value_checks import burst_checks, clipping_checks, error_matches, noise_checks, range_checks
 
 
@@ -43,20 +44,26 @@ def _phase(c: Context, values: np.ndarray, *, metrics=None, idx=None) -> Phase:
     return Phase(c.family, c.subtype, c.idx if idx is None else idx, values=values, metrics=metrics or {})
 
 
+def _stored(c: Context, values, idx=None) -> np.ndarray:
+    """Write values as the sensor would. Unchanged readings keep their exact value."""
+    return quantize(values, c.grid, clean=c.x[c.idx if idx is None else idx])
+
+
 def _tail(c: Context, setting, start: int) -> np.ndarray:
     length = len(c.x) - start if setting == "to_end" else int(setting)
     if length < 1 or length > len(c.x) - start:
         raise Reject("tail_outside_recording", requested_samples=length, available_samples=len(c.x) - start)
     idx = np.arange(start, start + length)
-    if not np.all(np.isfinite(c.x[idx])):
+    if not (np.isfinite(c.x[idx[-1]]) if c.native_gaps else np.all(np.isfinite(c.x[idx]))):
         raise Reject("tail_requires_observed_clean_values")
     return idx
 
 
 def _bias_tail(c: Context, idx: np.ndarray, offset: float) -> Phase:
-    values = c.x[idx] + offset
+    values = _stored(c, c.x[idx] + offset, idx)
     check("constant_bias_tail", error_matches(c.x[idx], values, offset, c.tolerance), offset=offset)
-    check("bias_tail_meaningful", np.all(np.abs(values - c.x[idx]) > c.tolerance), offset=offset)
+    observed = np.isfinite(c.x[idx])
+    check("bias_tail_meaningful", np.all(np.abs(values - c.x[idx])[observed] > c.tolerance), offset=offset)
     return Phase("bias", None, idx, values=values, metrics={"offset": offset},
                  params={"phase": "held_offset", "follows_family": c.family, "offset": offset})
 
@@ -70,7 +77,7 @@ def _point(c: Context) -> Candidate:
                             clean_value=x[0], lower=c.stats.lower, upper=c.stats.upper))
     reference = c.stats if local is None else local
     offset, params = _amplitude(c, reference)
-    values = x + offset
+    values = _stored(c, x + offset)
     intervals, metrics = range_checks(c, values, local)
     metrics["perturbation"] = float(values[0] - x[0])
     metric = "global_exceedance" if local is None else "local_exceedance"
@@ -121,7 +128,7 @@ def _burst(c: Context) -> Candidate:
     shape = c.p["shape"] or str(c.rng.choice(c.p["shapes"], p=c.p["probabilities"]))
     decay = _number(c, "decay")
     profile = burst_shape(shape, len(c.idx), decay)
-    values = c.x[c.idx] + amplitude * profile
+    values = _stored(c, c.x[c.idx] + amplitude * profile)
     checks, metrics = burst_checks(c, values, profile, amplitude, reference.rate, local)
     params.update(shape=shape, normalized_profile=profile.tolist(), decay=decay,
                   scale_mode=c.p["scale_mode"], typical_gap_seconds=reference.gap, end_mode=c.p["end_mode"])
@@ -139,11 +146,11 @@ def _burst(c: Context) -> Candidate:
 
 def _bias(c: Context) -> Candidate:
     amplitude, params = _amplitude(c, c.stats)
-    values = c.x[c.idx] + amplitude
+    values = _stored(c, c.x[c.idx] + amplitude)
     errors = values - c.x[c.idx]
     checks = [check("constant_additive_error", error_matches(c.x[c.idx], values, amplitude, c.tolerance),
                     offset=amplitude)]
-    return Candidate([_phase(c, values, metrics={"offset": float(np.mean(errors))})], params, checks)
+    return Candidate([_phase(c, values, metrics={"offset": float(np.nanmean(errors))})], params, checks)
 
 
 def _drift(c: Context) -> Candidate:
@@ -172,7 +179,7 @@ def _drift(c: Context) -> Candidate:
         tail = _tail(c, "to_end", idx[-1] + 1)
         idx = np.r_[idx, tail]
         errors = amplitude * ((c.t[idx] - times[0]) / span) ** exponent
-    values = c.x[idx] + errors
+    values = _stored(c, c.x[idx] + errors, idx)
     checks.append(check("drift_error_equation", error_matches(c.x[idx], values, errors, c.tolerance)))
     phases = [_phase(c, values, idx=idx, metrics={"peak_absolute_error": float(np.max(np.abs(errors))),
                                                  "final_offset": float(values[-1] - c.x[idx[-1]])})]
@@ -183,15 +190,17 @@ def _drift(c: Context) -> Candidate:
 
 def _scaling(c: Context) -> Candidate:
     x = c.x[c.idx]
-    movement = float(np.ptp(x))
+    movement = float(np.nanmax(x) - np.nanmin(x))
     checks = [check("dynamic_scaling_segment", movement > max(c.tolerance, c.p["minimum_movement"]),
                     clean_range=movement)]
     amplify = _direction(c, "amplify", "attenuate") > 0
     gain = _number(c, "gain_up" if amplify else "gain_down")
-    center = float(np.mean(x)) if c.p["center"] == "segment_mean" else float(c.p["center"])
-    values = (x - center) * gain + center
-    observed_gain = float(np.ptp(values) / movement)
-    roundoff = np.spacing(np.max(np.abs(values))) * 2 / movement
+    center = float(np.nanmean(x)) if c.p["center"] == "segment_mean" else float(c.p["center"])
+    values = _stored(c, (x - center) * gain + center)
+    observed_gain = float((np.nanmax(values) - np.nanmin(values)) / movement)
+    roundoff = np.spacing(np.nanmax(np.abs(values))) * 2 / movement
+    if c.grid is not None:  # each end of the range may move by up to one stored step
+        roundoff += 2 * max(c.grid.step, np.spacing(np.float32(np.nanmax(np.abs(values))))) / movement
     direction_matches = observed_gain > 1 if amplify else 0 < observed_gain < 1
     checks.append(check("measured_gain", direction_matches and np.isclose(observed_gain, gain,
                                                                          rtol=1e-10, atol=roundoff),
@@ -204,14 +213,23 @@ def _noise(c: Context) -> Candidate:
     checks = [check("noise_segment_length", len(c.idx) >= c.p["min_samples"],
                     actual_samples=len(c.idx), minimum=c.p["min_samples"])]
     ratio = _number(c, "target_ratio")
-    scale = c.stats.residual_scale
+    if c.p["scale_source"] == "segment":
+        # A rounded signal can show no residual at all. One stored step is then the smallest
+        # variation the sensor could have had, and it replaces zero as the starting level.
+        natural = float(np.std(c.reference.residuals[c.idx]))
+        floor = max(c.meta.get("resolution") or 0., c.grid.step if c.grid is not None else 0.)
+        scale = max(natural, floor)
+        sigma = np.sqrt((ratio * scale)**2 - natural**2) if np.isfinite(scale) else np.nan
+    else:
+        scale = c.stats.residual_scale
+        sigma = scale * np.sqrt(ratio**2 - 1)
     checks.append(check("healthy_residual_scale", np.isfinite(scale) and scale > 0, residual_scale=scale))
-    sigma = scale * np.sqrt(ratio**2 - 1)
     clean = c.x[c.idx]
-    values = clean + c.rng.normal(0, sigma, len(clean))
-    achieved, metrics = noise_checks(c, values, ratio)
+    values = _stored(c, clean + c.rng.normal(0, sigma, len(clean)))
+    achieved, metrics = noise_checks(c, values, ratio, scale if c.p["scale_source"] == "segment" else None)
     return Candidate([_phase(c, values, metrics=metrics)],
-                     {"target_ratio": ratio, "reference_residual_scale": scale, "sigma_injected": sigma},
+                     {"target_ratio": ratio, "reference_residual_scale": scale, "sigma_injected": sigma,
+                      "scale_source": c.p["scale_source"]},
                      checks + achieved)
 
 
@@ -232,9 +250,11 @@ def _flat(c: Context) -> Candidate:
                             movement=movement, required=required))
         params, metrics = {}, {"clean_max_departure": movement}
     else:
-        offset, params = _amplitude(c, c.stats)
-        hold = x[0] + offset
-        intervals, metrics = range_checks(c, np.asarray([hold]))
+        local = c.reference.local(c.idx) if c.p["range"] == "local" else None
+        offset, params = _amplitude(c, c.stats if local is None else local)
+        hold = float(quantize([x[0] + offset], c.grid)[0])
+        intervals, metrics = range_checks(c, np.asarray([hold]), local)
+        params["range"] = c.p["range"]
         checks.extend(intervals)
     values = np.full(x.shape, hold, dtype=float)
     checks.append(check("held_constant", np.all(values == hold), held_value=hold))
@@ -258,12 +278,14 @@ def _saturation(c: Context) -> Candidate:
                 raise Reject("cap_requires_reference_values")
             caps[name] = float(np.quantile(c.stats.values, _number(c, f"{name}_quantile"),
                                           method=c.stats.quantile_method))
+    if source != "hardware":
+        caps = {name: float(quantize([v], c.grid)[0]) if np.isfinite(v) else v for name, v in caps.items()}
     lower, upper = caps["lower"], caps["upper"]
     checks = [check("ordered_caps", lower < upper)]
     x = c.x[c.idx]
     coefficient = _number(c, "soft_coefficient")
     clipped = np.clip(x, lower, upper)
-    values = clipped + coefficient * (x - clipped)
+    values = _stored(c, clipped + coefficient * (x - clipped)) if coefficient else clipped
     conditional, metrics = clipping_checks(c, values, lower, upper, coefficient)
     params = {"lower_cap": lower if np.isfinite(lower) else None,
               "upper_cap": upper if np.isfinite(upper) else None,
@@ -284,11 +306,11 @@ def validate_value_params(key: str, p: dict) -> None:
     burst = amplitude | {"scale_mode", "shape", "shapes", "probabilities", "decay", "min_affected",
                          "noise_min_samples", "end_mode", "tail_samples", "residual_fraction"}
     fields = {
-        "spike": amplitude, "glitch": amplitude, "bias": amplitude, "outlier_flatline": amplitude,
+        "spike": amplitude, "glitch": amplitude, "bias": amplitude, "outlier_flatline": amplitude | {"range"},
         "global": burst, "contextual": burst,
         "drift": amplitude | {"exponent", "end_mode", "recovery_samples", "tail_samples"},
         "scaling": {"direction", "gain_up", "gain_down", "center", "minimum_movement"},
-        "noise": {"target_ratio", "min_samples", "ratio_relative_tolerance"},
+        "noise": {"target_ratio", "min_samples", "ratio_relative_tolerance", "scale_source"},
         "stuck": {"plausible_quantiles", "minimum_movement_scale"},
         "saturation": {"cap_source", "side", "upper_quantile", "lower_quantile", "min_capped_run",
                        "soft_coefficient"},
@@ -315,6 +337,7 @@ def validate_value_params(key: str, p: dict) -> None:
         "scale_mode": ("rate", "value"),
         "direction": ("random", "amplify", "attenuate") if key == "scaling" else ("random", "positive", "negative"),
         "end_mode": ("reset", "hold", "recovery", "continue") if key == "drift" else ("recovery", "non_recovery"),
+        "range": ("global", "local"), "scale_source": ("reference", "segment"),
         "cap_source": ("quantile", "hardware"), "side": ("lower", "upper", "both"),
     }
     for field in p.keys() & enums.keys():
@@ -363,15 +386,18 @@ def transform_value(c: Context) -> Candidate:
     idx = c.idx
     if (len(idx) == 0 or idx[0] < 0 or idx[-1] >= len(c.x) or not np.all(np.diff(idx) == 1)):
         raise Reject("requires_consecutive_clean_indices")
-    if not np.all(np.isfinite(c.x[idx])):
+    observed = np.isfinite(c.x[idx])
+    if not (observed[0] and observed[-1] if c.native_gaps else observed.all()):
         raise Reject("requires_observed_clean_values")
     candidate = TRANSFORMERS[c.key](c)
     for phase in candidate.phases:
-        errors = phase.values - c.x[phase.idx]
+        errors = (phase.values - c.x[phase.idx])[np.isfinite(c.x[phase.idx])]
         meaningful = np.abs(errors) > c.tolerance
-        candidate.checks.append(check("finite_meaningful_value_change", np.all(np.isfinite(phase.values))
+        candidate.checks.append(check("finite_meaningful_value_change", np.all(np.isfinite(errors))
                                       and np.any(meaningful), phase=phase.family, tolerance=c.tolerance))
         phase.metrics.update(peak_absolute_error=float(np.max(np.abs(errors))),
                              mean_absolute_error=float(np.mean(np.abs(errors))),
                              meaningful_points=int(np.sum(meaningful)))
+        if c.native_gaps:
+            phase.metrics["already_missing_in_support"] = int(len(phase.idx) - len(errors))
     return candidate

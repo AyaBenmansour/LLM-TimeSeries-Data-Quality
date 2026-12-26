@@ -27,6 +27,20 @@ MASK_COLUMNS = ["episode_id", "record_id", "source_record_id", "sensor_id", "kin
                 "recorded_timestamp", "clean_value", "prior_value", "corrupt_value", "dropped"]
 
 
+SCORABLE = "scorable"
+LONG_DEFECTS = {"bias", "drift", "scaling"}
+
+
+def _mark_scorable(clean, adapter):
+    """Rebuilt values may be crossed by long defects, but no repair of them can be scored."""
+    column = adapter["scorable_col"]
+    if column is None:
+        return clean
+    if column not in clean or not pd.api.types.is_bool_dtype(clean[column]) or clean[column].isna().any():
+        raise ValueError("scorable_col must name a true/false column without missing entries")
+    return clean.rename(columns={column: SCORABLE})
+
+
 def _channels(clean, external, cfg, metadata):
     adapter = cfg["adapter"]
     origin = clean.timestamp.min()
@@ -54,7 +68,8 @@ def _channels(clean, external, cfg, metadata):
         if "resolution" in chan_meta and (not np.isfinite(chan_meta["resolution"]) or chan_meta["resolution"] <= 0):
             raise ValueError(f"Invalid sensor resolution for {name}")
         channels[name] = Channel(name, records, elapsed_seconds(records.timestamp, adapter, origin),
-                                 train, chan_meta, calibration)
+                                 train, chan_meta, calibration,
+                                 scorable=records[SCORABLE].to_numpy() if SCORABLE in records else None)
     return channels
 
 
@@ -111,8 +126,11 @@ def _finalize_labels(channels, labels, masks):
 def _run_request(index, req, channels, cfg, rng, labels, rows, failures, rejections, allocate_ids):
     clocks = {name: c.t for name, c in channels.items()}
     eligible = {name: ~c.train for name, c in channels.items()}
-    if req.family != "timestamp":
+    if req.family != "timestamp" and req.family not in cfg["validation"]["native_gaps_allowed"]:
         eligible = {name: mask & np.isfinite(channels[name].x) for name, mask in eligible.items()}
+    if req.family not in LONG_DEFECTS:
+        eligible = {name: mask if channels[name].scorable is None else mask & channels[name].scorable
+                    for name, mask in eligible.items()}
     opportunities = 0
     accepted = 0
     diagnostics = {}
@@ -128,7 +146,7 @@ def _run_request(index, req, channels, cfg, rng, labels, rows, failures, rejecti
                 try:
                     for name, idx in placements.items():
                         c = channels[name]
-                        proposed.append(prepare(c, idx, req, _reference(c, req), cfg, candidate_rng))
+                        proposed.append(prepare(c, idx, req, _reference(c, req), cfg, candidate_rng, channels))
                 except Reject as exc:
                     last_reason = exc.reason
                     rejections.append({"plan_index": index, "opportunity": opportunities, "attempt": attempt,
@@ -165,7 +183,7 @@ class DefectInjector:
         severity_number(cfg["severity"])
         if not isinstance(cfg["plan"], list):
             raise ValueError("plan must be a list of episode requests")
-        clean = adapt(clean_df, cfg["adapter"], self.metadata)
+        clean = _mark_scorable(adapt(clean_df, cfg["adapter"], self.metadata), cfg["adapter"])
         columns = cfg["output"]["observation_columns"]
         if not isinstance(columns, list) or not columns or len(set(columns)) != len(columns) or set(columns) - set(clean):
             raise ValueError("observation_columns must select distinct existing columns")
@@ -218,6 +236,8 @@ class DefectInjector:
         if pd.api.types.is_integer_dtype(final_times) and masks.dropped.any():
             final_times = final_times.astype("UInt64" if pd.api.types.is_unsigned_integer_dtype(final_times) else "Int64")
         masks["final_timestamp"] = masks.record_id.map(final_times)
+        if SCORABLE in clean:
+            masks[SCORABLE] = masks.source_record_id.map(clean.set_index("record_id")[SCORABLE]).astype(bool)
         masks["finally_dropped"] = ~masks.record_id.isin(lookup.index)
         for label in labels:
             label["reference_visible"] = cfg["evaluation"]["reference_visible"]
@@ -228,7 +248,7 @@ class DefectInjector:
         if cfg["windows"]["lengths"]:
             windows = slice_windows(eval_clean, eval_corrupted, labels, masks, cfg["windows"],
                                     np.random.default_rng(window_seed))
-        missing_count = sum(int(c.occupied["missing"].sum()) for c in channels.values())
+        missing_count = int(masks.kind.eq("missing").sum())
         manifest = {"seed": int(self.seed), "config": cfg, "code_version": _version(),
                     "clean_sha256": _fingerprint(clean), "training_source": "external" if external is not None
                     else "record_ids" if cfg["reference"]["train_record_ids"] is not None else "chronological_prefix",
@@ -241,6 +261,7 @@ class DefectInjector:
                                 for d in ep["channel_details"].values()), default=0)},
                     "channels": {name: {"records": len(c.x), "eligible_training_records": int(c.train.sum()) if external is None
                                         else len(c.external[0]), "existing_missing": int(np.isnan(c.x).sum()),
+                                        "storage": c.grid.describe() if cfg["validation"]["store_like_sensor"] and c.grid else None,
                                         "metadata": c.meta, "first_timestamp": c.records.timestamp.iloc[0],
                                         "last_timestamp": c.records.timestamp.iloc[-1]} for name, c in channels.items()},
                     "window_count": len(windows)}

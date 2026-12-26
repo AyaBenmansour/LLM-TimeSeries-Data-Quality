@@ -15,6 +15,7 @@ adapter:
   timestamp_type: auto
   numeric_precision: fractional
   channels: null
+  scorable_col: null  # optional true/false column; false = rebuilt value, never scored
 metadata: {}
 reference:
   train_fraction: 0.3
@@ -52,7 +53,11 @@ schedule:
   persistence: temporary
   min_separation: 0
   max_attempts: 32
-validation: {tolerance: 0, use_sensor_resolution: true}
+validation:
+  tolerance: 0
+  use_sensor_resolution: true
+  store_like_sensor: false  # true: injected values use the sensor's own decimals or levels
+  native_gaps_allowed: []   # any of bias, drift, scaling: may pass over values already missing
 composition: {order: [value, missing, timestamp], allow_overlap: []}
 evaluation:
   reference_visible: false
@@ -183,6 +188,7 @@ defects:
         max: 3
       min_samples: 20
       ratio_relative_tolerance: null
+      scale_source: reference  # or segment: natural variation of the chosen segment
   stuck:
     duration_unit: reference_fraction
     duration:
@@ -203,6 +209,7 @@ defects:
         min: 3
         max: 7.5
       direction: random
+      range: global  # or local: outside the local interval, inside the global one
   saturation:
     duration:
       min: 10
@@ -224,6 +231,36 @@ defects:
       max: 20
     params:
       representation: nan
+  # The three mechanisms below act over the whole scheduled duration and remove
+  # part of it. The reference window is the default duration.
+  mcar:
+    duration_unit: reference_fraction
+    duration: 1
+    params: &missing
+      representation: nan
+      target_fraction: {min: 0.02, max: 0.30}
+      pattern: block  # or isolated
+      block_length: {min: 2, max: 20}
+      max_fraction: 0.5
+  mar:
+    duration_unit: reference_fraction
+    duration: 1
+    params:
+      <<: *missing
+      cause_channel: null  # required: sensor whose value causes the gaps
+      cause_side: high     # or low, for example a low battery voltage
+      slope: 2             # 0.5, 1 or 2 in the protocol
+      min_cause_levels: 5
+      max_cause_correlation: 0.5  # above it, the gaps also follow the value itself, as in MNAR
+  mnar:
+    duration_unit: reference_fraction
+    duration: 1
+    params:
+      <<: *missing
+      rule: limit          # every value beyond the limit is lost. soft: logistic in the value
+      side: upper
+      limit_source: quantile  # or hardware (metadata upper_limit / lower_limit)
+      slope: 2             # soft rule only
   fixed_shift:
     duration:
       min: 5
@@ -280,11 +317,12 @@ defects:
       allow_collisions: false
   duplicate:
     duration: 1
-    params: {enabled: false, allow_reorder: false, allow_collisions: true}
+    params: {enabled: false, fraction: null, allow_reorder: false, allow_collisions: true}  # fraction: share of the interval that is copied; null copies all of it
   near_duplicate:
     duration: 1
     params:
       enabled: false
+      fraction: null
       gap_fraction: {min: 0.01, max: 0.09}
       sign: positive
       allow_reorder: false

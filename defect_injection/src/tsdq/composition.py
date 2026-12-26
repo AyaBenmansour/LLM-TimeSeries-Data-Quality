@@ -7,9 +7,10 @@ import numpy as np
 import pandas as pd
 
 from .availability import transform_availability
-from .config import Request, map_severity
+from .config import MECHANISMS, Request, map_severity
 from .core import Candidate, Context, Reject, check
 from .data import elapsed_seconds, fit_jitter_bounds, shift_timestamps, unit_seconds
+from .resolution import detect_grid
 from .scheduler import overlaps
 from .values import transform_value
 
@@ -27,6 +28,17 @@ class Channel:
     meta: dict
     external: tuple | None
     references: dict = field(default_factory=dict)
+    scorable: np.ndarray | None = None
+    _grid: object = False
+
+    @property
+    def grid(self):
+        """Storage of the sensor, learned once from its recorded clean values."""
+        if self._grid is False:
+            recorded = self.x if self.scorable is None else self.x[self.scorable]
+            outside = [] if self.external is None else self.external[0]
+            self._grid = detect_grid(np.r_[recorded, outside])
+        return self._grid
 
     def __post_init__(self):
         self.x = self.records.value.to_numpy(dtype=float, copy=True)
@@ -49,12 +61,13 @@ class Prepared:
     recorded: pd.Series
     reference: object
     copy_records: pd.DataFrame | None = None
+    cause: tuple | None = None
 
 
 def _context_indices(req, phases, size):
     first, last = phases[0].idx[0], phases[-1].idx[-1]
     before = after = 0
-    if req.key in ("contextual", "glitch"):
+    if req.key in ("contextual", "glitch") or req.params.get("range") == "local":
         before = after = req.reference["local_neighbors"]
     elif req.family == "burst" or req.key == "stuck":
         before = 1
@@ -63,13 +76,41 @@ def _context_indices(req, phases, size):
     return np.r_[np.arange(max(0, first-before), first), np.arange(last+1, min(size, last+1+after))]
 
 
-def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
+def _cause(c: Channel, idx, req, channels):
+    """Latest clean value of the causing sensor at each target time, and the records used."""
+    name = req.params["cause_channel"]
+    if name not in channels or name == c.name:
+        raise ValueError(f"mar.cause_channel must name another existing sensor: {name!r}")
+    other = channels[name]
+    seen = np.flatnonzero(np.isfinite(other.x))
+    if not len(seen):
+        raise Reject("cause_not_observed", channel=name)
+    place = np.searchsorted(other.t[seen], c.t[idx], side="right") - 1
+    if place[0] < 0:
+        raise Reject("cause_not_observed", channel=name)
+    used = seen[place]
+    # A value older than two of its own usual intervals no longer describes this moment.
+    if len(other.t) > 1 and np.max(c.t[idx] - other.t[used]) > 2 * np.median(np.diff(other.t)):
+        raise Reject("cause_not_observed", channel=name)
+    span = np.arange(used[0], used[-1] + 1)
+    if any(mask[span].any() for mask in other.occupied.values()):
+        raise Reject("cause_already_changed", channel=name)
+    return other, span, other.x[used]
+
+
+def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prepared:
     kind = stage(req.family)
     tolerance = req.tolerance
     if cfg["validation"]["use_sensor_resolution"]:
         tolerance = max(tolerance, c.meta.get("resolution", 0))
+    grid = c.grid if cfg["validation"]["store_like_sensor"] and kind == "value" else None
+    if grid is not None:
+        tolerance = max(tolerance, grid.step)
+    native_gaps = req.family in cfg["validation"]["native_gaps_allowed"]
+    cause = _cause(c, idx, req, channels or {}) if req.key == "mar" else None
     ctx = Context(req.family, req.subtype, req.key, req.params, req.magnitude, rng,
-                  c.x, c.t, idx, c.meta, ref.global_stats, ref, tolerance)
+                  c.x, c.t, idx, c.meta, ref.global_stats, ref, tolerance,
+                  grid=grid, native_gaps=native_gaps, cause=cause[2] if cause else None)
     transform = transform_value if kind == "value" else transform_availability
     candidate = transform(ctx)
     main_idx = candidate.phases[0].idx
@@ -87,7 +128,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
         bounds = req.schedule.get(name)
         if bounds:
             checks.append(check(name, coord[0] >= bounds[0] and coord[-1] < bounds[1]))
-    if kind != "timestamp":
+    if kind != "timestamp" and not native_gaps:
         checks.append(check("observed_clean_support", np.isfinite(c.x[support]).all()))
     sharing = [set(pair) for pair in cfg["composition"]["allow_overlap"]]
     for prior, occupied in c.occupied.items():
@@ -96,7 +137,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
         guard = max(req.schedule["min_separation"], int(kind == prior == "missing"))
         if overlaps(support, occupied, guard) or c.separation[prior][support].any():
             raise Reject("overlap_or_separation", existing_stage=prior, min_separation=guard)
-    if c.dropped[support].any() or kind == "value" and not np.isfinite(c.values[support]).all():
+    if c.dropped[support].any() or kind == "value" and (np.isfinite(c.x[support]) & ~np.isfinite(c.values[support])).any():
         raise Reject("target_already_missing")
     protected = _context_indices(req, candidate.phases, len(c.x))
     if c.protected[support].any() or any(mask[protected].any() for mask in c.occupied.values()):
@@ -121,9 +162,10 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
                 offsets[support] = phase.offsets
             recorded = shift_timestamps(c.records.timestamp, offsets, cfg["adapter"])
             if phase.copies is not None:
-                src = c.records.iloc[support]
-                copy_times = shift_timestamps(recorded.iloc[support], phase.copies, cfg["adapter"])
-                copies = src.assign(timestamp=copy_times, value=c.values[support])
+                copied = support if phase.mask is None else support[phase.mask]
+                offsets = phase.copies if phase.mask is None else phase.copies[phase.mask]
+                copy_times = shift_timestamps(recorded.iloc[copied], offsets, cfg["adapter"])
+                copies = c.records.iloc[copied].assign(timestamp=copy_times, value=c.values[copied])
         except (ValueError, OverflowError) as exc:
             raise Reject("timestamp_precision", detail=str(exc)) from exc
         present = recorded[~c.dropped]
@@ -138,7 +180,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
         proposed_times = copies.timestamp if copies is not None else recorded.iloc[support]
         collisions = present[present.duplicated(keep=False)].isin(proposed_times).any()
         checks.append(check("timestamp_collisions", req.params["allow_collisions"] or not collisions))
-        baseline = c.records.timestamp.iloc[support]
+        baseline = c.records.timestamp.iloc[support if phase.mask is None else support[phase.mask]]
         changed = proposed_times.to_numpy() != baseline.to_numpy()
         if req.key == "duplicate":
             checks.append(check("duplicate_preserves_timestamp", not changed.any()))
@@ -158,7 +200,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng) -> Prepared:
             checks.append(check("encoded_jitter_within_local_gap", np.all(abs(actual) < bounds)))
             if limit is not None:
                 checks.append(check("encoded_jitter_within_displacement", np.all(abs(actual) <= limit)))
-    return Prepared(c, candidate, protected, recorded, ref.global_stats, copies)
+    return Prepared(c, candidate, protected, recorded, ref.global_stats, copies, cause[:2] if cause else None)
 
 
 def observability(family, subtype, whole, at_start, meta, params, cfg):
@@ -170,6 +212,10 @@ def observability(family, subtype, whole, at_start, meta, params, cfg):
             return "M", bool(view["timing_reference_visible"]), "independent time reference"
         return "U+", bool(view["timing_reference_visible"] or
                           view["metadata_visible"] and meta.get("expected_reporting")), "timing reference or reporting rule"
+    if family == "missing_values" and subtype == "mar":
+        return "M", True, "causing sensor shown"
+    if family == "missing_values" and subtype == "mnar":
+        return "U+", bool(view["metadata_visible"]), "sensor limit told"
     if family == "missing_values" and params.get("representation") == "drop_records":
         return "U+", bool(view["timing_reference_visible"] or
                           view["metadata_visible"] and meta.get("expected_reporting")), "expected observation process"
@@ -202,25 +248,27 @@ def commit(group: list[Prepared], req, labels, mask_rows, *, index, opportunity,
             records = c.records.iloc[idx]
             before = c.values[idx].copy()
             if phase.copies is not None:
-                copies = item.copy_records.assign(record_id=allocate_ids(len(idx)))
+                copies = item.copy_records.assign(record_id=allocate_ids(len(item.copy_records)))
                 c.copies.append(copies)
-                changed = np.ones(len(idx), dtype=bool)
+                changed = np.ones(len(idx), dtype=bool) if phase.mask is None else phase.mask.copy()
             elif phase.values is not None:
                 c.values[idx] = phase.values
-                changed = phase.values != before
+                changed = (phase.values != before) & np.isfinite(phase.values)
             elif phase.offsets is not None:
                 c.offsets[idx] = phase.offsets
                 c.recorded = item.recorded
                 changed = records.timestamp.to_numpy() != c.recorded.iloc[idx].to_numpy()
             else:
-                c.values[idx] = np.nan
-                c.dropped[idx] = phase.missing == "drop_records"
-                changed = np.ones(len(idx), dtype=bool)
+                changed = np.ones(len(idx), dtype=bool) if phase.mask is None else phase.mask.copy()
+                c.values[idx[changed]] = np.nan
+                c.dropped[idx[changed]] = phase.missing == "drop_records"
             c.occupied[kind][idx] = True
             separation = req.schedule["min_separation"]
             if separation:
                 c.separation[kind][max(0, idx[0]-separation):idx[-1]+separation+1] = True
             c.protected[item.protected] = True
+            if item.cause:  # the sensor that explains the gaps must stay as recorded
+                item.cause[0].protected[item.cause[1]] = True
             affected = idx[changed]
             ids = copies.record_id.tolist() if phase.copies is not None else c.records.record_id.iloc[affected].tolist()
             label["channels"].append(c.name)
@@ -249,8 +297,8 @@ def commit(group: list[Prepared], req, labels, mask_rows, *, index, opportunity,
                 "information_needed": code,
                 "identifiable_given_context": visible, "identifiability_condition": condition,
             }
-            for pos, local_i, record_id in zip(np.flatnonzero(changed), affected, ids):
-                recorded_time = copies.timestamp.iloc[pos] if phase.copies is not None else c.recorded.iloc[local_i]
+            for k, (pos, local_i, record_id) in enumerate(zip(np.flatnonzero(changed), affected, ids)):
+                recorded_time = copies.timestamp.iloc[k] if phase.copies is not None else c.recorded.iloc[local_i]
                 mask_rows.append({"episode_id": episode_id, "record_id": record_id,
                                   "source_record_id": c.records.record_id.iloc[local_i],
                                   "sensor_id": c.name, "kind": kind, "true_timestamp": records.timestamp.iloc[pos],

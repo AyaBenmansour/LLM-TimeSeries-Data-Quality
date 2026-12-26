@@ -6,6 +6,7 @@ import numpy as np
 
 if TYPE_CHECKING:
     from .reference import Reference, Stats
+    from .resolution import Grid
 
 
 class Reject(Exception):
@@ -38,6 +39,9 @@ class Context:
     stats: "Stats"
     reference: "Reference"
     tolerance: float
+    grid: "Grid | None" = None           # storage of the sensor; None keeps full precision
+    native_gaps: bool = False            # long defects may pass over values that were already missing
+    cause: np.ndarray | None = None      # MAR only: the causing channel at the times of idx
 
 
 @dataclass
@@ -51,6 +55,7 @@ class Phase:
     metrics: dict = field(default_factory=dict)
     params: dict = field(default_factory=dict)
     copies: np.ndarray | None = None
+    mask: np.ndarray | None = None       # missing values: entries of idx that disappear; duplicates: entries copied
 
 
 @dataclass

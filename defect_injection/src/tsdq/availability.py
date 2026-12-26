@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .config import map_severity
 from .core import Candidate, Context, Phase, Reject, check
 from .data import unit_seconds
+from .missingness import MECHANISMS, transform_mechanism, validate_mechanism_params
 
 
 def _positive_range(param, name, *, allow_zero=False):
@@ -19,6 +20,9 @@ def _positive_range(param, name, *, allow_zero=False):
 
 
 def validate_availability_params(key: str, p: dict) -> None:
+    if key in MECHANISMS:
+        validate_mechanism_params(key, p)
+        return
     if key == "missing_values":
         if p["representation"] not in {"nan", "drop_records"}:
             raise ValueError("representation must be nan or drop_records")
@@ -30,6 +34,13 @@ def validate_availability_params(key: str, p: dict) -> None:
     for flag in ("allow_reorder", "allow_collisions"):
         if type(p[flag]) is not bool:
             raise ValueError(f"{flag} must be boolean")
+    if key in {"duplicate", "near_duplicate"} and p["fraction"] is not None:
+        _positive_range(p["fraction"], "fraction")
+        bounds = p["fraction"]
+        shares = bounds["choices"] if isinstance(bounds, dict) and "choices" in bounds else [
+            map_severity(0, bounds), map_severity(1, bounds)]
+        if max(shares) > 1:
+            raise ValueError("fraction must not exceed one")
     if key == "duplicate":
         return
     if key == "near_duplicate":
@@ -167,8 +178,17 @@ def _duplicate(c: Context) -> Candidate:
         fraction = map_severity(c.severity, c.p["gap_fraction"])
         offsets = _sign(c) * fraction * local
         params.update(gap_fraction=fraction, signed_direction=int(np.sign(offsets[0])))
-    phase = Phase(c.family, c.subtype, c.idx.copy(), copies=offsets,
-                  metrics={"added_count": len(c.idx), "channel_added_fraction": len(c.idx) / len(c.x)})
+    mask, added = None, len(c.idx)
+    if c.p["fraction"] is not None:
+        share = float(map_severity(c.severity, c.p["fraction"]))
+        added = max(1, int(np.floor(share * len(c.idx) + .5)))
+        mask = np.zeros(len(c.idx), dtype=bool)
+        mask[c.rng.choice(len(c.idx), size=added, replace=False)] = True
+        params["target_fraction"] = share
+    phase = Phase(c.family, c.subtype, c.idx.copy(), copies=offsets, mask=mask,
+                  metrics={"added_count": added, "channel_added_fraction": added / len(c.x)})
+    if mask is not None:
+        phase.metrics["interval_added_fraction"] = added / len(c.idx)
     return Candidate([phase], params, [check("finite_copy_times", np.isfinite(offsets).all())])
 
 
@@ -178,6 +198,8 @@ TIME_TRANSFORMS = {"fixed_shift": _fixed_shift, "jitter": _jitter, "clock_drift"
 
 def transform_availability(c: Context) -> Candidate:
     validate_availability_params(c.key, c.p)
+    if c.key in MECHANISMS:
+        return transform_mechanism(c)
     if c.key in {"duplicate", "near_duplicate"}:
         return _duplicate(c)
     if c.key == "missing_values":

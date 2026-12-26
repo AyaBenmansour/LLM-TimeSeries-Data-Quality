@@ -7,11 +7,24 @@ import math
 from pathlib import Path
 import shutil
 import tempfile
+import time
 
 import numpy as np
 import pandas as pd
 
 from .core import InjectionNotFeasible
+
+
+def _move(source, target, attempts=30, pause=.2):
+    """Rename a folder. On Windows, a virus scanner can briefly lock files that were just written."""
+    for attempt in range(attempts):
+        try:
+            source.rename(target)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(pause)
 
 
 def portable(value):
@@ -100,7 +113,7 @@ class InjectionResult:
             dump_json(private / "manifest.json", self.manifest)
             if dest.exists():
                 dest.rmdir()
-            temp.rename(dest)
+            _move(temp, dest)
         except BaseException:
             shutil.rmtree(temp)
             raise
