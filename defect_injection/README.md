@@ -28,6 +28,14 @@ print(run.masks[["episode_id", "record_id", "clean_value", "final_value"]].head(
 model_input = run.observations(run.windows[0]["window_id"])
 ```
 
+### Injecting into our prepared datasets
+
+```sh
+python examples/inject_prepared_segment.py eye2sky drift --plot drift.png
+```
+
+This uses the segments in `dataset_preparation/data_for_injection/` and the settings in [`configs/prepared_datasets.yaml`](configs/prepared_datasets.yaml). MCAR, MAR, MNAR, local hard-over, storage like the sensor and the other additions are explained in [Prepared data features](docs/prepared_data_features.md).
+
 ### Using the injectors on a new dataset
 
 Any long table with `timestamp`, `sensor_id` and `value` columns works (column names are configurable under `adapter`). Severity `s ∈ [0, 1]` maps every ranged parameter linearly, `θ(s) = θ_min + s(θ_max − θ_min)`. Override any `{min, max}` range from the [preset](configs/presets/pdf_v1.yaml) without touching the injectors; defaults are keyed by subtype (e.g. `global`, `contextual`, `spike`, `fixed_shift`). Unknown keys are rejected with an error.

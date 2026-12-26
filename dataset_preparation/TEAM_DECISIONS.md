@@ -48,6 +48,15 @@ Beyond its limit, a sensor may either clip the value or record nothing. Both are
 - An interpolated value is never scored, because its true value was never measured.
 - Separate stretches are never joined.
 
+### Size and length of the injected defects
+
+| Topic | Decision |
+|---|---|
+| Strength and length | Both follow the chosen severity. Each can also be set alone, depending on the experiment |
+| Values below zero after a bias, such as negative sunlight | Kept. A real bias can cause them |
+
+Ranges per defect: [severity, strength and length](../defect_injection/docs/prepared_data_features.md#severity-strength-and-length).
+
 ### Missing values and duplicates
 
 | Topic | Decision |
@@ -92,6 +101,7 @@ This agrees with the protocol, section 3.5: "Long series first, windows second."
 | Use Utrecht ID001 for development only | It stopped recording in November 2015, before the test period. Until this is confirmed, it has no segment |
 | Keep three strange jumps in SensorScope (nodes 15 and 29) and inject no similar defect on them | They are not proven faults |
 | Use only segments whose neighbour is present, for all defects | It follows from showing neighbours in every window. The list already requires it for drift, and for scaling except in batch |
+| Let a drift grow until the end of the series, without returning to zero | A sensor that drifts does not repair itself |
 | Give MCAR, MAR and MNAR windows the same information and similar gaps | Otherwise the LLM could guess the class without reasoning |
 | Also run the LLM on the untouched copy of each window | It shows what the LLM reports when we injected nothing |
 
@@ -99,11 +109,10 @@ This agrees with the protocol, section 3.5: "Long series first, windows second."
 
 - **Defects cut by a window border.** If a window holds only the first minutes of a drift, must the LLM find it? The protocol already records how much of the defect each window holds. A minimum still has to be chosen, together with the baseline.
 - **Distance between defects.** To keep one defect per window with every strategy, two defects in a segment must be further apart than the longest window we want to test. That length has to be fixed before injection.
-- **Two defects in one window?** The idea is one long defect (drift, bias, scaling) with one short defect inside it. To be discussed by the two team members. Until then: one defect. This must be settled before the injector is changed.
+- **Two defects in one window?** The idea is one long defect (drift, bias, scaling) with one short defect inside it. To be discussed by the two team members. Until then: one defect. This must be settled before the full injection.
 
 ## 4. Not allowed without a new approval
 
-- Changing the injector
 - Injecting defects on a large scale
 - Changing the protocol PDF
 
@@ -111,7 +120,7 @@ This agrees with the protocol, section 3.5: "Long series first, windows second."
 
 1. Review the plots and confirm section 2.
 2. Choose which segments receive which defect, and fix the reference length.
-3. Complete the injector.
+3. Complete the injector: done on 26 December 2026, see [what was added](../defect_injection/docs/prepared_data_features.md). Its last table lists the choices to confirm.
 4. Run a small pilot with the baseline windowing.
 5. Run the full injection, only if the pilot looks right.
 6. Compare windowing strategies.

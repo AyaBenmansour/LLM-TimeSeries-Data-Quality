@@ -19,6 +19,7 @@ TAXONOMY = {
     "missing_values": (),
     "timestamp": ("fixed_shift", "jitter", "clock_drift", "time_stretch", "duplicate", "near_duplicate", "dst_shift"),
 }
+MECHANISMS = ("mcar", "mar", "mnar")  # optional subtypes of missing_values
 ALIASES = {"hard_over": "outlier_flatline", "progressive_clock_drift": "clock_drift"}
 
 
@@ -145,9 +146,12 @@ class ExperimentConfig:
             settings["schedule"] = merge_schedule(base["schedule"], override["schedule"])
         if type(settings["reference_window"]) is not int or settings["reference_window"] < 1:
             raise ValueError("reference_window must be a positive integer")
-        for flag in [*settings["evaluation"].values(), settings["validation"]["use_sensor_resolution"]]:
+        validation = settings["validation"]
+        for flag in [*settings["evaluation"].values(), validation["use_sensor_resolution"], validation["store_like_sensor"]]:
             if type(flag) is not bool:
-                raise ValueError("visibility and use_sensor_resolution flags must be boolean")
+                raise ValueError("visibility, use_sensor_resolution and store_like_sensor flags must be boolean")
+        if not isinstance(validation["native_gaps_allowed"], list) or set(validation["native_gaps_allowed"]) - {"bias", "drift", "scaling"}:
+            raise ValueError("native_gaps_allowed may list only bias, drift and scaling")
         if not 0 < settings["reference"]["train_fraction"] < 1:
             raise ValueError("reference.train_fraction must be strictly between zero and one")
         if settings["validation"]["tolerance"] < 0 or not math.isfinite(settings["validation"]["tolerance"]):
@@ -195,7 +199,9 @@ class Request:
             raise ValueError(f"unknown defect family {family!r}")
         original = entry.get("subtype")
         subtype = ALIASES.get(original, original)
-        if (TAXONOMY[family] and subtype not in TAXONOMY[family]) or (not TAXONOMY[family] and subtype is not None):
+        mechanism = family == "missing_values" and subtype in MECHANISMS
+        if not mechanism and ((TAXONOMY[family] and subtype not in TAXONOMY[family])
+                              or (not TAXONOMY[family] and subtype is not None)):
             raise ValueError(f"unsupported subtype {original!r} for {family}")
         key = subtype or family
         spec = cfg["defects"][key]
