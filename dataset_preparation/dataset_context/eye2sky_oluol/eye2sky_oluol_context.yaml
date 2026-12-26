@@ -1,0 +1,347 @@
+# TEAM ONLY: contains audit findings. The model sees only llm_input_context_NO_LABELS.yaml.
+dataset_id: EYE2SKY_OLUOL
+context_version: 3.0.0
+dataset_name: Eye2Sky — OLUOL station
+domain: Solar irradiance and weather
+origin: DLR outdoor meteorological station in the Eye2Sky network; real minute-aggregated observations.
+environment:
+  site: Oldenburg, north-west Germany; flat region with maritime influence
+  station_id: OLUOL
+  latitude_deg: 53.15348
+  longitude_deg: 8.16192
+  instruments: Rotating shadowband irradiometer (RSI), separate tilted irradiance sensor, air temperature/humidity
+    sensor; all-sky camera at network stations.
+  altitude_m_above_sea_level: 21
+  sensor_height_m_above_ground: 15
+  siting: Roof top. Temperature and humidity describe roof conditions, not a standard 2 m screen.
+observation_times:
+  column: time
+  interval_seconds: 60
+  timezone: UTC
+  interval_label: right edge, left-closed/right-open minute average
+  storage: NetCDF; -999 fill sentinel on numeric measurements; interpret as missing, not physical reading.
+measured_channels:
+  GHI:
+    unit: W/m²
+    meaning: Total downward solar irradiance on horizontal plane
+    sensor: LI-COR LI-200 photodiode in RSI
+    healthy_behavior: Night near zero; clouds and sun angle change irradiance quickly.
+    published_resolution: '0.1'
+  DNI:
+    unit: W/m²
+    meaning: Direct solar beam normal to sun direction
+    sensor: Calculated by the logger from GHI, DHI and solar elevation; not a separate instrument
+    healthy_behavior: Near zero at night and under opaque clouds; strong solar-angle dependence.
+    published_resolution: '0.1'
+  DHI:
+    unit: W/m²
+    meaning: Diffuse sky irradiance on horizontal plane
+    sensor: Same photodiode as GHI, read while the shadow band passes
+    healthy_behavior: Can remain appreciable when direct sunlight vanishes; changes with cloud scattering.
+    published_resolution: '0.1'
+  GTI_30_180:
+    unit: W/m²
+    meaning: Global irradiance on 30° tilted plane, azimuth 180° (south)
+    sensor: LI-COR LI-200R photodiode
+    healthy_behavior: Depends on orientation, sun, direct/diffuse composition, reflections; not generally equal
+      to GHI.
+    published_resolution: '0.1'
+  T:
+    unit: °C
+    meaning: Ambient air temperature
+    sensor: Campbell Scientific CS215
+    healthy_behavior: Weather and diurnal variation; slow thermal response; repetition may be natural.
+    published_resolution: '0.1'
+    nominal_accuracy: ±0.3 to 0.4 °C (datasheet)
+    response: about 2 minutes, so true one-minute jumps are damped
+  RH:
+    unit: '%'
+    meaning: Relative humidity as fraction of saturation at current air temperature
+    sensor: Campbell Scientific CS215
+    healthy_behavior: Can stay close to saturation; bounded physically near 0–100%, instrument tolerance matters.
+    published_resolution: '0.1'
+    nominal_accuracy: ±2 % (10-90 %), ±4 % (0-100 %) (datasheet)
+context_channels:
+  SZA: Solar zenith angle (degrees from vertical); deterministic solar geometry, if timestamp/location trusted.
+  SAZ: Solar azimuth in degrees; circular angle.
+  cGHI, cDNI, cDHI: Modeled clear-sky irradiance components (W/m²), not independent measurements.
+  turbidity: Atmospheric optical turbidity input/context; exact parameter interpretation should use station documentation.
+  near_horizon: Site horizon profile; static geometry if independently available.
+  sky_images: Optional simultaneous cloud context; not present in the inspected numeric files.
+physical_relationships:
+- GHI ≈ DHI + DNI × cos(SZA) during relevant daylight; angle in radians when computing cosine; minute averaging,
+  sensor response and RSI common derivation mean no exact equality test.
+- At night direct solar contribution is absent; allow documented offset and averaging effects. Daytime cloud enhancement
+  can exceed a clear-sky estimate.
+- Tilted irradiance is affected by orientation, reflection and diffuse radiation; transposition is approximate.
+- RH depends on both moisture and temperature; RH and T need not independently trend.
+interpretation_rules:
+- A flat night trace or a cloudy DNI plateau is not evidence of stuck sensor.
+- Shared RSI changes can move GHI/DNI/DHI together; closure does not prove their individual calibration.
+- Rapid cloud transitions and high irradiance are often valid; a clear-sky model is not a hard upper limit.
+- Treat solar-angle and horizon context as conditional on correct clock and location.
+- GHI, DNI and DHI come from one photodiode; a gain fault of that sensor would move all three.
+- Night values of GHI, DNI and DHI are published as exactly zero.
+- Relative humidity cannot exceed 100 % and may stay at that value in humid weather.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.
+visibility: TEAM ONLY. Never give this file to the evaluated model.
+audit_date: '2026-12-24'
+reference_definition: Recorded values accepted for relative injection. The injected change is exact; the physical
+  truth is not known.
+provenance_rule: Reference cells are finite, flag 0 and equal in the flagged and cleaned files.
+known_limits:
+- RH reads about 6 %RH high and is clipped at 100 % (41,333 unflagged minutes)
+- no independent instrument for the tilted plane
+- calibration state may change on 13 April 2022, 10 May 2022, 1 February 2023 and 27 February 2023
+- the file called cleaned keeps suspicious values and interpolated cleaning minutes
+masks:
+  eligible: ../../exclusions_and_splits/eye_segments.csv
+  exclusions: ../../exclusions_and_splits/exclusions_eye2sky.csv
+  policy: ../../exclusions_and_splits/README.md
+reconstruction_policy:
+  as_context: allowed only if marked as filled
+  as_scoring_truth: never
+splits:
+  file: ../../exclusions_and_splits/splits.csv
+  units:
+    dev: 9
+    held_out_event: 2
+    test: 17
+eligibility:
+  GHI:
+    eligible:
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+    excluded:
+    - burst_global
+    - burst_contextual
+  DNI:
+    eligible:
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+    excluded:
+    - burst_global
+    - burst_contextual
+  DHI:
+    eligible:
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+    excluded:
+    - burst_contextual
+  GTI_30_180:
+    eligible:
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - burst_global
+    - burst_contextual
+  T:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+  RH:
+    eligible:
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_contextual
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+    excluded:
+    - burst_global
+    - bias_whole
+    - scaling_onset
+    - scaling_whole
+    - stuck
+    - saturation_hard
+    - saturation_soft
+evidence:
+  E02: 450 source files hashed before the work; archives match the earlier audit.
+  E03: 497,359 minutes are finite, unflagged and equal in both files on all six channels.
+  E04: The "cleaned" file keeps suspicious values and interpolates 279 cleaning minutes per irradiance channel.
+  E05: 'Against the thermopile station OLWIN on the same roof: GHI −1.3 %, DNI −0.7 %, DHI +1.4 % (median daily
+    ratio); GHI monthly medians 0.973 to 1.009.'
+  E06: DNI is computed from GHI and DHI by one photodiode logger, so closure is not independent evidence.
+  E07: 'GHI clock lag against OLWIN: median 0.02 min over 293 days; injected 1 and 5 min shifts recovered as 1.02
+    and 5.02.'
+  E08: 'Tilted channel: overcast ratio to GHI shows no trend (−0.2 %/yr, 95 % interval −2.3 to 2.1); no instrument
+    in the same plane exists.'
+  E09: 'T against the twin sensor: monthly median difference 0.0 K; 95 % of minutes between −0.2 and +0.5 K.'
+  E10: 'T against two weather-service stations: +0.04 and +0.11 K, trends of opposite sign.'
+  E11: RH reads +6.1 %RH against the twin, rising 4.7 per year; exactly 100 % for 41,333 unflagged minutes, longest
+    run 2,573 min, while the twin reads 92 to 96 %.
+  E12: Twilight geometry puts the clock within about 2 min of UTC; positive controls of 2, 5 and 10 min recovered.
+  E61: Spike, glitch and hard-over feasibility and natural look-alikes per channel.
+  E62: Burst acceptance per channel.
+  E63: Natural steps and ramps of the injected size, by window length.
+  E64: Share of windows where a gain change is large enough to matter.
+  E65: Noise ratio reached by the published rule against segment-scaled noise.
+  E66: Stuck-value acceptance by window length.
+  E67: Saturation acceptance and natural plateaus.
+  E71: No isolated or short native look-alike above the search limit for Eye2Sky and batch temperatures beyond the
+    listed candidates; counts per sensor.
+  E72: GHI candidates 99 to 100 % and all temperature candidates also seen at the second station.
+  E73: Sensitivity of the native-defect search on planted jumps.

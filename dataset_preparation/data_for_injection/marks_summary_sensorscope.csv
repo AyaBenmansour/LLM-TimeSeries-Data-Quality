@@ -1,0 +1,26 @@
+dataset,unit,channel,code,reason,cells
+sensorscope,2,whole record,3,record never received (no row in the file),33
+sensorscope,6,whole record,3,record never received (no row in the file),26
+sensorscope,7,whole record,3,record never received (no row in the file),211
+sensorscope,9,whole record,3,record never received (no row in the file),128
+sensorscope,15,whole record,3,record never received (no row in the file),79
+sensorscope,17,whole record,3,record never received (no row in the file),251
+sensorscope,18,whole record,3,record never received (no row in the file),27
+sensorscope,19,whole record,3,record never received (no row in the file),27
+sensorscope,20,whole record,3,record never received (no row in the file),31
+sensorscope,29,whole record,3,record never received (no row in the file),90
+sensorscope,2,temperature,2,near-duplicate record,1
+sensorscope,2,temperature,2,repaired values and doubtful excursion,71
+sensorscope,7,temperature,2,near-duplicate record,3
+sensorscope,9,temperature,2,near-duplicate record,5
+sensorscope,9,temperature,2,"native frozen run, 26 values of -1.000",27
+sensorscope,9,temperature,2,isolated -1.000 sentinel,2
+sensorscope,9,temperature,2,repaired by hand by the publisher,18
+sensorscope,9,temperature,2,"whole node 9: fault codes, repairs, supply voltage near 0",3171
+sensorscope,15,temperature,2,near-duplicate record,8
+sensorscope,17,temperature,2,near-duplicate record,18
+sensorscope,18,temperature,2,near-duplicate record,6
+sensorscope,19,temperature,2,near-duplicate record,3
+sensorscope,20,temperature,2,near-duplicate record,2
+sensorscope,29,temperature,2,repair artefact: +1.0 K per step,7
+sensorscope,29,temperature,2,leftover fault code -1.000; neighbours in time read 0.1 to 0.2,1

@@ -1,0 +1,855 @@
+# TEAM ONLY: contains audit findings. The model sees only llm_input_context_NO_LABELS.yaml.
+dataset_id: BATCH_DISTILLATION
+context_version: 3.0.0
+dataset_name: Batch distillation plant M-202210
+domain: Industrial process / chemical engineering
+origin: Instrumented physical laboratory batch distillation plant; multiple mixtures and operating points; one-second
+  process logs.
+environment:
+  plant: Batch distillation plant V1 (verify version per run).
+  process: 'Separates miscible liquids by volatility: reboiler V001 boils mixture, vapor rises through packed sections
+    C001–C003, condenser creates liquid, buffer V002 supplies reflux and product removal to V003.'
+  mixtures: Binary ethanol + propan-2-ol and ternary acetone + butan-1-ol + methanol or butan-1-ol + propan-2-ol
+    + water; actual run recipe is independent context when known.
+  regimes: Heating/startup, controlled operation, recipe/setpoint transitions, shutdown; batch composition evolves
+    even if operating setpoints are fixed.
+  control: Pressure, reflux, heater temperature and other actuators regulated by process control system; settings
+    may be changed by recipe/operator.
+observation_times:
+  column: Time
+  format: time-of-day HH:MM:SS
+  interval_seconds: 1
+  timezone: not established; use experiment-relative ordering, handle midnight rollover explicitly
+  identity: opaque run key + elapsed time; never concatenate consecutive experiments
+  construction: Times are rounded to whole seconds; missing seconds were filled by the publishers on a regular grid.
+measured_channels:
+  LS701:
+    unit: binary 0/1
+    meaning: Liquid detection in reboiler V001
+    sensor: Photoelectric liquid-level switch
+    healthy_behavior: Can remain unchanged for an entire run; discrete wet/dry state, not continuous volume.
+  LS702:
+    unit: binary 0/1
+    meaning: Liquid detection in buffer V002
+    sensor: Photoelectric liquid-level switch
+    healthy_behavior: Can remain unchanged for an entire run; discrete wet/dry state, not continuous volume.
+  T701:
+    unit: °C
+    meaning: reboiler heater temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T702:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T704:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T706:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T708:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T703:
+    unit: °C
+    meaning: reboiler liquid V001 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T705:
+    unit: °C
+    meaning: column head fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T709:
+    unit: °C
+    meaning: below column section C001 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T711:
+    unit: °C
+    meaning: between C001 and C002 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T712:
+    unit: °C
+    meaning: between C002 and C003 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  FT703:
+    unit: kg/h
+    meaning: product flow
+    sensor: Coriolis mass-flow meter; paper nominal ±0.06%
+    healthy_behavior: Can be zero when flow is stopped, intermittent, or held at setpoint; real transients occur.
+    nominal_accuracy: ±0.06 % of reading (nominal)
+  FT704:
+    unit: kg/h
+    meaning: reflux flow
+    sensor: Coriolis mass-flow meter; paper nominal ±0.06%
+    healthy_behavior: Can be zero when flow is stopped, intermittent, or held at setpoint; real transients occur.
+    nominal_accuracy: ±0.06 % of reading (nominal)
+  PDI701:
+    unit: mbar
+    meaning: Differential pressure across column
+    sensor: Differential pressure transmitter; paper nominal ±1%
+    healthy_behavior: Depends on vapor/liquid loading; near zero or small negative measured differential possible.
+    nominal_accuracy: ±1 % of reading (nominal)
+  PDI702:
+    unit: mbar
+    meaning: Differential/static pressure in buffer vessel
+    sensor: Differential pressure transmitter; paper nominal ±1%
+    healthy_behavior: Liquid level and control regulation affect pressure; signed differential is not absolute pressure.
+    nominal_accuracy: ±1 % of reading (nominal)
+  PY23:
+    unit: mbar
+    meaning: Absolute pressure at column head/condenser
+    sensor: Capacitance manometer; paper nominal ±0.05%
+    healthy_behavior: Controlled process may run below atmospheric pressure; setpoint tracking is approximate.
+    nominal_accuracy: ±0.05 % of reading (nominal)
+  FYI702:
+    unit: s⁻¹
+    meaning: Cooling-water paddlewheel pulse frequency (not directly kg/h)
+    sensor: Paddlewheel flow instrument; paper nominal ±15%
+    healthy_behavior: Frequency depends on actual cooling-water flow and may remain steady; conversion needs calibration
+      curve.
+    nominal_accuracy: ±15 % of reading (nominal)
+context_channels:
+  actuators:
+    H701: Reboiler heating element command; nominal settings in W, logged unit verify.
+    H702/H704/H706/H708: Heating element commands; can be stable or switch under feedback control.
+    H002: Heating rod command.
+    AV8: Automatic pressure-control valve.
+    AV709: Automatic nitrogen-supply valve.
+    AV716: Automatic cooling-water supply valve.
+    P301: Vacuum pump.
+    TV1: Pressure-control throttle valve.
+    P701: Reflux pump.
+    P702: Distillate pump.
+    caution: Commands are not independent measured flow/power; verify version-specific units and coding; local plant
+      map B3.
+  settings_NO_LABELS.csv: 'Optional static per-run setting sidecar: nominal pressure, reflux, heater powers, cooling
+    temperature and controller setpoints. IDs opaque; join using private manifest only, no run path in model input.'
+  operation_phase: Use only independently available contemporary control/recipe state; do not infer phase from hidden
+    clean target.
+  plant_diagram: Paper Figure 1 and per-run plant_description mapping; version-specific mapping controls exact identity.
+physical_relationships:
+- Reboiler heats liquid; vapor composition depends on volatility, pressure and batch composition. Fluid temperature
+  need not be constant even with stable heater setting.
+- Under suitable positive product flow and approximately steady collection, reflux ratio ≈ FT704 / FT703; zero denominator
+  or transients invalidate the ratio.
+- Absolute pressure PY23 must be interpreted separately from signed pressure differences; avoid imposing nonnegative
+  differential pressure.
+- Reflux, cooling and pressure controls have delay and saturation; actuator command and actual flow need not be
+  equal.
+- Heater jacket temperature is not liquid temperature. Multiple sensor locations need not be equal.
+interpretation_rules:
+- Binary level sensor can stay at the same state indefinitely while liquid covers or does not cover switch.
+- Do not mistake a run recipe/control transition or normal boiling-composition evolution for sensor drift.
+- Control commands may be constant, saturate or change sharply; limits must match unit/version.
+- Nominal uncertainties in paper are not universal hard thresholds or per-run calibration guarantees.
+- Gas bubbles in the distillate line can produce short real peaks in FT703 and FT704.
+- PDI701 and PDI702 are small differential pressures; their absolute zero is not certified.
+- Heater temperatures T702, T704 and T706 follow a controller that uses T703.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.
+visibility: TEAM ONLY. Never give this file to the evaluated model.
+audit_date: '2026-12-24'
+reference_definition: Recorded values accepted for relative injection. The injected change is exact; the physical
+  truth is not known.
+provenance_rule: Reference rows have interpolation flag 0, belong to normal Operation, and lie outside annotated
+  flow artefacts for FT703 and FT704.
+known_limits:
+- 'both binary normal runs excluded: about 58 % interpolated rows'
+- FYI702 excluded in op001 and op035
+- flow artefacts annotated in 23 of 38 normal runs
+- PDI701 zero offset depends on pressure
+- LS701 shows native one-second zeros
+- no absolute time, no calibration dates
+masks:
+  eligible: ../../exclusions_and_splits/bat_segments.csv
+  exclusions: ../../exclusions_and_splits/exclusions_batch.csv
+  policy: ../../exclusions_and_splits/README.md
+reconstruction_policy:
+  as_context: allowed only if marked as filled
+  as_scoring_truth: never
+splits:
+  file: ../../exclusions_and_splits/splits.csv
+  units:
+    dev: 11
+    test: 22
+eligibility:
+  T703:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T705:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T709:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T711:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T712:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T701:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T702:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T704:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T706:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  T708:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - burst_contextual
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - ts_dst
+  FT703:
+    eligible:
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - burst_contextual
+    - ts_dst
+  FT704:
+    eligible:
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - burst_contextual
+    - ts_dst
+  PDI701:
+    eligible:
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    excluded:
+    - burst_contextual
+    - bias_whole
+    - scaling_whole
+    - ts_dst
+  PDI702:
+    eligible:
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - burst_contextual
+    - ts_dst
+  PY23:
+    eligible:
+    - spike
+    - stuck
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - glitch
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - burst_contextual
+    - ts_dst
+  FYI702:
+    eligible:
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_duplicate
+    conditional:
+    - spike
+    - burst_global
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - hard_over
+    - missing_mar
+    - missing_mnar
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    unverified:
+    - bias_whole
+    - scaling_whole
+    excluded:
+    - glitch
+    - burst_contextual
+    - saturation_hard
+    - saturation_soft
+    - ts_dst
+  LS701:
+    eligible:
+    - ts_duplicate
+    conditional:
+    - missing_mcar
+    - missing_mar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    excluded:
+    - spike
+    - glitch
+    - burst_global
+    - burst_contextual
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - stuck
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mnar
+    - ts_dst
+  LS702:
+    eligible:
+    - ts_duplicate
+    conditional:
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    excluded:
+    - spike
+    - glitch
+    - burst_global
+    - burst_contextual
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - stuck
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mar
+    - missing_mnar
+    - ts_dst
+evidence:
+  E02: 450 source files hashed before the work; archives match the earlier audit.
+  E30: The authors rounded times to 1 s, dropped duplicate seconds and filled gaps linearly.
+  E31: FYI702 is all zero in one normal run, replayed in op035 and consistent with random numbers in the binary
+    runs.
+  E32: 'Cold isothermal starts (103 runs): fluid sensors agree within 0.1 to 0.4 K on average, spread 0.2 to 0.9
+    K.'
+  E33: At the end of two runs T709 lies 0.1 to 0.3 K from the boiling point of 1-butanol at the PY23 pressure.
+  E34: 23 of 38 "normal" runs carry annotated flow artefacts (leaking valve, uneven pump), invisible in the per-second
+    label.
+  E35: PDI701 zero offset with a cold column runs from −0.50 mbar at 300 mbar to +0.59 at 700 mbar, as large as
+    its signal.
+  E36: No redundant instrument exists for FT703, FT704 or PY23.
+  E37: LS701 drops to 0 for 171 samples in 22 of 38 normal runs; LS702 is constant.
+  E38: 57.9 % of rows in binary normal_002 are midpoints of their neighbours although the flag says measured. An
+    earlier check of ours missed this.
+  E61: Spike, glitch and hard-over feasibility and natural look-alikes per channel.
+  E62: Burst acceptance per channel.
+  E63: Natural steps and ramps of the injected size, by window length.
+  E64: Share of windows where a gain change is large enough to matter.
+  E65: Noise ratio reached by the published rule against segment-scaled noise.
+  E66: Stuck-value acceptance by window length.
+  E67: Saturation acceptance and natural plateaus.
+  E71: No isolated or short native look-alike above the search limit for Eye2Sky and batch temperatures beyond the
+    listed candidates; counts per sensor.
+  E73: Sensitivity of the native-defect search on planted jumps.

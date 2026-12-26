@@ -1,0 +1,46 @@
+dataset,family,level,detail
+eye2sky,missing,documented,missing-value flag
+eye2sky,point outlier,partial,3 K/min and 10 %/min limits on T and RH only; physical limits on all
+eye2sky,burst,partial,as point outlier
+eye2sky,flat line,partial,"minimum-change test on T and RH only, and it missed the RH plateau"
+eye2sky,noise,none,nothing found in the sources read
+eye2sky,bias,partial,"two-diode redundancy (10-20 % tolerance), weekly to monthly cleaning"
+eye2sky,scaling,partial,"calibration practice, no certificate"
+eye2sky,drift,partial,visual station comparison; paper says no automatic long-term check
+eye2sky,timestamp,partial,"UTC and clock synchronisation stated, no accuracy given"
+utrecht,missing,documented,"missing cells set, capacity-based removal"
+utrecht,point outlier,documented,capacity and outlier filters
+utrecht,burst,partial,outlier filters
+utrecht,flat line,documented,"persistence filter, but only 21 or more equal values"
+utrecht,noise,none,nothing found in the sources read
+utrecht,bias,none,nothing found in the sources read
+utrecht,scaling,partial,capacity fit cannot see a constant gain error
+utrecht,drift,none,nothing found in the sources read
+utrecht,timestamp,none,"UTC stated, no clock statement"
+batch,missing,documented,row-level interpolation flag (lost in three binary runs)
+batch,point outlier,partial,expert annotation of anomalies
+batch,burst,partial,expert annotation
+batch,flat line,none,nothing found in the sources read
+batch,noise,partial,noise faults annotated in anomalous runs
+batch,bias,partial,"fluid sensors calibrated, no dates or results"
+batch,scaling,partial,nominal tolerance only
+batch,drift,partial,drift fault annotated in one anomalous run
+batch,timestamp,partial,times rounded to 1 s and duplicates dropped
+intel,missing,documented,gaps visible through epoch numbers
+intel,point outlier,partial,visual inspection
+intel,burst,partial,visual inspection
+intel,flat line,partial,visual inspection
+intel,noise,partial,visual inspection
+intel,bias,none,nothing found in the sources read
+intel,scaling,none,nothing found in the sources read
+intel,drift,partial,visual inspection of long faults
+intel,timestamp,none,nothing found in the sources read
+sensorscope,missing,documented,original timestamps kept
+sensorscope,point outlier,partial,"visual inspection, 51 values repaired by hand"
+sensorscope,burst,partial,visual inspection
+sensorscope,flat line,partial,"visual inspection, one frozen run missed"
+sensorscope,noise,partial,visual inspection
+sensorscope,bias,partial,"pre-deployment comparison, reject below 0.98 correlation"
+sensorscope,scaling,partial,same comparison
+sensorscope,drift,none after deployment,nothing found in the sources read
+sensorscope,timestamp,partial,network time synchronisation described

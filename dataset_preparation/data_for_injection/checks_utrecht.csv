@@ -1,0 +1,6 @@
+dataset,check,result,detail
+utrecht,times ordered and unique,pass,"2103839 minutes, 0 steps other than 60 s"
+utrecht,random rows equal the original files,pass,"800 rows, 140000 cells, 0 differences"
+utrecht,recorded daylight power is physically possible,pass,"0 readings above 1.3 times the 99.9th percentile, 0 below -20 W"
+utrecht,short window list agrees with the marks,pass,"217180 stretches, 0 cells of the wrong kind"
+utrecht,long window list agrees with the marks,pass,"221490 stretches, 0 cells of the wrong kind"

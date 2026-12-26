@@ -1,0 +1,172 @@
+# TEAM ONLY: contains audit findings. The model sees only llm_input_context_NO_LABELS.yaml.
+dataset_id: INTEL_LAB
+context_version: 3.0.0
+dataset_name: Intel Berkeley Research Lab motes
+domain: Indoor environmental monitoring
+origin: Wireless sensor network in an occupied research lab, 54 original motes; prepared benchmark uses a subset.
+environment:
+  site: Intel Berkeley Research Lab, California, USA; indoor lab rooms, occupants, lights, ambient HVAC.
+  hardware: Mica2Dot motes with weather boards; TinyOS/TinyDB gathering, wireless packet loss possible. Individual
+    sensor model/serial and calibration history not verified.
+  placement: Original site has node x/y coordinates in metres relative to lab map. Node distances and rooms matter;
+    exact room use not known.
+  sampling: One reading per epoch of about 30 s; many epochs are absent.
+observation_times:
+  column: timestamp
+  raw_format: date and time with fractional seconds; prepared original timestamps truncated to second
+  timezone: local civil time (Pacific), inferred from daylight
+  nominal_interval_seconds: 30
+  identity: mote_id + timestamp
+  interval_note: Source page says 31 s; the epoch counter advances every 30.0 s
+  timestamp_note: Times are logging times; small irregular delays and many absent epochs are normal for this radio
+    network.
+measured_channels:
+  temperature:
+    unit: °C
+    meaning: Ambient air temperature near mote
+    sensor: Mica2Dot weather board temperature sensor; exact part not verified
+    healthy_behavior: Slow local temperature response, HVAC cycles, occupants and sun can influence it; consecutive
+      equality from resolution is plausible.
+    resolution: 0.0098 °C
+  light:
+    unit: lux (reported)
+    meaning: Local light intensity near mote
+    sensor: Weather board light sensor; exact part/spectral calibration not verified
+    healthy_behavior: Dark or fixed artificial lighting can yield long equal values (quantization); switches/shadows
+      can cause sudden changes.
+    resolution: 128 discrete levels, multiples of 0.46; highest reportable level 1847.36
+context_channels:
+  raw_humidity: Relative humidity %, raw unscreened; optionally available contemporary context only if explicitly
+    audited.
+  raw_voltage: Battery voltage V, raw unscreened; may help distinguish mote/power behavior but not defect truth.
+  raw_epoch: Per-mote sequence/epoch useful for acquisition provenance; not same as Unix time.
+  node_coordinates: Original source provides placement coordinates; only use verified node matching.
+physical_relationships:
+- Air temperature changes with ventilation, nearby heat sources and thermal inertia; no required equality between
+  motes.
+- Local lighting depends on room occupancy, artificial lights, sunlight, shadows and sensor orientation; abrupt
+  switches are real.
+- Battery voltage, radio loss and sensor transmission quality can influence records; a gap does not identify its
+  cause.
+interpretation_rules:
+- No blanket flatline rule for light or temperature; use quantization and documented room context.
+- No hard global temperature/light rate or variance threshold without independently established physical limit.
+- A neighboring mote may observe a different microenvironment; disagreement is not fault proof.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.
+visibility: TEAM ONLY. Never give this file to the evaluated model.
+audit_date: '2026-12-24'
+reference_definition: Recorded values accepted for relative injection. The injected change is exact; the physical
+  truth is not known.
+provenance_rule: Reference rows are original records of the author-selected week; the interpolated grid is not used.
+known_limits:
+- 11 to 65 % of epochs missing
+- '2 March 2004 excluded: clocks up to 50 min late'
+- light saturates and has 128 levels
+- no calibration record
+masks:
+  eligible: ../../exclusions_and_splits/int_segments.csv
+  exclusions: ../../exclusions_and_splits/exclusions_intel.csv
+  policy: ../../exclusions_and_splits/README.md
+reconstruction_policy:
+  as_context: allowed only if marked as filled
+  as_scoring_truth: never
+splits:
+  file: ../../exclusions_and_splits/splits.csv
+  units:
+    dev: 1
+    test: 1
+eligibility:
+  temperature:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - hard_over
+    conditional:
+    - burst_contextual
+    - bias_onset
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_mar
+    - missing_mnar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    unverified:
+    - bias_whole
+    - scaling_whole
+    - stuck
+    excluded:
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    - ts_dst
+  light:
+    conditional:
+    - spike
+    - glitch
+    - hard_over
+    - missing_mcar
+    - missing_mar
+    - missing_mnar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_whole_channel
+    - missing_recurring
+    - missing_multichannel
+    - ts_shift
+    excluded:
+    - burst_global
+    - burst_contextual
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - stuck
+    - saturation_hard
+    - saturation_soft
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    - ts_dst
+evidence:
+  E02: 450 source files hashed before the work; archives match the earlier audit.
+  E40: Temperature codes match a Sensirion SHT11-type sensor (±0.4 K, drift under 0.04 K per year); inferred, not
+    documented.
+  E41: The clean files are unaltered raw data (zero changed values) with 11 to 65 % of epochs missing.
+  E42: Light has 128 levels and saturates at 1847.36 lux in 1,385 rows of mote 34 and 70 of mote 45.
+  E43: On 2 March 2004 all ten clocks lag by up to 49 min (2,583 rows over 60 s). Elsewhere the lag is −3.5 to 33
+    s.
+  E54: The benchmark authors state their clean data are "still not entirely guaranteed to be free of all faulty
+    readings"; their injected "bias" is a frozen constant and their "drift" a noisy step.
+  E61: Spike, glitch and hard-over feasibility and natural look-alikes per channel.
+  E62: Burst acceptance per channel.
+  E63: Natural steps and ramps of the injected size, by window length.
+  E64: Share of windows where a gain change is large enough to matter.
+  E65: Noise ratio reached by the published rule against segment-scaled noise.
+  E66: Stuck-value acceptance by window length.
+  E67: Saturation acceptance and natural plateaus.
+  E71: No isolated or short native look-alike above the search limit for Eye2Sky and batch temperatures beyond the
+    listed candidates; counts per sensor.
+  E73: Sensitivity of the native-defect search on planted jumps.

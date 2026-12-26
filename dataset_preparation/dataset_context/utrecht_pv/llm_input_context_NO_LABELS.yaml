@@ -1,0 +1,62 @@
+# Static context for the evaluated model. Contains no labels, dates of problems, masks or statistics of the reference.
+dataset_id: UTRECHT_PV
+context_version: 3.0.0
+dataset_name: Utrecht rooftop photovoltaic power
+domain: Smart energy / electrical generation
+origin: Real distributed residential rooftop PV power telemetry; separate PV installations, not 175 channels of
+  one device.
+environment:
+  region: Utrecht, Netherlands; rooftop residential systems
+  installation_count: 175
+  measurement_location: AC output of inverter/logger, not DC module irradiance or household net consumption.
+  collection: Original monitoring network recorded approximately 2-second power samples (thesis); published series
+    are minute averages.
+  hardware: Upp Energy monitoring/logging architecture described by Elsinga; individual inverter/module model and
+    calibration certificate not supplied.
+observation_times:
+  column: DateTime
+  timezone: UTC (explicit +00:00)
+  interval_seconds: 60
+  aggregation: minute power average, W
+  timestamp_note: Use published labels; do not assume original sample window alignment beyond documented minute
+    resolution.
+  daylight_saving: None in the stored UTC times
+measured_channels:
+  ID001…ID175:
+    unit: W (AC)
+    meaning: Per-installation electrical AC output power
+    sensor: PV module array + inverter + AC measurement logger
+    healthy_behavior: Near zero at night; sunrise/sunset ramps, cloud ramps, shading, orientation, clipping, inverter
+      shutdown and auxiliary consumption affect output.
+context_channels:
+  site_metadata.csv: Join ID to geographic bounds; tilt and azimuth are available in the source but may be estimated
+    from observed production; strict prompt sidecar contains only geographic bounds.
+  optional_geometry: Use independently verified tilt and azimuth when known.
+  estimated capacities: Source estimates DC and AC capacity, not certified nameplate; do not use as exact bound
+    or strict blind-prompt feature unless independently verified.
+  solar_geometry: Compute from timestamp and approximate location without using hidden reference series.
+  weather: Optional independent measured irradiance/temperature if available contemporaneously; not included in
+    paired PV CSV sample.
+physical_relationships:
+- PV converts sunlight into DC then inverter converts it into AC; hot modules typically reduce efficiency; AC clipping
+  is a real plateau at inverter limit.
+- Near nighttime zero generated power can coexist with small negative net measurement due to standby draw or offsets.
+- Nearby systems see similar broad irradiance but clouds, shade, tilt/azimuth, size, outages and inverter behavior
+  differ.
+- Absolute output depends on rated capacity and irradiance; no exact same-site proportionality without independent
+  specifications.
+interpretation_rules:
+- Do not label night zeros, clipping, legitimate shutdown or brief cloud ramps as defects.
+- Raw negative values near darkness can reflect real consumption; filtering to zero changes the measurement semantics.
+- PV degradation and soiling can reduce true output without a measurement defect; bias/gain/drift require an independent
+  reference.
+- Do not label cross-system deviation as faulty solely because other rooftops differ.
+- The published quality-controlled series sets night values to zero.
+- Power is reported in watts with sub-watt resolution; exact repeats of non-zero values are unusual.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.

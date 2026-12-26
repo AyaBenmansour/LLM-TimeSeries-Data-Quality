@@ -1,0 +1,22 @@
+dataset,unit,channel,code,reason,cells
+batch,all runs,T701,1,interpolated by the publisher,4365
+batch,all runs,T702,1,interpolated by the publisher,4365
+batch,all runs,T703,1,interpolated by the publisher,4365
+batch,all runs,T704,1,interpolated by the publisher,4365
+batch,all runs,T705,1,interpolated by the publisher,4365
+batch,all runs,T706,1,interpolated by the publisher,4365
+batch,all runs,T708,1,interpolated by the publisher,4365
+batch,all runs,T709,1,interpolated by the publisher,4365
+batch,all runs,T711,1,interpolated by the publisher,4365
+batch,all runs,T712,1,interpolated by the publisher,4365
+batch,all runs,FT703,1,interpolated by the publisher,4365
+batch,all runs,FT703,2,"flow reading disturbed, annotated by the publisher (5 s margin)",76906
+batch,all runs,FT704,1,interpolated by the publisher,4365
+batch,all runs,FT704,2,"flow reading disturbed, annotated by the publisher (5 s margin)",76906
+batch,all runs,PDI701,1,interpolated by the publisher,4365
+batch,all runs,PDI702,1,interpolated by the publisher,4365
+batch,all runs,PY23,1,interpolated by the publisher,4365
+batch,all runs,FYI702,1,interpolated by the publisher,4365
+batch,all runs,FYI702,2,channel all zero or replayed from another day,8379
+batch,all runs,LS701,1,interpolated by the publisher,4365
+batch,all runs,LS702,1,interpolated by the publisher,4365

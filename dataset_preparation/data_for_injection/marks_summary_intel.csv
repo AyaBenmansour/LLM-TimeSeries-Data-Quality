@@ -1,0 +1,51 @@
+dataset,unit,channel,code,reason,cells
+intel,1,whole record,3,record never received (no row in the file),7912
+intel,4,whole record,3,record never received (no row in the file),9462
+intel,6,whole record,3,record never received (no row in the file),12807
+intel,19,whole record,3,record never received (no row in the file),10427
+intel,22,whole record,3,record never received (no row in the file),5328
+intel,23,whole record,3,record never received (no row in the file),8350
+intel,29,whole record,3,record never received (no row in the file),10776
+intel,33,whole record,3,record never received (no row in the file),13657
+intel,34,whole record,3,record never received (no row in the file),11540
+intel,45,whole record,3,record never received (no row in the file),4725
+intel,1,temperature,2,record times up to 49 min behind (2 March 2004),2000
+intel,4,temperature,2,record times up to 49 min behind (2 March 2004),1498
+intel,6,temperature,2,record times up to 49 min behind (2 March 2004),1625
+intel,19,temperature,2,record times up to 49 min behind (2 March 2004),1598
+intel,22,temperature,2,record times up to 49 min behind (2 March 2004),2533
+intel,23,temperature,2,record times up to 49 min behind (2 March 2004),2196
+intel,29,temperature,2,record times up to 49 min behind (2 March 2004),1573
+intel,33,temperature,2,record times up to 49 min behind (2 March 2004),1015
+intel,34,temperature,2,record times up to 49 min behind (2 March 2004),1198
+intel,45,temperature,2,record times up to 49 min behind (2 March 2004),2422
+intel,1,light,2,record times up to 49 min behind (2 March 2004),2000
+intel,4,light,2,record times up to 49 min behind (2 March 2004),1498
+intel,6,light,2,record times up to 49 min behind (2 March 2004),1625
+intel,19,light,2,record times up to 49 min behind (2 March 2004),1598
+intel,22,light,2,record times up to 49 min behind (2 March 2004),2533
+intel,23,light,2,record times up to 49 min behind (2 March 2004),2196
+intel,29,light,2,record times up to 49 min behind (2 March 2004),1573
+intel,33,light,2,record times up to 49 min behind (2 March 2004),1015
+intel,34,light,2,record times up to 49 min behind (2 March 2004),1198
+intel,45,light,2,record times up to 49 min behind (2 March 2004),2422
+intel,1,humidity,2,record times up to 49 min behind (2 March 2004),2000
+intel,4,humidity,2,record times up to 49 min behind (2 March 2004),1498
+intel,6,humidity,2,record times up to 49 min behind (2 March 2004),1625
+intel,19,humidity,2,record times up to 49 min behind (2 March 2004),1598
+intel,22,humidity,2,record times up to 49 min behind (2 March 2004),2533
+intel,23,humidity,2,record times up to 49 min behind (2 March 2004),2196
+intel,29,humidity,2,record times up to 49 min behind (2 March 2004),1573
+intel,33,humidity,2,record times up to 49 min behind (2 March 2004),1015
+intel,34,humidity,2,record times up to 49 min behind (2 March 2004),1198
+intel,45,humidity,2,record times up to 49 min behind (2 March 2004),2422
+intel,1,battery_voltage,2,record times up to 49 min behind (2 March 2004),2000
+intel,4,battery_voltage,2,record times up to 49 min behind (2 March 2004),1498
+intel,6,battery_voltage,2,record times up to 49 min behind (2 March 2004),1625
+intel,19,battery_voltage,2,record times up to 49 min behind (2 March 2004),1598
+intel,22,battery_voltage,2,record times up to 49 min behind (2 March 2004),2533
+intel,23,battery_voltage,2,record times up to 49 min behind (2 March 2004),2196
+intel,29,battery_voltage,2,record times up to 49 min behind (2 March 2004),1573
+intel,33,battery_voltage,2,record times up to 49 min behind (2 March 2004),1015
+intel,34,battery_voltage,2,record times up to 49 min behind (2 March 2004),1198
+intel,45,battery_voltage,2,record times up to 49 min behind (2 March 2004),2422

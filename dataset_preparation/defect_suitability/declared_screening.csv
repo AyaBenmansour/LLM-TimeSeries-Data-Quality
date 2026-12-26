@@ -1,0 +1,61 @@
+dataset,family,level,detail,note
+eye2sky_weather,spike/glitch,documented,"Values changing by more than 3 K/min or 10 %RH/min were removed (Schmidt et al. 2025, Table 5). Smaller spikes pass.",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,burst,none,No burst test in the list of 13 tests.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,bias,none,"Redundancy test ""not applied"" to temperature and humidity (QC report).",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,drift,none,"""automatic procedures have not been implemented yet""; station comparison is visual (Schmidt et al. 2025, sec. 5).",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,scaling,none,No statement on calibration of this sensor.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,noise,none,No noise test listed.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,flat line,partial,"Tested on fixed 2-hour blocks and flagged, but flagged values stay in the ""cleaned"" file. Humidity stuck at 100 % is not flagged.",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,saturation,none,No test; humidity of exactly 100 % passes the upper limit.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,missing,documented,Marked as missing and left empty.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_weather,timestamp,none,Clock synchronisation is mentioned as practice; no test.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,spike/glitch,partial,"Rate-of-change test ""not applied"" to sunlight (QC report); only physical limits act.",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,burst,none,No burst test in the list of 13 tests.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,bias,partial,"""only large deviations between both readings are focused"": two diodes must differ by more than 10 to 20 %. Flagged, not removed.",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,drift,none,"""automatic procedures have not been implemented yet"" (Schmidt et al. 2025, sec. 5).",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,scaling,partial,Same coarse comparison as bias; new calibration values loaded on 1 Feb 2023.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,noise,none,No noise test listed.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,flat line,none,"Stagnation test ""not applied"" to sunlight (QC report).",research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,saturation,none,No statement found.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,missing,documented,Marked as missing; only sensor-cleaning minutes are interpolated.,research_notes/Dataset screening evidence/eye2sky_screening.md
+eye2sky_sun,timestamp,none,Clock synchronisation is mentioned as practice; no test.,research_notes/Dataset screening evidence/eye2sky_screening.md
+utrecht,spike/glitch,partial,Negatives and values above 1.025 x the AC limit or 1.4 x clear sky were set to NaN. Spikes inside the limits were not searched.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,burst,partial,Only whole days with extreme fluctuation were removed (0.05 % of values).,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,bias,none,No statement found.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,drift,none,"The words drift, degradation and soiling do not occur in the paper.",research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,scaling,partial,Days whose energy differs from the fleet by more than 0.25 were removed; a constant gain error is not visible to this rule.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,noise,none,The word noise does not occur in the paper.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,flat line,documented,Constant or linear runs of 21 or more minutes were set to NaN. Shorter ones stay.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,saturation,partial,"Inverter clipping is recognised and kept, without a flag.",research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,missing,documented,Left empty; days with under half of the minutes were removed. Night gaps were set to 0.,research_notes/Dataset screening evidence/utrecht_screening.md
+utrecht,timestamp,none,"No statement on clock, duplicates or daylight saving.",research_notes/Dataset screening evidence/utrecht_screening.md
+batch,spike/glitch,partial,"By eye, operation phase only. Small air bubbles are ""ignored and not seen as an anomaly"".",research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,burst,none,No statement found.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,bias,partial,"Calibration before use for five fluid temperatures; no check in or between runs, no dates or residuals.",research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,drift,none,Drift appears only as an induced fault.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,scaling,partial,Manufacturer calibration only.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,noise,none,No noise screen found.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,flat line,none,No check found.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,saturation,none,No check found.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,missing,documented,About 1 % of rows interpolated linearly and marked per row.,research_notes/Dataset screening evidence/batch_distillation_screening.md
+batch,timestamp,partial,"Rounded to 1 s, duplicates dropped. 79 duplicates remain in startup and shutdown.",research_notes/Dataset screening evidence/batch_distillation_screening.md
+intel,spike/glitch,partial,"By eye; ""short-duration faults are manually removed"". In our ten files no value was changed.",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,burst,partial,"By eye, as ""malfunction"".",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,bias,partial,By eye on one plot; no reference or neighbour comparison.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,drift,partial,"""first week was free of long-duration faults"": by eye, large faults only.",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,scaling,none,No statement found.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,noise,partial,"By eye, as ""malfunction"".",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,flat line,partial,"By eye, long faults only.",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,saturation,none,Clipped light values were left in.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,missing,partial,Known and left in; linear fill without a flag in the other file version.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+intel,timestamp,none,No statement found.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,spike/glitch,partial,"Automatic range check by the owners; short faults repaired by hand by de Bruijn et al. ""subtler spikes"" are missed.",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,burst,partial,"By eye, as ""malfunction"".",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,bias,partial,Before deployment only: sensors with correlation below 0.98 discarded. An offset does not lower correlation.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,drift,partial,By eye: each series is cut at the first long fault. Slow drift is not covered.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,scaling,none,The correlation test cannot see a gain error.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,noise,partial,"By eye, as ""malfunction"".",research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,flat line,partial,By eye and script; 28 values of the fault code -1.000 were left in.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,saturation,none,No statement found.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,missing,partial,Known and left in; no cause per gap.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md
+sensorscope,timestamp,partial,Hourly clock synchronisation by the network; 46 near-duplicate rows remain.,research_notes/Dataset screening evidence/intel_sensorscope_screening.md

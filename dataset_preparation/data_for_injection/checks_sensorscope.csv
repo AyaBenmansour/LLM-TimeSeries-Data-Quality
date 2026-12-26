@@ -1,0 +1,14 @@
+dataset,check,result,detail
+sensorscope,values and marks have the same rows,pass,81353
+sensorscope,every value marked as recorded equals the raw file,pass,"78010 cells, 0 differences"
+sensorscope,times in order for each node,pass,10
+sensorscope,temperature: recorded values are physically possible,pass,-5.27 to 16.92
+sensorscope,surface_temperature (context only): within the sensor range,pass,"-7.46 to 31.10, empty 0%"
+sensorscope,solar_radiation (context only): within the sensor range,pass,"0.00 to 1194.78, empty 76%"
+sensorscope,humidity (context only): within the sensor range,pass,"0.06 to 98.39, empty 1%"
+sensorscope,wind_speed (context only): within the sensor range,pass,"0.91 to 2.14, empty 66%"
+sensorscope,wind_direction (context only): within the sensor range,pass,"0.00 to 359.87, empty 0%"
+sensorscope,typical step,pass,median 120 s
+sensorscope,first neighbour present beside usable targets,pass,72% of readings
+sensorscope,short window list agrees with the marks,pass,"45 stretches, 0 cells of the wrong kind"
+sensorscope,long window list agrees with the marks,pass,"45 stretches, 0 cells of the wrong kind"

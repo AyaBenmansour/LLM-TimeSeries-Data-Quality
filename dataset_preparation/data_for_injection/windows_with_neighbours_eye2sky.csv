@@ -1,0 +1,7 @@
+dataset,unit,channel,windows_300,with_neighbour
+eye2sky,OLUOL,DHI,257,255
+eye2sky,OLUOL,DNI,341,339
+eye2sky,OLUOL,GHI,448,446
+eye2sky,OLUOL,GTI_30_180,466,443
+eye2sky,OLUOL,RH,1550,1516
+eye2sky,OLUOL,T,1734,1734

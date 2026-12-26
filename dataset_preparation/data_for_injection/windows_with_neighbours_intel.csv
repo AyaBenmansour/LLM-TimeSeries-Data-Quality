@@ -1,0 +1,8 @@
+dataset,unit,channel,windows_300,with_neighbour
+intel,1,temperature,6,3
+intel,22,temperature,49,49
+intel,23,temperature,28,28
+intel,29,temperature,6,6
+intel,34,temperature,1,0
+intel,4,temperature,3,0
+intel,45,temperature,45,33

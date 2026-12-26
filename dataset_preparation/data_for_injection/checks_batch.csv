@@ -1,0 +1,21 @@
+dataset,check,result,detail
+batch,values and marks have the same rows,pass,215554
+batch,"values equal the original files, no interpolated second marked as recorded",pass,"3879972 cells, 0 differences"
+batch,times ordered and equal to the original,pass,36 runs
+batch,one row per second,pass,0 steps other than 1 s
+batch,T701: recorded values are physically possible (°C),pass,261.79 to 499.35
+batch,T702: recorded values are physically possible (°C),pass,47.00 to 119.39
+batch,T703: recorded values are physically possible (°C),pass,36.86 to 109.40
+batch,T704: recorded values are physically possible (°C),pass,30.80 to 127.00
+batch,T705: recorded values are physically possible (°C),pass,24.34 to 105.14
+batch,T706: recorded values are physically possible (°C),pass,33.20 to 128.80
+batch,T708: recorded values are physically possible (°C),pass,35.80 to 127.30
+batch,T709: recorded values are physically possible (°C),pass,33.58 to 107.60
+batch,T711: recorded values are physically possible (°C),pass,25.72 to 107.33
+batch,T712: recorded values are physically possible (°C),pass,25.07 to 107.27
+batch,PY23: recorded values are physically possible,pass,198.28 to 950.66
+batch,PDI702: recorded values are physically possible,pass,-1.57 to 7.36
+batch,FT703: recorded values are physically possible,pass,0.00 to 2.40
+batch,FT704: recorded values are physically possible,pass,0.00 to 4.00
+batch,short window list agrees with the marks,pass,"17514 stretches, 0 cells of the wrong kind"
+batch,long window list agrees with the marks,pass,"676 stretches, 0 cells of the wrong kind"

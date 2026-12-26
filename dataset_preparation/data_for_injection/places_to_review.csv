@@ -1,0 +1,6 @@
+dataset,unit,channel,start,end,what,status
+sensorscope,15,temperature,2007-10-06 06:06,2007-10-06 09:51,"Jumps from 8.6 to 13.6 °C, later drops back by about 2 °C; own humidity falls at the same moment, the separate surface sensor does not move",unexplained: kept and listed
+sensorscope,15,temperature,2007-09-25 06:00,2007-09-25 09:00,"Similar jump of about +6 °C, already listed",unexplained: kept and listed
+sensorscope,29,temperature,2007-09-30 20:00,2007-09-30 20:01,"9.18 °C, first reading after several fault codes; the next one is 5.26 °C",unexplained: kept and listed
+utrecht,all,P_AC,2015-09-01,2017-03-31,"Many shared outages; in 2016, 37 % of the 300-minute windows of the long list have more than 10 % gaps",decide a limit on gaps when choosing windows
+utrecht,ID001,P_AC,2016-01-01,2017-12-31,"Assigned to the test period but recording stopped in November 2015: no window",move it to development or drop it

@@ -1,0 +1,755 @@
+dataset,unit,channel,code,reason,cells
+utrecht,ID001,P_AC,9,before the first or after the last record,1117448
+utrecht,ID001,P_AC,4,"night, not used",581244
+utrecht,ID001,P_AC,3,nothing recorded,13407
+utrecht,ID001,P_AC,2,removed by the publisher,7961
+utrecht,ID002,P_AC,9,before the first or after the last record,5737
+utrecht,ID002,P_AC,4,"night, not used",1264269
+utrecht,ID002,P_AC,3,nothing recorded,67579
+utrecht,ID002,P_AC,2,removed by the publisher,16900
+utrecht,ID002,P_AC,2,changed by the publisher,1
+utrecht,ID003,P_AC,4,"night, not used",1269015
+utrecht,ID003,P_AC,3,nothing recorded,81165
+utrecht,ID003,P_AC,2,removed by the publisher,15034
+utrecht,ID004,P_AC,4,"night, not used",1269015
+utrecht,ID004,P_AC,3,nothing recorded,252738
+utrecht,ID004,P_AC,2,removed by the publisher,59567
+utrecht,ID005,P_AC,4,"night, not used",1269015
+utrecht,ID005,P_AC,3,nothing recorded,94082
+utrecht,ID005,P_AC,2,removed by the publisher,32636
+utrecht,ID005,P_AC,2,changed by the publisher,1
+utrecht,ID006,P_AC,9,before the first or after the last record,157516
+utrecht,ID006,P_AC,4,"night, not used",1154754
+utrecht,ID006,P_AC,3,nothing recorded,149253
+utrecht,ID006,P_AC,2,removed by the publisher,42826
+utrecht,ID007,P_AC,4,"night, not used",1269015
+utrecht,ID007,P_AC,3,nothing recorded,134226
+utrecht,ID007,P_AC,2,removed by the publisher,13872
+utrecht,ID007,P_AC,2,changed by the publisher,16
+utrecht,ID008,P_AC,9,before the first or after the last record,473759
+utrecht,ID008,P_AC,4,"night, not used",992544
+utrecht,ID008,P_AC,3,nothing recorded,74896
+utrecht,ID008,P_AC,2,removed by the publisher,11925
+utrecht,ID008,P_AC,2,changed by the publisher,9
+utrecht,ID009,P_AC,4,"night, not used",1269015
+utrecht,ID009,P_AC,3,nothing recorded,73664
+utrecht,ID009,P_AC,2,removed by the publisher,32234
+utrecht,ID010,P_AC,4,"night, not used",1269015
+utrecht,ID010,P_AC,3,nothing recorded,100913
+utrecht,ID010,P_AC,2,removed by the publisher,40122
+utrecht,ID010,P_AC,2,changed by the publisher,2
+utrecht,ID011,P_AC,9,before the first or after the last record,561894
+utrecht,ID011,P_AC,4,"night, not used",921917
+utrecht,ID011,P_AC,3,nothing recorded,74720
+utrecht,ID011,P_AC,2,removed by the publisher,61891
+utrecht,ID012,P_AC,4,"night, not used",1269015
+utrecht,ID012,P_AC,3,nothing recorded,74303
+utrecht,ID012,P_AC,2,removed by the publisher,37554
+utrecht,ID012,P_AC,2,changed by the publisher,3
+utrecht,ID013,P_AC,4,"night, not used",1269015
+utrecht,ID013,P_AC,3,nothing recorded,84843
+utrecht,ID013,P_AC,2,removed by the publisher,36464
+utrecht,ID013,P_AC,2,changed by the publisher,1
+utrecht,ID014,P_AC,4,"night, not used",1269015
+utrecht,ID014,P_AC,3,nothing recorded,92821
+utrecht,ID014,P_AC,2,removed by the publisher,80603
+utrecht,ID014,P_AC,2,changed by the publisher,1
+utrecht,ID015,P_AC,4,"night, not used",1269015
+utrecht,ID015,P_AC,3,nothing recorded,92615
+utrecht,ID015,P_AC,2,removed by the publisher,38722
+utrecht,ID016,P_AC,9,before the first or after the last record,348781
+utrecht,ID016,P_AC,4,"night, not used",1066495
+utrecht,ID016,P_AC,3,nothing recorded,84158
+utrecht,ID016,P_AC,2,removed by the publisher,31254
+utrecht,ID016,P_AC,2,changed by the publisher,22
+utrecht,ID017,P_AC,4,"night, not used",1269015
+utrecht,ID017,P_AC,3,nothing recorded,106749
+utrecht,ID017,P_AC,2,removed by the publisher,13013
+utrecht,ID017,P_AC,2,changed by the publisher,41
+utrecht,ID018,P_AC,9,before the first or after the last record,1139187
+utrecht,ID018,P_AC,4,"night, not used",565125
+utrecht,ID018,P_AC,3,nothing recorded,24393
+utrecht,ID018,P_AC,2,removed by the publisher,42597
+utrecht,ID019,P_AC,9,before the first or after the last record,35999
+utrecht,ID019,P_AC,4,"night, not used",1239178
+utrecht,ID019,P_AC,3,nothing recorded,82790
+utrecht,ID019,P_AC,2,removed by the publisher,61010
+utrecht,ID019,P_AC,2,changed by the publisher,1
+utrecht,ID020,P_AC,4,"night, not used",1269015
+utrecht,ID020,P_AC,3,nothing recorded,77110
+utrecht,ID020,P_AC,2,removed by the publisher,57187
+utrecht,ID020,P_AC,2,changed by the publisher,1
+utrecht,ID021,P_AC,4,"night, not used",1269015
+utrecht,ID021,P_AC,3,nothing recorded,88361
+utrecht,ID021,P_AC,2,removed by the publisher,22494
+utrecht,ID022,P_AC,4,"night, not used",1269015
+utrecht,ID022,P_AC,3,nothing recorded,92463
+utrecht,ID022,P_AC,2,removed by the publisher,48648
+utrecht,ID022,P_AC,2,changed by the publisher,5
+utrecht,ID023,P_AC,4,"night, not used",1269015
+utrecht,ID023,P_AC,3,nothing recorded,123805
+utrecht,ID023,P_AC,2,removed by the publisher,15923
+utrecht,ID024,P_AC,4,"night, not used",1269015
+utrecht,ID024,P_AC,3,nothing recorded,91255
+utrecht,ID024,P_AC,2,removed by the publisher,69534
+utrecht,ID024,P_AC,2,changed by the publisher,48
+utrecht,ID025,P_AC,9,before the first or after the last record,136044
+utrecht,ID025,P_AC,4,"night, not used",1167411
+utrecht,ID025,P_AC,3,nothing recorded,119555
+utrecht,ID025,P_AC,2,removed by the publisher,20705
+utrecht,ID025,P_AC,2,changed by the publisher,21
+utrecht,ID026,P_AC,9,before the first or after the last record,119238
+utrecht,ID026,P_AC,4,"night, not used",1178076
+utrecht,ID026,P_AC,3,nothing recorded,77111
+utrecht,ID026,P_AC,2,removed by the publisher,21806
+utrecht,ID026,P_AC,2,changed by the publisher,16
+utrecht,ID027,P_AC,9,before the first or after the last record,776159
+utrecht,ID027,P_AC,4,"night, not used",792288
+utrecht,ID027,P_AC,3,nothing recorded,76530
+utrecht,ID027,P_AC,2,removed by the publisher,18904
+utrecht,ID028,P_AC,9,before the first or after the last record,36752
+utrecht,ID028,P_AC,4,"night, not used",1238560
+utrecht,ID028,P_AC,3,nothing recorded,87376
+utrecht,ID028,P_AC,2,removed by the publisher,17064
+utrecht,ID028,P_AC,2,changed by the publisher,4
+utrecht,ID029,P_AC,9,before the first or after the last record,1229610
+utrecht,ID029,P_AC,4,"night, not used",505082
+utrecht,ID029,P_AC,3,nothing recorded,29894
+utrecht,ID029,P_AC,2,removed by the publisher,34923
+utrecht,ID029,P_AC,2,changed by the publisher,8
+utrecht,ID030,P_AC,9,before the first or after the last record,154966
+utrecht,ID030,P_AC,4,"night, not used",1156389
+utrecht,ID030,P_AC,3,nothing recorded,91430
+utrecht,ID030,P_AC,2,removed by the publisher,23576
+utrecht,ID031,P_AC,9,before the first or after the last record,3555
+utrecht,ID031,P_AC,4,"night, not used",1266020
+utrecht,ID031,P_AC,3,nothing recorded,167265
+utrecht,ID031,P_AC,2,removed by the publisher,65427
+utrecht,ID032,P_AC,9,before the first or after the last record,177579
+utrecht,ID032,P_AC,4,"night, not used",1143751
+utrecht,ID032,P_AC,3,nothing recorded,82943
+utrecht,ID032,P_AC,2,removed by the publisher,15566
+utrecht,ID032,P_AC,2,changed by the publisher,2
+utrecht,ID033,P_AC,9,before the first or after the last record,1074265
+utrecht,ID033,P_AC,4,"night, not used",615928
+utrecht,ID033,P_AC,3,nothing recorded,19536
+utrecht,ID033,P_AC,2,removed by the publisher,10620
+utrecht,ID033,P_AC,2,changed by the publisher,2
+utrecht,ID034,P_AC,9,before the first or after the last record,1160117
+utrecht,ID034,P_AC,4,"night, not used",550798
+utrecht,ID034,P_AC,3,nothing recorded,43782
+utrecht,ID034,P_AC,2,removed by the publisher,50527
+utrecht,ID035,P_AC,9,before the first or after the last record,661843
+utrecht,ID035,P_AC,4,"night, not used",850370
+utrecht,ID035,P_AC,3,nothing recorded,73672
+utrecht,ID035,P_AC,2,removed by the publisher,17776
+utrecht,ID036,P_AC,9,before the first or after the last record,757440
+utrecht,ID036,P_AC,4,"night, not used",812686
+utrecht,ID036,P_AC,3,nothing recorded,74360
+utrecht,ID036,P_AC,2,removed by the publisher,13007
+utrecht,ID037,P_AC,9,before the first or after the last record,906579
+utrecht,ID037,P_AC,4,"night, not used",720964
+utrecht,ID037,P_AC,3,nothing recorded,71747
+utrecht,ID037,P_AC,2,removed by the publisher,64522
+utrecht,ID038,P_AC,4,"night, not used",1269015
+utrecht,ID038,P_AC,3,nothing recorded,126057
+utrecht,ID038,P_AC,2,removed by the publisher,87732
+utrecht,ID038,P_AC,2,changed by the publisher,73
+utrecht,ID039,P_AC,9,before the first or after the last record,66924
+utrecht,ID039,P_AC,4,"night, not used",1214634
+utrecht,ID039,P_AC,3,nothing recorded,86739
+utrecht,ID039,P_AC,2,removed by the publisher,30085
+utrecht,ID040,P_AC,9,before the first or after the last record,41759
+utrecht,ID040,P_AC,4,"night, not used",1234490
+utrecht,ID040,P_AC,3,nothing recorded,88786
+utrecht,ID040,P_AC,2,removed by the publisher,87540
+utrecht,ID040,P_AC,2,changed by the publisher,4
+utrecht,ID041,P_AC,4,"night, not used",1269015
+utrecht,ID041,P_AC,3,nothing recorded,233800
+utrecht,ID041,P_AC,2,removed by the publisher,20242
+utrecht,ID041,P_AC,2,changed by the publisher,28
+utrecht,ID042,P_AC,9,before the first or after the last record,33428
+utrecht,ID042,P_AC,4,"night, not used",1241230
+utrecht,ID042,P_AC,3,nothing recorded,87585
+utrecht,ID042,P_AC,2,removed by the publisher,25475
+utrecht,ID042,P_AC,2,changed by the publisher,1
+utrecht,ID043,P_AC,9,before the first or after the last record,252427
+utrecht,ID043,P_AC,4,"night, not used",1096268
+utrecht,ID043,P_AC,3,nothing recorded,114675
+utrecht,ID043,P_AC,2,removed by the publisher,43240
+utrecht,ID043,P_AC,2,changed by the publisher,17
+utrecht,ID044,P_AC,9,before the first or after the last record,155823
+utrecht,ID044,P_AC,4,"night, not used",1155700
+utrecht,ID044,P_AC,3,nothing recorded,78292
+utrecht,ID044,P_AC,2,removed by the publisher,17467
+utrecht,ID044,P_AC,2,changed by the publisher,2
+utrecht,ID045,P_AC,9,before the first or after the last record,82309
+utrecht,ID045,P_AC,4,"night, not used",1203192
+utrecht,ID045,P_AC,3,nothing recorded,96899
+utrecht,ID045,P_AC,2,removed by the publisher,28521
+utrecht,ID046,P_AC,9,before the first or after the last record,561599
+utrecht,ID046,P_AC,4,"night, not used",922219
+utrecht,ID046,P_AC,3,nothing recorded,79900
+utrecht,ID046,P_AC,2,removed by the publisher,82449
+utrecht,ID047,P_AC,4,"night, not used",1269015
+utrecht,ID047,P_AC,3,nothing recorded,114099
+utrecht,ID047,P_AC,2,removed by the publisher,28398
+utrecht,ID047,P_AC,2,changed by the publisher,5
+utrecht,ID048,P_AC,4,"night, not used",1269015
+utrecht,ID048,P_AC,3,nothing recorded,102765
+utrecht,ID048,P_AC,2,removed by the publisher,30061
+utrecht,ID048,P_AC,2,changed by the publisher,6
+utrecht,ID049,P_AC,4,"night, not used",1269015
+utrecht,ID049,P_AC,3,nothing recorded,218551
+utrecht,ID049,P_AC,2,removed by the publisher,17750
+utrecht,ID049,P_AC,2,changed by the publisher,6
+utrecht,ID050,P_AC,4,"night, not used",1269015
+utrecht,ID050,P_AC,3,nothing recorded,103689
+utrecht,ID050,P_AC,2,removed by the publisher,62105
+utrecht,ID051,P_AC,4,"night, not used",1269015
+utrecht,ID051,P_AC,3,nothing recorded,211239
+utrecht,ID051,P_AC,2,removed by the publisher,61060
+utrecht,ID051,P_AC,2,changed by the publisher,23
+utrecht,ID052,P_AC,4,"night, not used",1269015
+utrecht,ID052,P_AC,3,nothing recorded,95784
+utrecht,ID052,P_AC,2,removed by the publisher,17284
+utrecht,ID053,P_AC,4,"night, not used",1269015
+utrecht,ID053,P_AC,3,nothing recorded,91372
+utrecht,ID053,P_AC,2,removed by the publisher,32962
+utrecht,ID053,P_AC,2,changed by the publisher,1
+utrecht,ID054,P_AC,9,before the first or after the last record,55013
+utrecht,ID054,P_AC,4,"night, not used",1223848
+utrecht,ID054,P_AC,3,nothing recorded,112591
+utrecht,ID054,P_AC,2,removed by the publisher,27860
+utrecht,ID054,P_AC,2,changed by the publisher,2
+utrecht,ID055,P_AC,9,before the first or after the last record,260641
+utrecht,ID055,P_AC,4,"night, not used",1117657
+utrecht,ID055,P_AC,3,nothing recorded,79665
+utrecht,ID055,P_AC,2,removed by the publisher,22167
+utrecht,ID055,P_AC,2,changed by the publisher,12
+utrecht,ID056,P_AC,9,before the first or after the last record,203039
+utrecht,ID056,P_AC,4,"night, not used",1131011
+utrecht,ID056,P_AC,3,nothing recorded,96860
+utrecht,ID056,P_AC,2,removed by the publisher,27366
+utrecht,ID057,P_AC,9,before the first or after the last record,98397
+utrecht,ID057,P_AC,4,"night, not used",1191717
+utrecht,ID057,P_AC,3,nothing recorded,87320
+utrecht,ID057,P_AC,2,removed by the publisher,23925
+utrecht,ID057,P_AC,2,changed by the publisher,1
+utrecht,ID058,P_AC,9,before the first or after the last record,118846
+utrecht,ID058,P_AC,4,"night, not used",1178225
+utrecht,ID058,P_AC,3,nothing recorded,93375
+utrecht,ID058,P_AC,2,removed by the publisher,78324
+utrecht,ID058,P_AC,2,changed by the publisher,2
+utrecht,ID059,P_AC,4,"night, not used",1269015
+utrecht,ID059,P_AC,3,nothing recorded,108363
+utrecht,ID059,P_AC,2,removed by the publisher,37631
+utrecht,ID060,P_AC,9,before the first or after the last record,250184
+utrecht,ID060,P_AC,4,"night, not used",1109682
+utrecht,ID060,P_AC,3,nothing recorded,131991
+utrecht,ID060,P_AC,2,removed by the publisher,46066
+utrecht,ID061,P_AC,4,"night, not used",1269015
+utrecht,ID061,P_AC,3,nothing recorded,99312
+utrecht,ID061,P_AC,2,removed by the publisher,19252
+utrecht,ID061,P_AC,2,changed by the publisher,3
+utrecht,ID062,P_AC,9,before the first or after the last record,215283
+utrecht,ID062,P_AC,4,"night, not used",1125158
+utrecht,ID062,P_AC,3,nothing recorded,86169
+utrecht,ID062,P_AC,2,removed by the publisher,42653
+utrecht,ID062,P_AC,2,changed by the publisher,5
+utrecht,ID063,P_AC,9,before the first or after the last record,393314
+utrecht,ID063,P_AC,4,"night, not used",1043695
+utrecht,ID063,P_AC,3,nothing recorded,140964
+utrecht,ID063,P_AC,2,removed by the publisher,40776
+utrecht,ID063,P_AC,2,changed by the publisher,1
+utrecht,ID064,P_AC,4,"night, not used",1269015
+utrecht,ID064,P_AC,3,nothing recorded,77197
+utrecht,ID064,P_AC,2,removed by the publisher,39947
+utrecht,ID064,P_AC,2,changed by the publisher,8
+utrecht,ID065,P_AC,9,before the first or after the last record,154411
+utrecht,ID065,P_AC,4,"night, not used",1156493
+utrecht,ID065,P_AC,3,nothing recorded,110167
+utrecht,ID065,P_AC,2,removed by the publisher,16563
+utrecht,ID065,P_AC,2,changed by the publisher,6
+utrecht,ID066,P_AC,9,before the first or after the last record,1074265
+utrecht,ID066,P_AC,4,"night, not used",615928
+utrecht,ID066,P_AC,3,nothing recorded,18246
+utrecht,ID066,P_AC,2,removed by the publisher,23425
+utrecht,ID067,P_AC,9,before the first or after the last record,810719
+utrecht,ID067,P_AC,4,"night, not used",777674
+utrecht,ID067,P_AC,3,nothing recorded,55465
+utrecht,ID067,P_AC,2,removed by the publisher,26002
+utrecht,ID068,P_AC,9,before the first or after the last record,566
+utrecht,ID068,P_AC,4,"night, not used",1268449
+utrecht,ID068,P_AC,3,nothing recorded,104250
+utrecht,ID068,P_AC,2,removed by the publisher,23964
+utrecht,ID068,P_AC,2,changed by the publisher,3
+utrecht,ID069,P_AC,9,before the first or after the last record,105119
+utrecht,ID069,P_AC,4,"night, not used",1187279
+utrecht,ID069,P_AC,3,nothing recorded,82045
+utrecht,ID069,P_AC,2,removed by the publisher,39034
+utrecht,ID069,P_AC,2,changed by the publisher,6
+utrecht,ID070,P_AC,4,"night, not used",1269015
+utrecht,ID070,P_AC,3,nothing recorded,83862
+utrecht,ID070,P_AC,2,removed by the publisher,36564
+utrecht,ID070,P_AC,2,changed by the publisher,1
+utrecht,ID071,P_AC,9,before the first or after the last record,1074265
+utrecht,ID071,P_AC,4,"night, not used",615928
+utrecht,ID071,P_AC,3,nothing recorded,49365
+utrecht,ID071,P_AC,2,removed by the publisher,6665
+utrecht,ID071,P_AC,2,changed by the publisher,25
+utrecht,ID072,P_AC,4,"night, not used",1269015
+utrecht,ID072,P_AC,3,nothing recorded,133438
+utrecht,ID072,P_AC,2,removed by the publisher,24458
+utrecht,ID073,P_AC,4,"night, not used",1269015
+utrecht,ID073,P_AC,3,nothing recorded,131293
+utrecht,ID073,P_AC,2,removed by the publisher,15777
+utrecht,ID073,P_AC,2,changed by the publisher,2
+utrecht,ID074,P_AC,9,before the first or after the last record,751189
+utrecht,ID074,P_AC,4,"night, not used",803415
+utrecht,ID074,P_AC,3,nothing recorded,72711
+utrecht,ID074,P_AC,2,removed by the publisher,15007
+utrecht,ID074,P_AC,2,changed by the publisher,16
+utrecht,ID075,P_AC,4,"night, not used",1269015
+utrecht,ID075,P_AC,3,nothing recorded,161773
+utrecht,ID075,P_AC,2,removed by the publisher,27889
+utrecht,ID075,P_AC,2,changed by the publisher,1
+utrecht,ID076,P_AC,4,"night, not used",1269015
+utrecht,ID076,P_AC,3,nothing recorded,77443
+utrecht,ID076,P_AC,2,removed by the publisher,82689
+utrecht,ID076,P_AC,2,changed by the publisher,1
+utrecht,ID077,P_AC,4,"night, not used",1269015
+utrecht,ID077,P_AC,3,nothing recorded,141754
+utrecht,ID077,P_AC,2,removed by the publisher,49819
+utrecht,ID078,P_AC,9,before the first or after the last record,58367
+utrecht,ID078,P_AC,4,"night, not used",1221290
+utrecht,ID078,P_AC,3,nothing recorded,117764
+utrecht,ID078,P_AC,2,removed by the publisher,86476
+utrecht,ID078,P_AC,2,changed by the publisher,1
+utrecht,ID079,P_AC,9,before the first or after the last record,1566036
+utrecht,ID079,P_AC,4,"night, not used",326962
+utrecht,ID079,P_AC,3,nothing recorded,2275
+utrecht,ID079,P_AC,2,removed by the publisher,16438
+utrecht,ID079,P_AC,2,changed by the publisher,1
+utrecht,ID080,P_AC,4,"night, not used",1269015
+utrecht,ID080,P_AC,3,nothing recorded,133484
+utrecht,ID080,P_AC,2,removed by the publisher,36102
+utrecht,ID080,P_AC,2,changed by the publisher,2
+utrecht,ID081,P_AC,4,"night, not used",1269015
+utrecht,ID081,P_AC,3,nothing recorded,179359
+utrecht,ID081,P_AC,2,removed by the publisher,22414
+utrecht,ID081,P_AC,2,changed by the publisher,2
+utrecht,ID082,P_AC,9,before the first or after the last record,1303990
+utrecht,ID082,P_AC,4,"night, not used",474250
+utrecht,ID082,P_AC,3,nothing recorded,1816
+utrecht,ID082,P_AC,2,removed by the publisher,21619
+utrecht,ID082,P_AC,2,changed by the publisher,6
+utrecht,ID083,P_AC,4,"night, not used",1269015
+utrecht,ID083,P_AC,3,nothing recorded,141196
+utrecht,ID083,P_AC,2,removed by the publisher,38777
+utrecht,ID084,P_AC,9,before the first or after the last record,157442
+utrecht,ID084,P_AC,4,"night, not used",1154754
+utrecht,ID084,P_AC,3,nothing recorded,80377
+utrecht,ID084,P_AC,2,removed by the publisher,16344
+utrecht,ID085,P_AC,9,before the first or after the last record,93175
+utrecht,ID085,P_AC,4,"night, not used",1195625
+utrecht,ID085,P_AC,3,nothing recorded,137033
+utrecht,ID085,P_AC,2,removed by the publisher,23917
+utrecht,ID085,P_AC,2,changed by the publisher,1
+utrecht,ID086,P_AC,9,before the first or after the last record,215633
+utrecht,ID086,P_AC,4,"night, not used",1125158
+utrecht,ID086,P_AC,3,nothing recorded,79344
+utrecht,ID086,P_AC,2,removed by the publisher,44229
+utrecht,ID086,P_AC,2,changed by the publisher,1
+utrecht,ID087,P_AC,9,before the first or after the last record,157420
+utrecht,ID087,P_AC,4,"night, not used",1154754
+utrecht,ID087,P_AC,3,nothing recorded,165013
+utrecht,ID087,P_AC,2,removed by the publisher,83851
+utrecht,ID087,P_AC,2,changed by the publisher,1
+utrecht,ID088,P_AC,9,before the first or after the last record,630719
+utrecht,ID088,P_AC,4,"night, not used",870320
+utrecht,ID088,P_AC,3,nothing recorded,84156
+utrecht,ID088,P_AC,2,removed by the publisher,18590
+utrecht,ID088,P_AC,2,changed by the publisher,4
+utrecht,ID089,P_AC,4,"night, not used",1269015
+utrecht,ID089,P_AC,3,nothing recorded,83899
+utrecht,ID089,P_AC,2,removed by the publisher,14031
+utrecht,ID089,P_AC,2,changed by the publisher,1
+utrecht,ID090,P_AC,4,"night, not used",1269015
+utrecht,ID090,P_AC,3,nothing recorded,119184
+utrecht,ID090,P_AC,2,removed by the publisher,70656
+utrecht,ID091,P_AC,9,before the first or after the last record,514828
+utrecht,ID091,P_AC,4,"night, not used",958710
+utrecht,ID091,P_AC,3,nothing recorded,103559
+utrecht,ID091,P_AC,2,removed by the publisher,34898
+utrecht,ID091,P_AC,2,changed by the publisher,12
+utrecht,ID092,P_AC,9,before the first or after the last record,72933
+utrecht,ID092,P_AC,4,"night, not used",1210289
+utrecht,ID092,P_AC,3,nothing recorded,95605
+utrecht,ID092,P_AC,2,removed by the publisher,24785
+utrecht,ID092,P_AC,2,changed by the publisher,5
+utrecht,ID093,P_AC,9,before the first or after the last record,1376284
+utrecht,ID093,P_AC,4,"night, not used",443541
+utrecht,ID093,P_AC,3,nothing recorded,2327
+utrecht,ID093,P_AC,2,removed by the publisher,4374
+utrecht,ID093,P_AC,2,changed by the publisher,28
+utrecht,ID094,P_AC,9,before the first or after the last record,1053472
+utrecht,ID094,P_AC,4,"night, not used",633293
+utrecht,ID094,P_AC,3,nothing recorded,36718
+utrecht,ID094,P_AC,2,removed by the publisher,8649
+utrecht,ID095,P_AC,4,"night, not used",1269015
+utrecht,ID095,P_AC,3,nothing recorded,84180
+utrecht,ID095,P_AC,2,removed by the publisher,15695
+utrecht,ID096,P_AC,4,"night, not used",1269015
+utrecht,ID096,P_AC,3,nothing recorded,83597
+utrecht,ID096,P_AC,2,removed by the publisher,30463
+utrecht,ID097,P_AC,4,"night, not used",1269015
+utrecht,ID097,P_AC,3,nothing recorded,86990
+utrecht,ID097,P_AC,2,removed by the publisher,33544
+utrecht,ID097,P_AC,2,changed by the publisher,4
+utrecht,ID098,P_AC,9,before the first or after the last record,182164
+utrecht,ID098,P_AC,4,"night, not used",1141488
+utrecht,ID098,P_AC,3,nothing recorded,92085
+utrecht,ID098,P_AC,2,removed by the publisher,23223
+utrecht,ID099,P_AC,9,before the first or after the last record,94668
+utrecht,ID099,P_AC,4,"night, not used",1194565
+utrecht,ID099,P_AC,3,nothing recorded,90519
+utrecht,ID099,P_AC,2,removed by the publisher,29621
+utrecht,ID100,P_AC,9,before the first or after the last record,118724
+utrecht,ID100,P_AC,4,"night, not used",1178225
+utrecht,ID100,P_AC,3,nothing recorded,87617
+utrecht,ID100,P_AC,2,removed by the publisher,38751
+utrecht,ID100,P_AC,2,changed by the publisher,1
+utrecht,ID101,P_AC,9,before the first or after the last record,26925
+utrecht,ID101,P_AC,4,"night, not used",1246723
+utrecht,ID101,P_AC,3,nothing recorded,91986
+utrecht,ID101,P_AC,2,removed by the publisher,17661
+utrecht,ID101,P_AC,2,changed by the publisher,1
+utrecht,ID102,P_AC,9,before the first or after the last record,7199
+utrecht,ID102,P_AC,4,"night, not used",1263051
+utrecht,ID102,P_AC,3,nothing recorded,101903
+utrecht,ID102,P_AC,2,removed by the publisher,54461
+utrecht,ID102,P_AC,2,changed by the publisher,4
+utrecht,ID103,P_AC,4,"night, not used",1269015
+utrecht,ID103,P_AC,3,nothing recorded,81634
+utrecht,ID103,P_AC,2,removed by the publisher,36197
+utrecht,ID104,P_AC,9,before the first or after the last record,211213
+utrecht,ID104,P_AC,4,"night, not used",1127194
+utrecht,ID104,P_AC,3,nothing recorded,86612
+utrecht,ID104,P_AC,2,removed by the publisher,38295
+utrecht,ID105,P_AC,4,"night, not used",1269015
+utrecht,ID105,P_AC,3,nothing recorded,192457
+utrecht,ID105,P_AC,2,removed by the publisher,37872
+utrecht,ID105,P_AC,2,changed by the publisher,2
+utrecht,ID106,P_AC,4,"night, not used",1269015
+utrecht,ID106,P_AC,3,nothing recorded,106026
+utrecht,ID106,P_AC,2,removed by the publisher,28666
+utrecht,ID106,P_AC,2,changed by the publisher,5
+utrecht,ID107,P_AC,4,"night, not used",1269015
+utrecht,ID107,P_AC,3,nothing recorded,116112
+utrecht,ID107,P_AC,2,removed by the publisher,25144
+utrecht,ID108,P_AC,4,"night, not used",1269015
+utrecht,ID108,P_AC,3,nothing recorded,91764
+utrecht,ID108,P_AC,2,removed by the publisher,25823
+utrecht,ID108,P_AC,2,changed by the publisher,1
+utrecht,ID109,P_AC,4,"night, not used",1269015
+utrecht,ID109,P_AC,3,nothing recorded,81371
+utrecht,ID109,P_AC,2,removed by the publisher,51556
+utrecht,ID110,P_AC,9,before the first or after the last record,112862
+utrecht,ID110,P_AC,4,"night, not used",1181971
+utrecht,ID110,P_AC,3,nothing recorded,84334
+utrecht,ID110,P_AC,2,removed by the publisher,18070
+utrecht,ID110,P_AC,2,changed by the publisher,1
+utrecht,ID111,P_AC,9,before the first or after the last record,82350
+utrecht,ID111,P_AC,4,"night, not used",1203151
+utrecht,ID111,P_AC,3,nothing recorded,150335
+utrecht,ID111,P_AC,2,removed by the publisher,24480
+utrecht,ID111,P_AC,2,changed by the publisher,1
+utrecht,ID112,P_AC,9,before the first or after the last record,630093
+utrecht,ID112,P_AC,4,"night, not used",870713
+utrecht,ID112,P_AC,3,nothing recorded,70741
+utrecht,ID112,P_AC,2,removed by the publisher,28839
+utrecht,ID112,P_AC,2,changed by the publisher,1
+utrecht,ID113,P_AC,4,"night, not used",1269015
+utrecht,ID113,P_AC,3,nothing recorded,86861
+utrecht,ID113,P_AC,2,removed by the publisher,27534
+utrecht,ID114,P_AC,4,"night, not used",1269015
+utrecht,ID114,P_AC,3,nothing recorded,171655
+utrecht,ID114,P_AC,2,removed by the publisher,72417
+utrecht,ID114,P_AC,2,changed by the publisher,2
+utrecht,ID115,P_AC,9,before the first or after the last record,884302
+utrecht,ID115,P_AC,4,"night, not used",744672
+utrecht,ID115,P_AC,3,nothing recorded,118663
+utrecht,ID115,P_AC,2,removed by the publisher,21883
+utrecht,ID116,P_AC,9,before the first or after the last record,790559
+utrecht,ID116,P_AC,4,"night, not used",786150
+utrecht,ID116,P_AC,3,nothing recorded,51830
+utrecht,ID116,P_AC,2,removed by the publisher,14658
+utrecht,ID116,P_AC,2,changed by the publisher,1
+utrecht,ID117,P_AC,9,before the first or after the last record,1490693
+utrecht,ID117,P_AC,4,"night, not used",357707
+utrecht,ID117,P_AC,3,nothing recorded,25173
+utrecht,ID117,P_AC,2,removed by the publisher,10222
+utrecht,ID118,P_AC,9,before the first or after the last record,78090
+utrecht,ID118,P_AC,4,"night, not used",1206252
+utrecht,ID118,P_AC,3,nothing recorded,146182
+utrecht,ID118,P_AC,2,removed by the publisher,39992
+utrecht,ID118,P_AC,2,changed by the publisher,3
+utrecht,ID119,P_AC,4,"night, not used",1269015
+utrecht,ID119,P_AC,3,nothing recorded,92624
+utrecht,ID119,P_AC,2,removed by the publisher,38106
+utrecht,ID119,P_AC,2,changed by the publisher,3
+utrecht,ID120,P_AC,9,before the first or after the last record,32503
+utrecht,ID120,P_AC,4,"night, not used",1242103
+utrecht,ID120,P_AC,3,nothing recorded,87834
+utrecht,ID120,P_AC,2,removed by the publisher,54872
+utrecht,ID120,P_AC,2,changed by the publisher,2
+utrecht,ID121,P_AC,9,before the first or after the last record,265291
+utrecht,ID121,P_AC,4,"night, not used",1102930
+utrecht,ID121,P_AC,3,nothing recorded,196668
+utrecht,ID121,P_AC,2,removed by the publisher,50749
+utrecht,ID121,P_AC,2,changed by the publisher,3
+utrecht,ID122,P_AC,9,before the first or after the last record,106839
+utrecht,ID122,P_AC,4,"night, not used",1186030
+utrecht,ID122,P_AC,3,nothing recorded,86702
+utrecht,ID122,P_AC,2,removed by the publisher,19549
+utrecht,ID122,P_AC,2,changed by the publisher,12
+utrecht,ID123,P_AC,9,before the first or after the last record,143131
+utrecht,ID123,P_AC,4,"night, not used",1163089
+utrecht,ID123,P_AC,3,nothing recorded,96365
+utrecht,ID123,P_AC,2,removed by the publisher,53981
+utrecht,ID123,P_AC,2,changed by the publisher,3
+utrecht,ID124,P_AC,4,"night, not used",1269015
+utrecht,ID124,P_AC,3,nothing recorded,84597
+utrecht,ID124,P_AC,2,removed by the publisher,44163
+utrecht,ID124,P_AC,2,changed by the publisher,1
+utrecht,ID125,P_AC,4,"night, not used",1269015
+utrecht,ID125,P_AC,3,nothing recorded,146791
+utrecht,ID125,P_AC,2,removed by the publisher,26171
+utrecht,ID125,P_AC,2,changed by the publisher,2
+utrecht,ID126,P_AC,9,before the first or after the last record,82779
+utrecht,ID126,P_AC,4,"night, not used",1202863
+utrecht,ID126,P_AC,3,nothing recorded,77701
+utrecht,ID126,P_AC,2,removed by the publisher,34291
+utrecht,ID127,P_AC,9,before the first or after the last record,112863
+utrecht,ID127,P_AC,4,"night, not used",1181971
+utrecht,ID127,P_AC,3,nothing recorded,81278
+utrecht,ID127,P_AC,2,removed by the publisher,107587
+utrecht,ID128,P_AC,9,before the first or after the last record,60920
+utrecht,ID128,P_AC,4,"night, not used",1219205
+utrecht,ID128,P_AC,3,nothing recorded,92999
+utrecht,ID128,P_AC,2,removed by the publisher,18403
+utrecht,ID129,P_AC,9,before the first or after the last record,104568
+utrecht,ID129,P_AC,4,"night, not used",1187730
+utrecht,ID129,P_AC,3,nothing recorded,91421
+utrecht,ID129,P_AC,2,removed by the publisher,18703
+utrecht,ID129,P_AC,2,changed by the publisher,1
+utrecht,ID130,P_AC,9,before the first or after the last record,853784
+utrecht,ID130,P_AC,4,"night, not used",759169
+utrecht,ID130,P_AC,3,nothing recorded,50997
+utrecht,ID130,P_AC,2,removed by the publisher,19974
+utrecht,ID130,P_AC,2,changed by the publisher,2
+utrecht,ID131,P_AC,9,before the first or after the last record,137824
+utrecht,ID131,P_AC,4,"night, not used",1166538
+utrecht,ID131,P_AC,3,nothing recorded,112348
+utrecht,ID131,P_AC,2,removed by the publisher,50478
+utrecht,ID131,P_AC,2,changed by the publisher,17
+utrecht,ID132,P_AC,9,before the first or after the last record,480179
+utrecht,ID132,P_AC,4,"night, not used",987781
+utrecht,ID132,P_AC,3,nothing recorded,79268
+utrecht,ID132,P_AC,2,removed by the publisher,38214
+utrecht,ID133,P_AC,9,before the first or after the last record,6533
+utrecht,ID133,P_AC,4,"night, not used",1263705
+utrecht,ID133,P_AC,3,nothing recorded,104033
+utrecht,ID133,P_AC,2,removed by the publisher,31042
+utrecht,ID133,P_AC,2,changed by the publisher,4
+utrecht,ID134,P_AC,9,before the first or after the last record,241125
+utrecht,ID134,P_AC,4,"night, not used",1113435
+utrecht,ID134,P_AC,3,nothing recorded,79254
+utrecht,ID134,P_AC,2,removed by the publisher,46840
+utrecht,ID134,P_AC,2,changed by the publisher,1
+utrecht,ID135,P_AC,9,before the first or after the last record,1051382
+utrecht,ID135,P_AC,4,"night, not used",634927
+utrecht,ID135,P_AC,3,nothing recorded,73814
+utrecht,ID135,P_AC,2,removed by the publisher,12099
+utrecht,ID136,P_AC,9,before the first or after the last record,215389
+utrecht,ID136,P_AC,4,"night, not used",1125158
+utrecht,ID136,P_AC,3,nothing recorded,111225
+utrecht,ID136,P_AC,2,removed by the publisher,86408
+utrecht,ID137,P_AC,9,before the first or after the last record,53767
+utrecht,ID137,P_AC,4,"night, not used",1224789
+utrecht,ID137,P_AC,3,nothing recorded,88862
+utrecht,ID137,P_AC,2,removed by the publisher,25493
+utrecht,ID138,P_AC,4,"night, not used",1269015
+utrecht,ID138,P_AC,3,nothing recorded,91250
+utrecht,ID138,P_AC,2,removed by the publisher,25991
+utrecht,ID139,P_AC,4,"night, not used",1269015
+utrecht,ID139,P_AC,3,nothing recorded,102792
+utrecht,ID139,P_AC,2,removed by the publisher,20165
+utrecht,ID140,P_AC,4,"night, not used",1269015
+utrecht,ID140,P_AC,3,nothing recorded,78591
+utrecht,ID140,P_AC,2,removed by the publisher,117427
+utrecht,ID140,P_AC,2,changed by the publisher,2
+utrecht,ID141,P_AC,9,before the first or after the last record,167553
+utrecht,ID141,P_AC,4,"night, not used",1149159
+utrecht,ID141,P_AC,3,nothing recorded,84884
+utrecht,ID141,P_AC,2,removed by the publisher,32471
+utrecht,ID141,P_AC,2,changed by the publisher,1
+utrecht,ID142,P_AC,9,before the first or after the last record,54998
+utrecht,ID142,P_AC,4,"night, not used",1223863
+utrecht,ID142,P_AC,3,nothing recorded,82961
+utrecht,ID142,P_AC,2,removed by the publisher,20249
+utrecht,ID142,P_AC,2,changed by the publisher,3
+utrecht,ID143,P_AC,9,before the first or after the last record,2017
+utrecht,ID143,P_AC,4,"night, not used",1267251
+utrecht,ID143,P_AC,3,nothing recorded,119246
+utrecht,ID143,P_AC,2,removed by the publisher,25919
+utrecht,ID143,P_AC,2,changed by the publisher,4
+utrecht,ID144,P_AC,9,before the first or after the last record,1182114
+utrecht,ID144,P_AC,4,"night, not used",534683
+utrecht,ID144,P_AC,3,nothing recorded,36400
+utrecht,ID144,P_AC,2,removed by the publisher,5060
+utrecht,ID144,P_AC,2,changed by the publisher,9
+utrecht,ID145,P_AC,9,before the first or after the last record,10920
+utrecht,ID145,P_AC,4,"night, not used",1260183
+utrecht,ID145,P_AC,3,nothing recorded,84012
+utrecht,ID145,P_AC,2,removed by the publisher,60514
+utrecht,ID145,P_AC,2,changed by the publisher,2
+utrecht,ID146,P_AC,9,before the first or after the last record,1159385
+utrecht,ID146,P_AC,4,"night, not used",549664
+utrecht,ID146,P_AC,3,nothing recorded,24835
+utrecht,ID146,P_AC,2,removed by the publisher,9786
+utrecht,ID147,P_AC,9,before the first or after the last record,439350
+utrecht,ID147,P_AC,4,"night, not used",997690
+utrecht,ID147,P_AC,3,nothing recorded,82868
+utrecht,ID147,P_AC,2,removed by the publisher,26074
+utrecht,ID147,P_AC,2,changed by the publisher,1
+utrecht,ID148,P_AC,9,before the first or after the last record,405394
+utrecht,ID148,P_AC,4,"night, not used",1031196
+utrecht,ID148,P_AC,3,nothing recorded,148690
+utrecht,ID148,P_AC,2,removed by the publisher,43169
+utrecht,ID148,P_AC,2,changed by the publisher,3
+utrecht,ID149,P_AC,9,before the first or after the last record,15163
+utrecht,ID149,P_AC,4,"night, not used",1256689
+utrecht,ID149,P_AC,3,nothing recorded,92860
+utrecht,ID149,P_AC,2,removed by the publisher,26322
+utrecht,ID150,P_AC,9,before the first or after the last record,31140
+utrecht,ID150,P_AC,4,"night, not used",1244147
+utrecht,ID150,P_AC,3,nothing recorded,131269
+utrecht,ID150,P_AC,2,removed by the publisher,15237
+utrecht,ID150,P_AC,2,changed by the publisher,1
+utrecht,ID151,P_AC,9,before the first or after the last record,172801
+utrecht,ID151,P_AC,4,"night, not used",1156206
+utrecht,ID151,P_AC,3,nothing recorded,81957
+utrecht,ID151,P_AC,2,removed by the publisher,24781
+utrecht,ID151,P_AC,2,changed by the publisher,5
+utrecht,ID152,P_AC,9,before the first or after the last record,16462
+utrecht,ID152,P_AC,4,"night, not used",1255531
+utrecht,ID152,P_AC,3,nothing recorded,143523
+utrecht,ID152,P_AC,2,removed by the publisher,16165
+utrecht,ID153,P_AC,9,before the first or after the last record,22260
+utrecht,ID153,P_AC,4,"night, not used",1250939
+utrecht,ID153,P_AC,3,nothing recorded,75273
+utrecht,ID153,P_AC,2,removed by the publisher,56915
+utrecht,ID154,P_AC,9,before the first or after the last record,129311
+utrecht,ID154,P_AC,4,"night, not used",1167565
+utrecht,ID154,P_AC,3,nothing recorded,97448
+utrecht,ID154,P_AC,2,removed by the publisher,16627
+utrecht,ID155,P_AC,9,before the first or after the last record,465945
+utrecht,ID155,P_AC,4,"night, not used",995190
+utrecht,ID155,P_AC,3,nothing recorded,74647
+utrecht,ID155,P_AC,2,removed by the publisher,26882
+utrecht,ID155,P_AC,2,changed by the publisher,1
+utrecht,ID156,P_AC,9,before the first or after the last record,1145586
+utrecht,ID156,P_AC,4,"night, not used",558713
+utrecht,ID156,P_AC,3,nothing recorded,26933
+utrecht,ID156,P_AC,2,removed by the publisher,34322
+utrecht,ID156,P_AC,2,changed by the publisher,2
+utrecht,ID157,P_AC,9,before the first or after the last record,184537
+utrecht,ID157,P_AC,4,"night, not used",1132664
+utrecht,ID157,P_AC,3,nothing recorded,113586
+utrecht,ID157,P_AC,2,removed by the publisher,15546
+utrecht,ID157,P_AC,2,changed by the publisher,1
+utrecht,ID158,P_AC,9,before the first or after the last record,341456
+utrecht,ID158,P_AC,4,"night, not used",1059693
+utrecht,ID158,P_AC,3,nothing recorded,86783
+utrecht,ID158,P_AC,2,removed by the publisher,22600
+utrecht,ID158,P_AC,2,changed by the publisher,1
+utrecht,ID159,P_AC,9,before the first or after the last record,181622
+utrecht,ID159,P_AC,4,"night, not used",1134029
+utrecht,ID159,P_AC,3,nothing recorded,105750
+utrecht,ID159,P_AC,2,removed by the publisher,18777
+utrecht,ID159,P_AC,2,changed by the publisher,24
+utrecht,ID160,P_AC,9,before the first or after the last record,30840
+utrecht,ID160,P_AC,4,"night, not used",1244173
+utrecht,ID160,P_AC,3,nothing recorded,131733
+utrecht,ID160,P_AC,2,removed by the publisher,78092
+utrecht,ID160,P_AC,2,changed by the publisher,1
+utrecht,ID161,P_AC,9,before the first or after the last record,1245359
+utrecht,ID161,P_AC,4,"night, not used",492683
+utrecht,ID161,P_AC,3,nothing recorded,2624
+utrecht,ID161,P_AC,2,removed by the publisher,10327
+utrecht,ID162,P_AC,9,before the first or after the last record,129825
+utrecht,ID162,P_AC,4,"night, not used",1166658
+utrecht,ID162,P_AC,3,nothing recorded,78871
+utrecht,ID162,P_AC,2,removed by the publisher,94466
+utrecht,ID162,P_AC,2,changed by the publisher,1
+utrecht,ID163,P_AC,9,before the first or after the last record,32616
+utrecht,ID163,P_AC,4,"night, not used",1243001
+utrecht,ID163,P_AC,3,nothing recorded,85764
+utrecht,ID163,P_AC,2,removed by the publisher,37310
+utrecht,ID163,P_AC,2,changed by the publisher,1
+utrecht,ID164,P_AC,9,before the first or after the last record,33684
+utrecht,ID164,P_AC,4,"night, not used",1241952
+utrecht,ID164,P_AC,3,nothing recorded,139752
+utrecht,ID164,P_AC,2,removed by the publisher,24795
+utrecht,ID165,P_AC,9,before the first or after the last record,33880
+utrecht,ID165,P_AC,4,"night, not used",1241952
+utrecht,ID165,P_AC,3,nothing recorded,89207
+utrecht,ID165,P_AC,2,removed by the publisher,21458
+utrecht,ID166,P_AC,9,before the first or after the last record,114900
+utrecht,ID166,P_AC,4,"night, not used",1177129
+utrecht,ID166,P_AC,3,nothing recorded,87089
+utrecht,ID166,P_AC,2,removed by the publisher,23588
+utrecht,ID167,P_AC,9,before the first or after the last record,81994
+utrecht,ID167,P_AC,4,"night, not used",1202573
+utrecht,ID167,P_AC,3,nothing recorded,115513
+utrecht,ID167,P_AC,2,removed by the publisher,56708
+utrecht,ID167,P_AC,2,changed by the publisher,5
+utrecht,ID168,P_AC,9,before the first or after the last record,41006
+utrecht,ID168,P_AC,4,"night, not used",1236478
+utrecht,ID168,P_AC,3,nothing recorded,82926
+utrecht,ID168,P_AC,2,removed by the publisher,36735
+utrecht,ID168,P_AC,2,changed by the publisher,1
+utrecht,ID169,P_AC,9,before the first or after the last record,344200
+utrecht,ID169,P_AC,4,"night, not used",1053216
+utrecht,ID169,P_AC,3,nothing recorded,75043
+utrecht,ID169,P_AC,2,removed by the publisher,16199
+utrecht,ID169,P_AC,2,changed by the publisher,3
+utrecht,ID170,P_AC,9,before the first or after the last record,47030
+utrecht,ID170,P_AC,4,"night, not used",1232136
+utrecht,ID170,P_AC,3,nothing recorded,83034
+utrecht,ID170,P_AC,2,removed by the publisher,96854
+utrecht,ID170,P_AC,2,changed by the publisher,28
+utrecht,ID171,P_AC,9,before the first or after the last record,58068
+utrecht,ID171,P_AC,4,"night, not used",1223689
+utrecht,ID171,P_AC,3,nothing recorded,155923
+utrecht,ID171,P_AC,2,removed by the publisher,30682
+utrecht,ID172,P_AC,9,before the first or after the last record,302190
+utrecht,ID172,P_AC,4,"night, not used",1068220
+utrecht,ID172,P_AC,3,nothing recorded,91394
+utrecht,ID172,P_AC,2,removed by the publisher,60859
+utrecht,ID173,P_AC,9,before the first or after the last record,1172819
+utrecht,ID173,P_AC,4,"night, not used",549099
+utrecht,ID173,P_AC,3,nothing recorded,32617
+utrecht,ID173,P_AC,2,removed by the publisher,13256
+utrecht,ID174,P_AC,9,before the first or after the last record,220560
+utrecht,ID174,P_AC,4,"night, not used",1122588
+utrecht,ID174,P_AC,3,nothing recorded,97713
+utrecht,ID174,P_AC,2,removed by the publisher,105808
+utrecht,ID174,P_AC,2,changed by the publisher,1
+utrecht,ID175,P_AC,9,before the first or after the last record,220560
+utrecht,ID175,P_AC,4,"night, not used",1122588
+utrecht,ID175,P_AC,3,nothing recorded,97310
+utrecht,ID175,P_AC,2,removed by the publisher,60928
+utrecht,ID175,P_AC,2,changed by the publisher,8

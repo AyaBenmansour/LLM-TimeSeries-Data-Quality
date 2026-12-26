@@ -1,0 +1,16 @@
+"""Utrecht: absolute clock (azimuth regression), positive controls for the relative clock & gain tests, native-fault inventory in RAW, stable-system list."""
+import sys,site; sys.path.append(site.getusersitepackages())
+import numpy as np, pandas as pd
+from scipy.stats import theilslopes
+D=sys.argv[1]; m=pd.read_csv('phase1_datasets/utrecht/others/metadata.csv',sep=';').set_index('ID'); X=pd.read_parquet(D+'/daily.parquet'); X=X[X.kwh_kw>.3]
+s=X[X.day.dt.month.isin([4,5,6,7,8])].groupby('ID').mid.median(); a=(m.azimuth.astype(float)-180).reindex(s.index); ok=a.abs()<60; b=np.polyfit(a[ok],s[ok],1); r=s[ok]-np.polyval(b,a[ok]); print('mid-generation vs azimuth: slope %.3f min/deg; at due south %.2f min (0=true solar noon); residual sd %.1f min, n=%d, max|res| %.1f'%(b[0],b[1],r.std(),ok.sum(),r.abs().max())); print('residual >10 min:',r[r.abs()>10].round(1).to_dict())
+W=X.pivot(index='day',columns='ID',values='mid'); E=X.pivot(index='day',columns='ID',values='kwh_kw'); st=pd.read_csv('dataset_preparation/test_results/utr_stability_by_system.csv').set_index('ID'); c=st[(st.gain_pct_per_yr.abs()<1)&(st.monthly_sd<3)].index; c=E[c].loc['2016':].count().add(E[c].loc[:'2015'].count()).idxmax()
+def clock(W): Q=W.sub(W.median(axis=1),axis=0); M=Q.resample('MS').median().where(Q.resample('MS').count()>=8); return M-M.groupby(M.index.month).transform('median')
+base=clock(W)[c].dropna()
+for k in(1.5,5.5,10.5,60): 
+    V=W.copy(); V.loc[V.index>='2016-01-01',c]+=k; z=clock(V)[c].dropna(); print(f'control {c}: clock step {k} min on 2016-01-01 -> before {z[:"2015"].median():.1f} after {z["2016":].median():.1f} (untouched {base[:"2015"].median():.1f}/{base["2016":].median():.1f})')
+def gain(E): med=E.median(axis=1); g=E[med>2].div(med[med>2],axis=0); G=np.log(g.resample('MS').median().where(g.resample('MS').count()>=6)); return G-G.groupby(G.index.month).transform('median')
+for p in(.02,.05): 
+    V=E.copy(); yr=(V.index-V.index[0]).days/365.25; V[c]*=1-p*yr; g=gain(V)[c].dropna(); q=theilslopes(100*g.values,(g.index-g.index[0]).days/365.25); print(f'control {c}: gain drift {-100*p:.0f} %/yr -> {q[0]:.2f} [{q[2]:.2f},{q[3]:.2f}]')
+g=gain(E); steps=(g.rolling(3).median().shift(-2)-g.rolling(3).median().shift(1)).abs().max(); print('largest 3-month-median gain step per system %: quantiles',(100*steps).quantile([.25,.5,.75,.95]).round(1).to_dict()); 
+R=pd.read_csv('dataset_preparation/test_results/utr_pairwise_all175.csv').set_index('ID'); T=st.join(R).join((100*steps).rename('gain_step_pct')); T['gain_clock_class']=np.where((T.gain_pct_per_yr.abs()<1)&(T.monthly_sd<3)&(T.gain_step_pct<8),'stable',np.where(T.gain_pct_per_yr.isna(),'insufficient_months','not_stable')); T=R.join(T[['gain_pct_per_yr','monthly_sd','clock_min_per_yr','gain_step_pct','gain_clock_class']]); T['gain_clock_class']=T.gain_clock_class.fillna('insufficient_months'); print(T.gain_clock_class.value_counts().to_dict()); print('raw max > 1.5x AC cap:',int((R.raw_max>1.5*m.estimated_ac_capacity.astype(float)).sum()),' raw systems with flat run>=10:',R[R.flat_runs_ge10>0].index.tolist()); print('equal share of finite raw %.3f'%(R.equal.sum()/R.raw_fin.sum())); print('systems with <200k equal positive cells',int((R.eq_pos<200000).sum())); T.to_csv('dataset_preparation/test_results/utr_system_eligibility.csv')

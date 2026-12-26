@@ -60,3 +60,24 @@ dataset_checking/results/screening/
 # Editor/tool runtime files
 .github/modernize/
 dataset_checking/results/datasets/
+
+# Original datasets (7.7 GB) stay local; what we prepared from them is in dataset_preparation/data_for_injection/
+phase1_datasets/
+
+# Local working documents and old export, not pushed (the repository is public)
+important_documents/
+README_PHASE1_INVESTIGATION.md
+phase1_investigation.zip
+
+# Working files of dataset_preparation/ not worth pushing (tables of single tests, one-off checks, lists already contained in data_for_injection/segments_*.csv)
+dataset_preparation/test_results/*
+!dataset_preparation/test_results/input_sha256.txt
+!dataset_preparation/test_results/ssc_node_offsets_daily.csv
+!dataset_preparation/test_results/utr_system_eligibility.csv
+dataset_preparation/scripts/screening_checks/
+dataset_preparation/PROGRESS.md
+dataset_preparation/exclusions_and_splits/*_segments.csv
+dataset_preparation/exclusions_and_splits/utr_eligible_days.csv
+dataset_preparation/exclusions_and_splits/short_*
+dataset_preparation/exclusions_and_splits/long_*
+dataset_preparation/exclusions_and_splits/*_PRIVATE.csv

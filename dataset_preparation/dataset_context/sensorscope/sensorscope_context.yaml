@@ -1,0 +1,141 @@
+# TEAM ONLY: contains audit findings. The model sees only llm_input_context_NO_LABELS.yaml.
+dataset_id: SENSORSCOPE
+context_version: 3.0.0
+dataset_name: SensorScope — Grand St Bernard
+domain: High-altitude outdoor meteorology
+origin: Outdoor wireless environmental monitoring at Grand St Bernard alpine pass, 2007; prepared benchmark targets
+  ambient temperature.
+environment:
+  site: Grand St Bernard high mountain pass, Swiss/Italian Alps region; exposed high-altitude weather, strong microclimates,
+    wind, solar exposure.
+  network: Original project reports 17 stations for this 45-day deployment. Selected node IDs are from the source
+    naming scheme, not a count.
+  hardware: SensorScope station architecture uses Sensirion SHT75 air temperature/RH sensor; station design nominal
+    temperature range −20 to 60 °C and accuracy about ±0.3 °C. Verify exact deployed sensor configuration/calibration
+    for each mote.
+  collection: Solar-powered wireless environmental stations; local radio and base station data transfers, outdoor
+    acquisition; prepared time series may have missing observations.
+observation_times:
+  column: timestamp
+  nominal_interval_seconds: 120
+  raw_timestamp: Civil calendar fields and Unix epoch both present in original text. Prepared timestamp aligns to
+    calendar fields in audited archive.
+  timezone: Swiss summer time, UTC+2 for the whole period
+  identity: mote_id + source calendar timestamp
+measured_channels:
+  temperature:
+    unit: °C
+    meaning: Ambient air temperature at weather station, not surface temperature
+    sensor: SHT75 station-design sensor; per-node confirmation not available
+    healthy_behavior: Diurnal and weather changes; gradients by wind, sun, altitude and exposure; quantized repeats,
+      freezing and slow movements may be valid.
+    resolution: 0.01 °C
+    nominal_accuracy: ±0.3 °C (station design)
+context_channels:
+  raw_surface_temperature: Zytemp TN901 design, −33–220°C, ±0.6°C; distinct from ambient.
+  raw_humidity: SHT75 design, 0–100%, ±2%.
+  raw_solar_radiation: Davis Solar Radiation design, 0–1800 W/m², ±90 W/m².
+  raw_soil_moisture: Decagon EC-5 design 0–100%, ±0.1%; Irrometer Watermark design −200–0 kPa, precision unknown.
+  raw_rain: Davis Rain Collector, mm, nominal ±1 mm; accumulation convention needs confirmation.
+  raw_wind: 'Davis Anemometer: direction 0–360°, ±7°; speed 1.5–79 m/s, ±1.5 m/s; these are published station-design
+    specs, not hard limits for each raw node.'
+  auxiliary_policy: Raw channels not certified by prepared ambient-temperature screening; use only independently
+    validated contemporary values if available.
+physical_relationships:
+- Air and surface temperature can diverge with sunlight, snow and surface thermal inertia.
+- Ambient temperature varies across stations according to altitude, topography, wind and shading; no exact interstation
+  equality.
+- RH depends on temperature and moisture; snow/freezing and rapid weather transitions may be physical.
+interpretation_rules:
+- Constant values can arise from sensor resolution or stable meteorology; require independently varying input to
+  establish stuck defect.
+- Cold values near published station-design limit warrant checking actual sensor specification; not an automatic
+  global fault threshold.
+- Use chronological local calendar and validated offset; a UTC/civil difference is not a sensor defect.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.
+visibility: TEAM ONLY. Never give this file to the evaluated model.
+audit_date: '2026-12-24'
+reference_definition: Recorded values accepted for relative injection. The injected change is exact; the physical
+  truth is not known.
+provenance_rule: Reference rows match the raw station file; hand-repaired values are removed.
+known_limits:
+- nodes read 0.45 to 1.83 K above the pass reference
+- nodes 15 and 2 drift by 0.06 to 0.08 K per day (node 20 probably)
+- node 9 frozen at −1.000 on 18 September 2007
+- nodes 6, 9, 18, 19 cover only 4 to 6 days
+masks:
+  eligible: ../../exclusions_and_splits/ssc_segments.csv
+  exclusions: ../../exclusions_and_splits/exclusions_sensorscope.csv
+  policy: ../../exclusions_and_splits/README.md
+reconstruction_policy:
+  as_context: allowed only if marked as filled
+  as_scoring_truth: never
+splits:
+  file: ../../exclusions_and_splits/splits.csv
+  units:
+    dev: 1
+    test: 1
+eligibility:
+  temperature:
+    eligible:
+    - spike
+    - glitch
+    - burst_global
+    - bias_onset
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_recurring
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    conditional:
+    - burst_contextual
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - noise
+    - stuck
+    - missing_mar
+    - missing_mnar
+    - missing_whole_channel
+    - missing_multichannel
+    - ts_duplicate
+    unverified:
+    - scaling_whole
+    excluded:
+    - ts_dst
+evidence:
+  E02: 450 source files hashed before the work; archives match the earlier audit.
+  E50: 'Night-time offsets against MeteoSwiss GSB: +0.45 to +1.83 K.'
+  E51: 'Weather-adjusted drift against MeteoSwiss: node 15 +0.082, node 20 +0.073, node 2 +0.059 K per day; nodes
+    7 and 17 none.'
+  E52: Cadence 120 s, no lag at 10-min resolution, 46 near-duplicate records.
+  E53: Node 9 holds exactly −1.000 for 26 samples on 18 Sept 2007 inside the "clean" file.
+  E54: The benchmark authors state their clean data are "still not entirely guaranteed to be free of all faulty
+    readings"; their injected "bias" is a frozen constant and their "drift" a noisy step.
+  E61: Spike, glitch and hard-over feasibility and natural look-alikes per channel.
+  E62: Burst acceptance per channel.
+  E63: Natural steps and ramps of the injected size, by window length.
+  E64: Share of windows where a gain change is large enough to matter.
+  E65: Noise ratio reached by the published rule against segment-scaled noise.
+  E66: Stuck-value acceptance by window length.
+  E67: Saturation acceptance and natural plateaus.
+  E71: No isolated or short native look-alike above the search limit for Eye2Sky and batch temperatures beyond the
+    listed candidates; counts per sensor.
+  E73: Sensitivity of the native-defect search on planted jumps.
+  E75: Nodes 15 and 20 read up to 2.8 and 1.7 K above the median of nodes 2, 7, 17 and 29 between 26 and 29 September
+    2007.
+  E76: The ten stations were selected because of their faults (Nguyen et al. 2013).

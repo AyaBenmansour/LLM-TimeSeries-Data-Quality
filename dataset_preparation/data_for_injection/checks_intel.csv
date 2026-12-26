@@ -1,0 +1,12 @@
+dataset,check,result,detail
+intel,values and marks have the same rows,pass,123546
+intel,every value marked as recorded equals the raw file,pass,"423552 cells, 0 differences"
+intel,times in order for each node,pass,10
+intel,temperature: recorded values are physically possible,pass,15.26 to 34.23
+intel,humidity: recorded values are physically possible,pass,15.44 to 50.90
+intel,light: recorded values are physically possible,pass,0.02 to 1847.36
+intel,battery_voltage: recorded values are physically possible,pass,2.52 to 2.80
+intel,typical step,pass,median 32 s
+intel,first neighbour present beside usable targets,pass,85% of readings
+intel,short window list agrees with the marks,pass,"161 stretches, 0 cells of the wrong kind"
+intel,long window list agrees with the marks,pass,"161 stretches, 0 cells of the wrong kind"

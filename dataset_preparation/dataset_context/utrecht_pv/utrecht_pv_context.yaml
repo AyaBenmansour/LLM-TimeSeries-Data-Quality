@@ -1,0 +1,142 @@
+# TEAM ONLY: contains audit findings. The model sees only llm_input_context_NO_LABELS.yaml.
+dataset_id: UTRECHT_PV
+context_version: 3.0.0
+dataset_name: Utrecht rooftop photovoltaic power
+domain: Smart energy / electrical generation
+origin: Real distributed residential rooftop PV power telemetry; separate PV installations, not 175 channels of
+  one device.
+environment:
+  region: Utrecht, Netherlands; rooftop residential systems
+  installation_count: 175
+  measurement_location: AC output of inverter/logger, not DC module irradiance or household net consumption.
+  collection: Original monitoring network recorded approximately 2-second power samples (thesis); published series
+    are minute averages.
+  hardware: Upp Energy monitoring/logging architecture described by Elsinga; individual inverter/module model and
+    calibration certificate not supplied.
+observation_times:
+  column: DateTime
+  timezone: UTC (explicit +00:00)
+  interval_seconds: 60
+  aggregation: minute power average, W
+  timestamp_note: Use published labels; do not assume original sample window alignment beyond documented minute
+    resolution.
+  daylight_saving: None in the stored UTC times
+measured_channels:
+  ID001…ID175:
+    unit: W (AC)
+    meaning: Per-installation electrical AC output power
+    sensor: PV module array + inverter + AC measurement logger
+    healthy_behavior: Near zero at night; sunrise/sunset ramps, cloud ramps, shading, orientation, clipping, inverter
+      shutdown and auxiliary consumption affect output.
+context_channels:
+  site_metadata.csv: Join ID to geographic bounds; tilt and azimuth are available in the source but may be estimated
+    from observed production; strict prompt sidecar contains only geographic bounds.
+  optional_geometry: Use independently verified tilt and azimuth when known.
+  estimated capacities: Source estimates DC and AC capacity, not certified nameplate; do not use as exact bound
+    or strict blind-prompt feature unless independently verified.
+  solar_geometry: Compute from timestamp and approximate location without using hidden reference series.
+  weather: Optional independent measured irradiance/temperature if available contemporaneously; not included in
+    paired PV CSV sample.
+physical_relationships:
+- PV converts sunlight into DC then inverter converts it into AC; hot modules typically reduce efficiency; AC clipping
+  is a real plateau at inverter limit.
+- Near nighttime zero generated power can coexist with small negative net measurement due to standby draw or offsets.
+- Nearby systems see similar broad irradiance but clouds, shade, tilt/azimuth, size, outages and inverter behavior
+  differ.
+- Absolute output depends on rated capacity and irradiance; no exact same-site proportionality without independent
+  specifications.
+interpretation_rules:
+- Do not label night zeros, clipping, legitimate shutdown or brief cloud ramps as defects.
+- Raw negative values near darkness can reflect real consumption; filtering to zero changes the measurement semantics.
+- PV degradation and soiling can reduce true output without a measurement defect; bias/gain/drift require an independent
+  reference.
+- Do not label cross-system deviation as faulty solely because other rooftops differ.
+- The published quality-controlled series sets night values to zero.
+- Power is reported in watts with sub-watt resolution; exact repeats of non-zero values are unusual.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.
+visibility: TEAM ONLY. Never give this file to the evaluated model.
+audit_date: '2026-12-24'
+reference_definition: Recorded values accepted for relative injection. The injected change is exact; the physical
+  truth is not known.
+provenance_rule: Reference cells are equal in the raw and filtered files, inside daylight (sun above 10 degrees).
+known_limits:
+- absolute power gain is not certified
+- only 43 of 175 systems pass the stability screen
+- quality control removed long constant runs and values above capacity, so those defects are easy to spot
+- clock steps shorter than about a month, or below roughly 20 min, are not ruled out
+masks:
+  eligible: ../../exclusions_and_splits/utr_eligible_days.csv
+  exclusions: null
+  policy: ../../exclusions_and_splits/README.md
+reconstruction_policy:
+  as_context: allowed only if marked as filled
+  as_scoring_truth: never
+splits:
+  file: ../../exclusions_and_splits/splits.csv
+  units:
+    dev: 13
+    held_out_event: 1
+    test: 30
+eligibility:
+  P_AC:
+    eligible:
+    - stuck
+    - missing_mcar
+    - missing_block
+    - missing_periodic
+    - missing_terminal
+    - missing_recurring
+    - ts_shift
+    - ts_jitter
+    - ts_progressive
+    - ts_duplicate
+    conditional:
+    - spike
+    - glitch
+    - bias_onset
+    - bias_whole
+    - drift_unresolved
+    - drift_then_bias
+    - drift_temporary
+    - scaling_onset
+    - scaling_whole
+    - noise
+    - hard_over
+    - saturation_hard
+    - saturation_soft
+    - missing_mar
+    - missing_mnar
+    - missing_whole_channel
+    - missing_multichannel
+    - ts_dst
+    excluded:
+    - burst_global
+    - burst_contextual
+evidence:
+  E02: 450 source files hashed before the work; archives match the earlier audit.
+  E20: 160.1 M cells are identical in raw and filtered files; 123.6 M are positive. The filter never interpolates
+    or corrects.
+  E21: 'Mid-generation time follows panel azimuth: a south-facing system peaks 0.1 min from solar noon (147 systems,
+    residual sd 2.7 min, largest 8.6).'
+  E22: '43 of 175 systems are stable: gain change under 1 %/yr, monthly scatter under 3 %, no step of 8 % or more.
+    Injected drifts of 2 and 5 %/yr were recovered as 2.0 and 4.9.'
+  E23: No clock step found; the test recovers about half to two thirds of an injected step (60 min gave 32), so
+    only lasting steps above roughly 20 min are ruled out.
+  E24: 'Hidden linear stretches: 0.05 % of accepted positive cells, longest 11 minutes.'
+  E61: Spike, glitch and hard-over feasibility and natural look-alikes per channel.
+  E62: Burst acceptance per channel.
+  E63: Natural steps and ramps of the injected size, by window length.
+  E64: Share of windows where a gain change is large enough to matter.
+  E65: Noise ratio reached by the published rule against segment-scaled noise.
+  E66: Stuck-value acceptance by window length.
+  E67: Saturation acceptance and natural plateaus.
+  E71: No isolated or short native look-alike above the search limit for Eye2Sky and batch temperatures beyond the
+    listed candidates; counts per sensor.
+  E73: Sensitivity of the native-defect search on planted jumps.
+  E74: 71 systems show natural clipping, 13 on more than 2 % of days; 39 suspicious held windows.

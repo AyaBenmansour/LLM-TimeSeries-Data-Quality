@@ -1,0 +1,176 @@
+# Static context for the evaluated model. Contains no labels, dates of problems, masks or statistics of the reference.
+dataset_id: BATCH_DISTILLATION
+context_version: 3.0.0
+dataset_name: Batch distillation plant M-202210
+domain: Industrial process / chemical engineering
+origin: Instrumented physical laboratory batch distillation plant; multiple mixtures and operating points; one-second
+  process logs.
+environment:
+  plant: Batch distillation plant V1 (verify version per run).
+  process: 'Separates miscible liquids by volatility: reboiler V001 boils mixture, vapor rises through packed sections
+    C001–C003, condenser creates liquid, buffer V002 supplies reflux and product removal to V003.'
+  mixtures: Binary ethanol + propan-2-ol and ternary acetone + butan-1-ol + methanol or butan-1-ol + propan-2-ol
+    + water; actual run recipe is independent context when known.
+  regimes: Heating/startup, controlled operation, recipe/setpoint transitions, shutdown; batch composition evolves
+    even if operating setpoints are fixed.
+  control: Pressure, reflux, heater temperature and other actuators regulated by process control system; settings
+    may be changed by recipe/operator.
+observation_times:
+  column: Time
+  format: time-of-day HH:MM:SS
+  interval_seconds: 1
+  timezone: not established; use experiment-relative ordering, handle midnight rollover explicitly
+  identity: opaque run key + elapsed time; never concatenate consecutive experiments
+  construction: Times are rounded to whole seconds; missing seconds were filled by the publishers on a regular grid.
+measured_channels:
+  LS701:
+    unit: binary 0/1
+    meaning: Liquid detection in reboiler V001
+    sensor: Photoelectric liquid-level switch
+    healthy_behavior: Can remain unchanged for an entire run; discrete wet/dry state, not continuous volume.
+  LS702:
+    unit: binary 0/1
+    meaning: Liquid detection in buffer V002
+    sensor: Photoelectric liquid-level switch
+    healthy_behavior: Can remain unchanged for an entire run; discrete wet/dry state, not continuous volume.
+  T701:
+    unit: °C
+    meaning: reboiler heater temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T702:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T704:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T706:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T708:
+    unit: °C
+    meaning: heated jacket temperature
+    sensor: Pt100 resistance thermometer, class A; paper states measurement uncertainty ±0.95 K for heater measurements
+    healthy_behavior: Heating elements may be far hotter than fluid; controllers can hold temperature or switch
+      outputs.
+  T703:
+    unit: °C
+    meaning: reboiler liquid V001 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T705:
+    unit: °C
+    meaning: column head fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T709:
+    unit: °C
+    meaning: below column section C001 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T711:
+    unit: °C
+    meaning: between C001 and C002 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  T712:
+    unit: °C
+    meaning: between C002 and C003 fluid/process temperature
+    sensor: Pt100 resistance thermometer, class 1/3; paper nominal ±0.1 K for process temperature
+    healthy_behavior: Startup warming, composition and pressure change boiling temperature; plateaus and thermal
+      delays expected.
+  FT703:
+    unit: kg/h
+    meaning: product flow
+    sensor: Coriolis mass-flow meter; paper nominal ±0.06%
+    healthy_behavior: Can be zero when flow is stopped, intermittent, or held at setpoint; real transients occur.
+    nominal_accuracy: ±0.06 % of reading (nominal)
+  FT704:
+    unit: kg/h
+    meaning: reflux flow
+    sensor: Coriolis mass-flow meter; paper nominal ±0.06%
+    healthy_behavior: Can be zero when flow is stopped, intermittent, or held at setpoint; real transients occur.
+    nominal_accuracy: ±0.06 % of reading (nominal)
+  PDI701:
+    unit: mbar
+    meaning: Differential pressure across column
+    sensor: Differential pressure transmitter; paper nominal ±1%
+    healthy_behavior: Depends on vapor/liquid loading; near zero or small negative measured differential possible.
+    nominal_accuracy: ±1 % of reading (nominal)
+  PDI702:
+    unit: mbar
+    meaning: Differential/static pressure in buffer vessel
+    sensor: Differential pressure transmitter; paper nominal ±1%
+    healthy_behavior: Liquid level and control regulation affect pressure; signed differential is not absolute pressure.
+    nominal_accuracy: ±1 % of reading (nominal)
+  PY23:
+    unit: mbar
+    meaning: Absolute pressure at column head/condenser
+    sensor: Capacitance manometer; paper nominal ±0.05%
+    healthy_behavior: Controlled process may run below atmospheric pressure; setpoint tracking is approximate.
+    nominal_accuracy: ±0.05 % of reading (nominal)
+  FYI702:
+    unit: s⁻¹
+    meaning: Cooling-water paddlewheel pulse frequency (not directly kg/h)
+    sensor: Paddlewheel flow instrument; paper nominal ±15%
+    healthy_behavior: Frequency depends on actual cooling-water flow and may remain steady; conversion needs calibration
+      curve.
+    nominal_accuracy: ±15 % of reading (nominal)
+context_channels:
+  actuators:
+    H701: Reboiler heating element command; nominal settings in W, logged unit verify.
+    H702/H704/H706/H708: Heating element commands; can be stable or switch under feedback control.
+    H002: Heating rod command.
+    AV8: Automatic pressure-control valve.
+    AV709: Automatic nitrogen-supply valve.
+    AV716: Automatic cooling-water supply valve.
+    P301: Vacuum pump.
+    TV1: Pressure-control throttle valve.
+    P701: Reflux pump.
+    P702: Distillate pump.
+    caution: Commands are not independent measured flow/power; verify version-specific units and coding; local plant
+      map B3.
+  settings_NO_LABELS.csv: 'Optional static per-run setting sidecar: nominal pressure, reflux, heater powers, cooling
+    temperature and controller setpoints. IDs opaque; join using private manifest only, no run path in model input.'
+  operation_phase: Use only independently available contemporary control/recipe state; do not infer phase from hidden
+    clean target.
+  plant_diagram: Paper Figure 1 and per-run plant_description mapping; version-specific mapping controls exact identity.
+physical_relationships:
+- Reboiler heats liquid; vapor composition depends on volatility, pressure and batch composition. Fluid temperature
+  need not be constant even with stable heater setting.
+- Under suitable positive product flow and approximately steady collection, reflux ratio ≈ FT704 / FT703; zero denominator
+  or transients invalidate the ratio.
+- Absolute pressure PY23 must be interpreted separately from signed pressure differences; avoid imposing nonnegative
+  differential pressure.
+- Reflux, cooling and pressure controls have delay and saturation; actuator command and actual flow need not be
+  equal.
+- Heater jacket temperature is not liquid temperature. Multiple sensor locations need not be equal.
+interpretation_rules:
+- Binary level sensor can stay at the same state indefinitely while liquid covers or does not cover switch.
+- Do not mistake a run recipe/control transition or normal boiling-composition evolution for sensor drift.
+- Control commands may be constant, saturate or change sharply; limits must match unit/version.
+- Nominal uncertainties in paper are not universal hard thresholds or per-run calibration guarantees.
+- Gas bubbles in the distillate line can produce short real peaks in FT703 and FT704.
+- PDI701 and PDI702 are small differential pressures; their absolute zero is not certified.
+- Heater temperatures T702, T704 and T706 follow a controller that uses T703.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.

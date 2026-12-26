@@ -1,0 +1,110 @@
+dataset,unit,split,start,end,note
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_002/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_004/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_007/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_010/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_001/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_014/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_014/train_normal_experiment_002,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_016/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_017/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_022/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_024/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_025/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_028/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_029/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002,dev,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_034/train_normal_experiment_001,test,,,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_035/train_normal_experiment_001,test,,,operating point kept together
+utrecht,ID001,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID002,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID006,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID009,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID016,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID017,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID023,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID024,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID025,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID028,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID032,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID042,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID049,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID052,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID055,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID057,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID065,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID068,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID072,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID073,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID081,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID084,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID085,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID088,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID089,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID092,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID102,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID107,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID110,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID111,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID119,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID122,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID125,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID128,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID129,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID132,dev,2014-01-01,2015-12-31,stable system; dev systems use 2014-2015 only
+utrecht,ID137,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID139,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID142,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID154,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID157,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID158,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+utrecht,ID169,test,2016-01-01,2017-12-31,stable system; test systems use 2016-2017 only
+eye2sky,OLUOL,dev,2022-04-15 00:00:00,2022-04-27 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-04-29 00:00:00,2022-05-11 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-05-13 00:00:00,2022-05-25 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-05-27 00:00:00,2022-06-08 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-06-10 00:00:00,2022-06-22 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-06-24 00:00:00,2022-07-06 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-07-08 00:00:00,2022-07-20 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-07-22 00:00:00,2022-08-03 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-08-05 00:00:00,2022-08-17 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-08-19 00:00:00,2022-08-31 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-09-02 00:00:00,2022-09-14 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-09-16 00:00:00,2022-09-28 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-09-30 00:00:00,2022-10-12 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-10-14 00:00:00,2022-10-26 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-10-28 00:00:00,2022-11-09 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-11-11 00:00:00,2022-11-23 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-11-25 00:00:00,2022-12-07 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2022-12-09 00:00:00,2022-12-21 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2022-12-23 00:00:00,2023-01-04 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2023-01-06 00:00:00,2023-01-18 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2023-01-20 00:00:00,2023-02-01 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2023-02-03 00:00:00,2023-02-15 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2023-02-17 00:00:00,2023-03-01 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2023-03-03 00:00:00,2023-03-15 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,dev,2023-03-17 00:00:00,2023-03-29 23:59:00,14-day block; first day unused as buffer
+eye2sky,OLUOL,test,2023-03-31 00:00:00,2023-03-31 23:59:00,14-day block; first day unused as buffer
+intel,all motes,dev,2004-02-29 00:00,2004-03-01 23:59,"motes share a room, so split by time"
+intel,all motes,test,2004-03-03 00:00,2004-03-06 23:59,"motes share a room, so split by time"
+sensorscope,all nodes,dev,2007-09-10 00:00,2007-09-20 23:59,"nodes share weather, so split by time"
+sensorscope,all nodes,test,2007-09-22 00:00,2007-10-31 23:59,"nodes share weather, so split by time"
+utrecht,all,held_out_event,2015-03-20 07:30,2015-03-20 12:00,"partial solar eclipse, 83 % covered: confirmed genuine event"
+eye2sky,OLUOL,held_out_event,2022-10-25 08:30,2022-10-25 12:00,"partial solar eclipse, 27 % covered, under cloud: confirmed event, weak visual signature"
+eye2sky,OLUOL,held_out_event,2022-07-19 00:00,2022-07-20 23:59,"regional heat, 36.8 C: confirmed by weather service"

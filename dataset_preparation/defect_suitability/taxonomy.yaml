@@ -1,0 +1,34 @@
+# Authoritative source: important_documents/Taxonomy_and_Injection_Protocol.pdf (v1). Codes: U univariate, U+ needs metadata, M needs a reference or other channel.
+version: taxonomy-v1
+scope: one injected defect per window (later team decision; overrides the 40 % mixed windows in the PDF)
+subtypes:
+- {id: spike, section: '4.1', family: point outlier, code: U, core: true, model: "y=x±K·S, K 3→7.5, lands outside Tukey fences"}
+- {id: glitch, section: '4.2', family: point outlier, code: U, core: true, model: "y=x±K·S_loc, K 3→6, outside local but inside global fences"}
+- {id: burst_global, section: '4.3', family: burst, code: U, core: true, model: "3-10 points, amplitude ±K·S, onset rate above natural 99th percentile, leaves global fences"}
+- {id: burst_contextual, section: '4.3', family: burst, code: U, core: true, model: "as above, leaves local fences only"}
+- {id: bias_onset, section: '4.4', family: bias, code: U, core: true, model: "y=x±K·S from t0, K 0.25→3, at least 0.2 Wref"}
+- {id: bias_whole, section: '4.4', family: bias, code: M, core: true, model: "same offset from the first sample; needs a reference"}
+- {id: drift_unresolved, section: '4.5', family: drift, code: U/M, core: true, model: "±K·S·((t−t0)/L)^p, p 1 or 2, runs to the end"}
+- {id: drift_then_bias, section: '4.5', family: drift, code: U/M, core: true, model: "ramp, then constant offset"}
+- {id: drift_temporary, section: '4.5', family: drift, code: U/M, core: true, model: "ramp, then recovery over 5 or 20 samples"}
+- {id: scaling_onset, section: '4.6', family: scaling, code: U, core: true, model: "mean+a(x−mean), a 1.25→3 or 0.75→0.25"}
+- {id: scaling_whole, section: '4.6', family: scaling, code: M, core: true, model: "same gain from the first sample; needs a reference"}
+- {id: noise, section: '4.7', family: noise, code: U, core: true, model: "added Gaussian, sd=σ_res·sqrt(q²−1), q 1.5→3"}
+- {id: stuck, section: '4.8', family: flat line, code: U, core: true, model: "previous value held for (0.05+0.45s)·Wref; clean signal must move ≥0.5 S"}
+- {id: hard_over, section: '4.9', family: flat line, code: U+, core: true, model: "constant at x±K·S, K 3→7.5"}
+- {id: saturation_hard, section: '4.10', family: flat line, code: U+, core: true, model: "clip at Q(0.95−0.25s) or Q(0.05+0.25s), ≥3 capped samples"}
+- {id: saturation_soft, section: '4.10', family: flat line, code: U+, core: true, model: "compress beyond the cap by factor 0.6"}
+- {id: missing_mcar, section: '4.11', family: missing, code: U, core: true, model: "removal independent of all values"}
+- {id: missing_mar, section: '4.11', family: missing, code: M, core: true, model: "removal depends on another observed channel"}
+- {id: missing_mnar, section: '4.11', family: missing, code: U+, core: true, model: "removal depends on the hidden value, x>Q(1−r)"}
+- {id: missing_block, section: '4.11', family: missing, code: U, core: true, model: "one block of 2-20 samples"}
+- {id: missing_periodic, section: '4.11', family: missing, code: U, core: true, model: "regular pattern, 5-30 %"}
+- {id: missing_terminal, section: '4.11', family: missing, code: U, core: true, model: "last 5-30 % absent"}
+- {id: missing_whole_channel, section: '4.11', family: missing, code: M, core: true, model: "entire channel absent"}
+- {id: missing_recurring, section: '4.11', family: missing, code: U, core: false, model: "repeated random blocks"}
+- {id: missing_multichannel, section: '4.11', family: missing, code: M, core: false, model: "several channels absent together"}
+- {id: ts_shift, section: '4.12', family: timestamp, code: U+/M, core: true, model: "fixed offset (k+0.5)·step, k 1→10"}
+- {id: ts_jitter, section: '4.12', family: timestamp, code: U+, core: true, model: "sd (0.05→0.45)·step, clipped at ±0.5 step"}
+- {id: ts_progressive, section: '4.12', family: timestamp, code: U+/M, core: true, model: "clock drift 1e-4→1e-2, or rate change factor 1.5→5"}
+- {id: ts_duplicate, section: '4.12', family: timestamp, code: U, core: false, model: "1→10 % exact or near duplicates"}
+- {id: ts_dst, section: '4.12', family: timestamp, code: U+, core: false, model: "invalid local time, ±1 h"}

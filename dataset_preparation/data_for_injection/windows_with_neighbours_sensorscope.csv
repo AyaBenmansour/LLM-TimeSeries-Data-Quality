@@ -1,0 +1,10 @@
+dataset,unit,channel,windows_300,with_neighbour
+sensorscope,15,temperature,47,36
+sensorscope,17,temperature,32,30
+sensorscope,18,temperature,10,9
+sensorscope,19,temperature,9,9
+sensorscope,2,temperature,37,22
+sensorscope,20,temperature,32,17
+sensorscope,29,temperature,22,12
+sensorscope,6,temperature,13,10
+sensorscope,7,temperature,31,22

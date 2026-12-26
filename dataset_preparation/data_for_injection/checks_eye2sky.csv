@@ -1,0 +1,15 @@
+dataset,check,result,detail
+eye2sky,values and marks have the same rows,pass,525600
+eye2sky,times equal the original,pass,525600
+eye2sky,"one row per minute, in order",pass,60 s everywhere
+eye2sky,"values equal the original files, no flagged value marked as recorded",pass,"3153600 cells, 0 differences"
+eye2sky,GHI: recorded values are physically possible,pass,2.70 to 1256.40
+eye2sky,DNI: recorded values are physically possible,pass,0.00 to 1014.70
+eye2sky,DHI: recorded values are physically possible,pass,2.70 to 675.10
+eye2sky,GTI_30_180: recorded values are physically possible,pass,2.70 to 1459.80
+eye2sky,T: recorded values are physically possible,pass,-8.80 to 36.80
+eye2sky,RH: recorded values are physically possible,pass,19.60 to 99.90
+eye2sky,units: global = direct x sin(sun height) + diffuse,pass,median difference 0.1 W/m²
+eye2sky,clock and units: temperature follows the second station,pass,"correlation 0.9996, median difference 0.00 °C"
+eye2sky,short window list agrees with the marks,pass,"1971 stretches, 0 cells of the wrong kind"
+eye2sky,long window list agrees with the marks,pass,"1883 stretches, 0 cells of the wrong kind"

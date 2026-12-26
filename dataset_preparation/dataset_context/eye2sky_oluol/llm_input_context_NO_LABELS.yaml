@@ -1,0 +1,92 @@
+# Static context for the evaluated model. Contains no labels, dates of problems, masks or statistics of the reference.
+dataset_id: EYE2SKY_OLUOL
+context_version: 3.0.0
+dataset_name: Eye2Sky — OLUOL station
+domain: Solar irradiance and weather
+origin: DLR outdoor meteorological station in the Eye2Sky network; real minute-aggregated observations.
+environment:
+  site: Oldenburg, north-west Germany; flat region with maritime influence
+  station_id: OLUOL
+  latitude_deg: 53.15348
+  longitude_deg: 8.16192
+  instruments: Rotating shadowband irradiometer (RSI), separate tilted irradiance sensor, air temperature/humidity
+    sensor; all-sky camera at network stations.
+  altitude_m_above_sea_level: 21
+  sensor_height_m_above_ground: 15
+  siting: Roof top. Temperature and humidity describe roof conditions, not a standard 2 m screen.
+observation_times:
+  column: time
+  interval_seconds: 60
+  timezone: UTC
+  interval_label: right edge, left-closed/right-open minute average
+  storage: NetCDF; -999 fill sentinel on numeric measurements; interpret as missing, not physical reading.
+measured_channels:
+  GHI:
+    unit: W/m²
+    meaning: Total downward solar irradiance on horizontal plane
+    sensor: LI-COR LI-200 photodiode in RSI
+    healthy_behavior: Night near zero; clouds and sun angle change irradiance quickly.
+    published_resolution: '0.1'
+  DNI:
+    unit: W/m²
+    meaning: Direct solar beam normal to sun direction
+    sensor: Calculated by the logger from GHI, DHI and solar elevation; not a separate instrument
+    healthy_behavior: Near zero at night and under opaque clouds; strong solar-angle dependence.
+    published_resolution: '0.1'
+  DHI:
+    unit: W/m²
+    meaning: Diffuse sky irradiance on horizontal plane
+    sensor: Same photodiode as GHI, read while the shadow band passes
+    healthy_behavior: Can remain appreciable when direct sunlight vanishes; changes with cloud scattering.
+    published_resolution: '0.1'
+  GTI_30_180:
+    unit: W/m²
+    meaning: Global irradiance on 30° tilted plane, azimuth 180° (south)
+    sensor: LI-COR LI-200R photodiode
+    healthy_behavior: Depends on orientation, sun, direct/diffuse composition, reflections; not generally equal
+      to GHI.
+    published_resolution: '0.1'
+  T:
+    unit: °C
+    meaning: Ambient air temperature
+    sensor: Campbell Scientific CS215
+    healthy_behavior: Weather and diurnal variation; slow thermal response; repetition may be natural.
+    published_resolution: '0.1'
+    nominal_accuracy: ±0.3 to 0.4 °C (datasheet)
+    response: about 2 minutes, so true one-minute jumps are damped
+  RH:
+    unit: '%'
+    meaning: Relative humidity as fraction of saturation at current air temperature
+    sensor: Campbell Scientific CS215
+    healthy_behavior: Can stay close to saturation; bounded physically near 0–100%, instrument tolerance matters.
+    published_resolution: '0.1'
+    nominal_accuracy: ±2 % (10-90 %), ±4 % (0-100 %) (datasheet)
+context_channels:
+  SZA: Solar zenith angle (degrees from vertical); deterministic solar geometry, if timestamp/location trusted.
+  SAZ: Solar azimuth in degrees; circular angle.
+  cGHI, cDNI, cDHI: Modeled clear-sky irradiance components (W/m²), not independent measurements.
+  turbidity: Atmospheric optical turbidity input/context; exact parameter interpretation should use station documentation.
+  near_horizon: Site horizon profile; static geometry if independently available.
+  sky_images: Optional simultaneous cloud context; not present in the inspected numeric files.
+physical_relationships:
+- GHI ≈ DHI + DNI × cos(SZA) during relevant daylight; angle in radians when computing cosine; minute averaging,
+  sensor response and RSI common derivation mean no exact equality test.
+- At night direct solar contribution is absent; allow documented offset and averaging effects. Daytime cloud enhancement
+  can exceed a clear-sky estimate.
+- Tilted irradiance is affected by orientation, reflection and diffuse radiation; transposition is approximate.
+- RH depends on both moisture and temperature; RH and T need not independently trend.
+interpretation_rules:
+- A flat night trace or a cloudy DNI plateau is not evidence of stuck sensor.
+- Shared RSI changes can move GHI/DNI/DHI together; closure does not prove their individual calibration.
+- Rapid cloud transitions and high irradiance are often valid; a clear-sky model is not a hard upper limit.
+- Treat solar-angle and horizon context as conditional on correct clock and location.
+- GHI, DNI and DHI come from one photodiode; a gain fault of that sensor would move all three.
+- Night values of GHI, DNI and DHI are published as exactly zero.
+- Relative humidity cannot exceed 100 % and may stay at that value in humid weather.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.

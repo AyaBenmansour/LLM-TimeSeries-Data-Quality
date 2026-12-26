@@ -1,0 +1,317 @@
+dataset,unit,channel,code,reason,cells
+eye2sky,OLUOL,GHI,4,"night, not used",319041
+eye2sky,OLUOL,GHI,1,interpolated by the publisher during sensor cleaning,226
+eye2sky,OLUOL,GHI,3,nothing recorded (-999),8975
+eye2sky,OLUOL,GHI,2,publisher flag: sensors disagree,379
+eye2sky,OLUOL,GHI,2,publisher flag: outside rare limits,61
+eye2sky,OLUOL,GHI,2,station realigned and shut down,407
+eye2sky,OLUOL,GHI,2,new logger program with new calibration values,121
+eye2sky,OLUOL,DNI,4,"night, not used",319041
+eye2sky,OLUOL,DNI,1,interpolated by the publisher during sensor cleaning,200
+eye2sky,OLUOL,DNI,3,nothing recorded (-999),8988
+eye2sky,OLUOL,DNI,2,publisher flag: sun tracking fault,419
+eye2sky,OLUOL,DNI,2,publisher flag: sensors disagree,766
+eye2sky,OLUOL,DNI,2,publisher flag: failed redundancy pre-check,6
+eye2sky,OLUOL,DNI,2,station realigned and shut down,412
+eye2sky,OLUOL,DNI,2,new logger program with new calibration values,120
+eye2sky,OLUOL,DHI,4,"night, not used",319041
+eye2sky,OLUOL,DHI,1,interpolated by the publisher during sensor cleaning,192
+eye2sky,OLUOL,DHI,3,nothing recorded (-999),8975
+eye2sky,OLUOL,DHI,2,publisher flag: sun tracking fault,419
+eye2sky,OLUOL,DHI,2,publisher flag: sensors disagree,2900
+eye2sky,OLUOL,DHI,2,publisher flag: outside rare limits,17
+eye2sky,OLUOL,DHI,2,station realigned and shut down,404
+eye2sky,OLUOL,DHI,2,new logger program with new calibration values,120
+eye2sky,OLUOL,GTI_30_180,4,"night, not used",319041
+eye2sky,OLUOL,GTI_30_180,1,interpolated by the publisher during sensor cleaning,223
+eye2sky,OLUOL,GTI_30_180,3,nothing recorded (-999),802
+eye2sky,OLUOL,GTI_30_180,2,publisher flag: tilted sensor disagrees with calculation,476
+eye2sky,OLUOL,GTI_30_180,2,publisher flag: outside physical limits,137
+eye2sky,OLUOL,GTI_30_180,2,station realigned and shut down,410
+eye2sky,OLUOL,T,3,nothing recorded (-999),1779
+eye2sky,OLUOL,T,2,publisher flag: changes too fast,2
+eye2sky,OLUOL,T,2,publisher flag: does not change,1080
+eye2sky,OLUOL,T,2,station realigned and shut down,775
+eye2sky,OLUOL,RH,3,nothing recorded (-999),1779
+eye2sky,OLUOL,RH,2,publisher flag: changes too fast,3
+eye2sky,OLUOL,RH,2,publisher flag: outside physical limits,4
+eye2sky,OLUOL,RH,2,station realigned and shut down,774
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,9
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,127
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,113
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,95
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,14
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,247
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,216
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,261
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,123
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,15
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,68
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,74
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,12
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,539
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,135
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,37
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,9
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,587
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,180
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,219
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,214
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,640
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,31
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,521
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,14
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,307
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,76
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,19
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,187
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,179
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,11
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,159
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,628
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,253
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,477
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,799
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,618
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,726
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,8
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,416
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,379
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,542
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,449
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,139
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,23
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,76
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,195
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,14
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,26
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1342
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,51
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2573
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,350
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,196
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,105
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,360
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,47
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,622
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,132
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,23
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,316
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,55
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,24
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,29
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,49
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,54
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,350
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,852
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,142
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,340
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,252
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,20
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,30
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,613
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,18
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,123
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1181
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,295
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1109
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,731
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,13
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1881
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,813
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,994
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,163
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,61
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,323
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,72
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,240
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,31
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,79
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,907
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,6
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,159
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,38
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,14
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,625
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,438
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,21
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,227
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,856
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,946
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,736
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,9
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,22
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,43
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,538
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,572
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,194
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,57
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,71
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,539
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,94
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,76
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,407
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,8
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,8
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,794
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,445
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,421
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,86
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,8
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,157
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,47
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,92
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,7
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,995
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,715
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,304
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,198
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,4
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,744
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,5
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,9
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,13
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,2
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,3
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,1
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,18
+eye2sky,OLUOL,RH,2,sensor at its 100 % limit,49

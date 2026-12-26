@@ -1,0 +1,61 @@
+# Static context for the evaluated model. Contains no labels, dates of problems, masks or statistics of the reference.
+dataset_id: INTEL_LAB
+context_version: 3.0.0
+dataset_name: Intel Berkeley Research Lab motes
+domain: Indoor environmental monitoring
+origin: Wireless sensor network in an occupied research lab, 54 original motes; prepared benchmark uses a subset.
+environment:
+  site: Intel Berkeley Research Lab, California, USA; indoor lab rooms, occupants, lights, ambient HVAC.
+  hardware: Mica2Dot motes with weather boards; TinyOS/TinyDB gathering, wireless packet loss possible. Individual
+    sensor model/serial and calibration history not verified.
+  placement: Original site has node x/y coordinates in metres relative to lab map. Node distances and rooms matter;
+    exact room use not known.
+  sampling: One reading per epoch of about 30 s; many epochs are absent.
+observation_times:
+  column: timestamp
+  raw_format: date and time with fractional seconds; prepared original timestamps truncated to second
+  timezone: local civil time (Pacific), inferred from daylight
+  nominal_interval_seconds: 30
+  identity: mote_id + timestamp
+  interval_note: Source page says 31 s; the epoch counter advances every 30.0 s
+  timestamp_note: Times are logging times; small irregular delays and many absent epochs are normal for this radio
+    network.
+measured_channels:
+  temperature:
+    unit: °C
+    meaning: Ambient air temperature near mote
+    sensor: Mica2Dot weather board temperature sensor; exact part not verified
+    healthy_behavior: Slow local temperature response, HVAC cycles, occupants and sun can influence it; consecutive
+      equality from resolution is plausible.
+    resolution: 0.0098 °C
+  light:
+    unit: lux (reported)
+    meaning: Local light intensity near mote
+    sensor: Weather board light sensor; exact part/spectral calibration not verified
+    healthy_behavior: Dark or fixed artificial lighting can yield long equal values (quantization); switches/shadows
+      can cause sudden changes.
+    resolution: 128 discrete levels, multiples of 0.46; highest reportable level 1847.36
+context_channels:
+  raw_humidity: Relative humidity %, raw unscreened; optionally available contemporary context only if explicitly
+    audited.
+  raw_voltage: Battery voltage V, raw unscreened; may help distinguish mote/power behavior but not defect truth.
+  raw_epoch: Per-mote sequence/epoch useful for acquisition provenance; not same as Unix time.
+  node_coordinates: Original source provides placement coordinates; only use verified node matching.
+physical_relationships:
+- Air temperature changes with ventilation, nearby heat sources and thermal inertia; no required equality between
+  motes.
+- Local lighting depends on room occupancy, artificial lights, sunlight, shadows and sensor orientation; abrupt
+  switches are real.
+- Battery voltage, radio loss and sensor transmission quality can influence records; a gap does not identify its
+  cause.
+interpretation_rules:
+- No blanket flatline rule for light or temperature; use quantization and documented room context.
+- No hard global temperature/light rate or variance threshold without independently established physical limit.
+- A neighboring mote may observe a different microenvironment; disagreement is not fault proof.
+usage_policy:
+  purpose: Static context only, not evidence that the supplied sequence is clean or faulty.
+  interpretation: Do not infer faults from rare values, constant values or changes without physical/contextual evidence.
+    If competing explanations remain, return uncertain.
+  context_availability: Only supply contemporaneous auxiliaries available in the evaluation scenario; do not retrieve
+    source/audit material in blind evaluation.
+  task_scope: At most one data-quality defect may be present. None may be present.

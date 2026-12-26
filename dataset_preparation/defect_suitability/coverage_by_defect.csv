@@ -1,0 +1,31 @@
+﻿defect,family,core,eligible,conditional,datasets_eligible,datasets_usable,published_precedent,coverage
+spike,point outlier,True,Eye2Sky (1); Batch (11); Intel (1); SensorScope (1),Eye2Sky (5); Utrecht (1); Batch (5); Intel (1),4,5,strong,strong
+glitch,point outlier,True,Eye2Sky (1); Batch (10); Intel (1); SensorScope (1),Eye2Sky (5); Utrecht (1); Batch (5); Intel (1),4,5,weak,strong
+burst_global,burst,True,Eye2Sky (1); Batch (10); Intel (1); SensorScope (1),Eye2Sky (1); Batch (6),4,4,weak,strong
+burst_contextual,burst,True,none,Eye2Sky (2); Batch (10); Intel (1); SensorScope (1),0,4,weak,conditional only
+bias_onset,bias,True,Eye2Sky (1); Batch (7); SensorScope (1),Eye2Sky (5); Utrecht (1); Batch (9); Intel (1),3,5,strong,strong
+bias_whole,bias,True,Eye2Sky (1),Eye2Sky (3); Utrecht (1); Batch (2); SensorScope (1),1,4,strong,thin
+drift_unresolved,drift,True,Eye2Sky (1),Eye2Sky (5); Utrecht (1); Batch (16); Intel (1); SensorScope (1),1,5,strong,thin
+drift_then_bias,drift,True,Eye2Sky (1),Eye2Sky (5); Utrecht (1); Batch (16); Intel (1); SensorScope (1),1,5,moderate,thin
+drift_temporary,drift,True,Eye2Sky (1),Eye2Sky (5); Utrecht (1); Batch (16); Intel (1); SensorScope (1),1,5,moderate,thin
+scaling_onset,scaling,True,none,Eye2Sky (5); Utrecht (1); Batch (16); Intel (1); SensorScope (1),0,5,strong,conditional only
+scaling_whole,scaling,True,none,Eye2Sky (4); Utrecht (1),0,2,strong,conditional only
+noise,noise,True,none,Eye2Sky (6); Utrecht (1); Batch (16); Intel (1); SensorScope (1),0,5,strong,conditional only
+stuck,flat line,True,Eye2Sky (4); Utrecht (1); Batch (2),Eye2Sky (1); Batch (14); SensorScope (1),3,4,strong,strong
+hard_over,flat line,True,Eye2Sky (1); Batch (11); Intel (1); SensorScope (1),Eye2Sky (5); Utrecht (1); Batch (5); Intel (1),4,5,moderate,strong
+saturation_hard,flat line,True,Eye2Sky (5); Batch (13); SensorScope (1),Utrecht (1); Batch (2); Intel (1),3,5,strong,strong
+saturation_soft,flat line,True,Eye2Sky (5); Batch (13); SensorScope (1),Utrecht (1); Batch (2); Intel (1),3,5,moderate,strong
+missing_mcar,missing,True,Eye2Sky (6); Utrecht (1); Batch (16); SensorScope (1),Batch (2); Intel (2),4,5,strong,strong
+missing_mar,missing,True,none,Eye2Sky (6); Utrecht (1); Batch (17); Intel (2); SensorScope (1),0,5,moderate,conditional only
+missing_mnar,missing,True,none,Eye2Sky (6); Utrecht (1); Batch (16); Intel (2); SensorScope (1),0,5,moderate,conditional only
+missing_block,missing,True,Eye2Sky (6); Utrecht (1); Batch (16); SensorScope (1),Batch (2); Intel (2),4,5,strong,strong
+missing_periodic,missing,True,Eye2Sky (6); Utrecht (1); Batch (16); SensorScope (1),Batch (2); Intel (2),4,5,weak,strong
+missing_terminal,missing,True,Eye2Sky (6); Utrecht (1); Batch (16); SensorScope (1),Batch (2); Intel (2),4,5,weak,strong
+missing_whole_channel,missing,True,Eye2Sky (6); Batch (16),Utrecht (1); Batch (2); Intel (2); SensorScope (1),2,5,weak,adequate
+missing_recurring,missing,False,Eye2Sky (6); Utrecht (1); Batch (16); SensorScope (1),Batch (2); Intel (2),4,5,moderate,strong
+missing_multichannel,missing,False,Eye2Sky (6); Batch (16),Utrecht (1); Batch (2); Intel (2); SensorScope (1),2,5,moderate,adequate
+ts_shift,timestamp,True,Eye2Sky (6); Utrecht (1); SensorScope (1),Batch (18); Intel (2),3,5,moderate,strong
+ts_jitter,timestamp,True,Eye2Sky (6); Utrecht (1); SensorScope (1),Batch (18),3,4,moderate,strong
+ts_progressive,timestamp,True,Eye2Sky (6); Utrecht (1); SensorScope (1),Batch (18),3,4,rate change moderate; clock drift none found,strong
+ts_duplicate,timestamp,False,Eye2Sky (6); Utrecht (1); Batch (18),SensorScope (1),3,4,exact moderate; near none found,strong
+ts_dst,timestamp,False,none,Eye2Sky (6); Utrecht (1),0,2,weak,conditional only

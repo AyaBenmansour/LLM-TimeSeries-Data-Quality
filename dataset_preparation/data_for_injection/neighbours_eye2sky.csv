@@ -1,0 +1,7 @@
+dataset,target_unit,target_channel,companion_unit,companion_channel,rank,drift_must_exceed,alone,unit,note
+eye2sky,OLUOL,GHI,OLWIN,GHI_second_station,1,21.0,705.86,W/m²,"same sensor type, second station"
+eye2sky,OLUOL,DNI,OLWIN,DNI_second_station,1,17.51,786.46,W/m²,"same sensor type, second station"
+eye2sky,OLUOL,DHI,OLWIN,DHI_second_station,1,16.42,356.01,W/m²,"same sensor type, second station"
+eye2sky,OLUOL,GTI_30_180,OLUOL,GHI,1,167.2,949.55,W/m²,weak: different angle to the sun
+eye2sky,OLUOL,T,OLWIN,T_second_station,1,0.53,8.05,°C,"same sensor type, second station"
+eye2sky,OLUOL,RH,OLWIN,RH_second_station,1,3.64,36.55,%,weak: the two humidity sensors disagree

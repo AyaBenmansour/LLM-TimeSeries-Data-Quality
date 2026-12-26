@@ -1,0 +1,19 @@
+dataset,target_unit,target_channel,companion_unit,companion_channel,rank,drift_must_exceed,alone,unit,note
+sensorscope,2,temperature,7,temperature,1,1.89,5.86,°C,both together: 1.50
+sensorscope,2,temperature,17,temperature,2,2.38,6.96,°C,both together: 1.50
+sensorscope,6,temperature,19,temperature,1,1.01,9.62,°C,both together: 1.04
+sensorscope,6,temperature,17,temperature,2,1.51,9.43,°C,both together: 1.04
+sensorscope,7,temperature,2,temperature,1,1.8,5.33,°C,both together: 1.62
+sensorscope,7,temperature,17,temperature,2,2.19,5.65,°C,both together: 1.62
+sensorscope,15,temperature,2,temperature,1,2.66,7.48,°C,both together: 3.17
+sensorscope,15,temperature,7,temperature,2,3.25,6.81,°C,both together: 3.17
+sensorscope,17,temperature,7,temperature,1,2.46,7.54,°C,both together: 1.98
+sensorscope,17,temperature,2,temperature,2,2.73,7.77,°C,both together: 1.98
+sensorscope,18,temperature,6,temperature,1,1.73,8.73,°C,both together: 1.58
+sensorscope,18,temperature,2,temperature,2,1.75,8.5,°C,both together: 1.58
+sensorscope,19,temperature,17,temperature,1,0.47,9.55,°C,both together: 0.34
+sensorscope,19,temperature,6,temperature,2,0.87,9.55,°C,both together: 0.34
+sensorscope,20,temperature,7,temperature,1,1.57,5.65,°C,both together: 1.64
+sensorscope,20,temperature,17,temperature,2,1.59,7.58,°C,both together: 1.64
+sensorscope,29,temperature,2,temperature,1,1.86,5.06,°C,both together: 1.95
+sensorscope,29,temperature,17,temperature,2,3.72,5.88,°C,both together: 1.95

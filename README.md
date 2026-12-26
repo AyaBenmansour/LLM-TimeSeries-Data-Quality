@@ -6,6 +6,7 @@
 |---|---|
 | `dataset_checking/` | `fyp_checker` package: screening of the original datasets, review decisions, signal viewer (`1_run_checks.bat`, `2_view_signals.bat`) |
 | [`defect_injection/`](defect_injection/README.md) | `tsdq` package: controlled defect injection, its configs, docs, tests and defect gallery |
+| [`dataset_preparation/`](dataset_preparation/README.md) | Choice of the five datasets, [team decisions](dataset_preparation/TEAM_DECISIONS.md) and [data ready for injection](dataset_preparation/data_for_injection/README.md) |
 | `baselines/` | Classical (non-LLM) detection baselines |
 | `models/` | LLM-based detection / rating framework |
 | `evaluation/` | Metrics and scoring against injected ground truth |
