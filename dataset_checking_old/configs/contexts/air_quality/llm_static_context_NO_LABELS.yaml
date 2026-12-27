@@ -1,0 +1,162 @@
+schema_version: '1.0'
+dataset_id: uci_air_quality_360
+purpose: static_context_for_llm_evaluation_without_labels
+source: https://archive.ics.uci.edu/dataset/360/air+quality
+context:
+  system: Road-level field-deployed chemical multisensor system in a polluted Italian urban setting; exact
+    city/site not documented.
+  recorded_phenomenon: Hourly pollutant concentrations, metal-oxide gas sensor responses, ambient temperature
+    and humidity.
+  nominal_sampling_interval_seconds: 3600
+  timestamp_timezone: unknown; daylight-saving and offset conventions not verified
+  raw_data_format:
+    documented_missing_value_sentinel: -200
+    interpretation: The UCI file encodes unavailable measurements as -200; this is a missing-data marker,
+      NOT a measured gas concentration or response. Convert consistently to missing on ingestion.
+    source_id: UCI_360
+  channels:
+    CO(GT):
+      role: reference_analyzer
+      measured_quantity_or_target: carbon_monoxide_concentration
+      unit_as_documented: mg/m^3
+      source_id: UCI_360
+    PT08.S1(CO):
+      role: metal_oxide_sensor_response
+      measured_quantity_or_target: CO-targeted nominal response
+      unit_as_documented: null
+      source_id: UCI_360
+      sensing_material: tin_oxide
+      interpretation_caution: A response channel is not a calibrated pollutant concentration; response
+        is subject to cross-sensitivity.
+    NMHC(GT):
+      role: reference_analyzer
+      measured_quantity_or_target: non_methane_hydrocarbons
+      unit_as_documented: ug/m^3
+      source_id: UCI_360
+    C6H6(GT):
+      role: reference_analyzer
+      measured_quantity_or_target: benzene_concentration
+      unit_as_documented: ug/m^3
+      source_id: UCI_360
+    PT08.S2(NMHC):
+      role: metal_oxide_sensor_response
+      measured_quantity_or_target: NMHC-targeted nominal response
+      unit_as_documented: null
+      source_id: UCI_360
+      sensing_material: titania
+      interpretation_caution: A response channel is not a calibrated pollutant concentration; response
+        is subject to cross-sensitivity.
+    NOx(GT):
+      role: reference_analyzer
+      measured_quantity_or_target: nitrogen_oxides_concentration
+      unit_as_documented: ppb
+      source_id: UCI_360
+    PT08.S3(NOx):
+      role: metal_oxide_sensor_response
+      measured_quantity_or_target: NOx-targeted nominal response
+      unit_as_documented: null
+      source_id: UCI_360
+      sensing_material: tungsten_oxide
+      interpretation_caution: A response channel is not a calibrated pollutant concentration; response
+        is subject to cross-sensitivity.
+    NO2(GT):
+      role: reference_analyzer
+      measured_quantity_or_target: nitrogen_dioxide_concentration
+      unit_as_documented: ug/m^3
+      source_id: UCI_360
+    PT08.S4(NO2):
+      role: metal_oxide_sensor_response
+      measured_quantity_or_target: NO2-targeted nominal response
+      unit_as_documented: null
+      source_id: UCI_360
+      sensing_material: tungsten_oxide
+      interpretation_caution: A response channel is not a calibrated pollutant concentration; response
+        is subject to cross-sensitivity.
+    PT08.S5(O3):
+      role: metal_oxide_sensor_response
+      measured_quantity_or_target: O3-targeted nominal response
+      unit_as_documented: null
+      source_id: UCI_360
+      sensing_material: indium_oxide
+      interpretation_caution: A response channel is not a calibrated pollutant concentration; response
+        is subject to cross-sensitivity.
+    T:
+      role: environmental_covariate
+      measured_quantity_or_target: temperature
+      unit_as_documented: degree_C
+      source_id: UCI_360
+    RH:
+      role: environmental_covariate
+      measured_quantity_or_target: relative_humidity
+      unit_as_documented: percent
+      source_id: UCI_360
+    AH:
+      role: environmental_covariate
+      measured_quantity_or_target: absolute_humidity
+      unit_as_documented: null
+      source_id: UCI_360
+  device_context:
+    metal_oxide_sensors: Five response channels.
+    reference_analyser: Co-located certified reference analyser measurements; better reference context,
+      but not guaranteed defect-free.
+    exact_sensor_models: unknown
+    age_and_calibration_history: unknown
+  domain_background:
+  - statement: MOX sensor responses can be influenced by multiple gases, ambient temperature and humidity.
+    applicability: general_sensor_domain_knowledge
+    source_ids:
+    - MOX_REVIEW_2012
+    - MOX_TEMPHUM_2022
+  - statement: The source documents sensor cross-sensitivity and sensor/concept drift; this does not identify
+      any specific defective timestamp.
+    applicability: dataset_specific_documentation
+    source_ids:
+    - UCI_360
+  - statement: A genuine urban pollution episode can cause large but valid pollutant readings.
+    applicability: scientific_interpretation_not_time_indexed_event_evidence
+    source_ids:
+    - UCI_360
+  broad_physical_constraints:
+  - channel: RH
+    constraint: 0 <= RH <= 100
+    note: General physical range, not a calibrated failure classifier.
+  - channels:
+    - CO(GT)
+    - NMHC(GT)
+    - C6H6(GT)
+    - NOx(GT)
+    - NO2(GT)
+    constraint: Physical gas concentrations are nonnegative, but small negative instrument outputs require
+      review rather than automatic defect labels.
+  timestamped_verified_events_available: false
+  limitations:
+  - This describes the official UCI version; Aya's separate derived version was not provided.
+  - No verified timestamp-specific pollution or maintenance events are available.
+  - The ozone-targeted MOX sensor has no corresponding ozone reference-concentration variable in this
+    dataset.
+  - No unsupported gas concentration or MOX response ceiling is imposed.
+  - This file intentionally omits screening flags, suspicious intervals, provisional defect labels, and
+    reviewer decisions.
+  sources:
+    UCI_360:
+      title: UCI Air Quality dataset
+      url: https://archive.ics.uci.edu/dataset/360/air+quality
+      kind: official_dataset_page
+    DEVITO_2008:
+      title: On field calibration of an electronic nose for benzene estimation in an urban pollution monitoring
+        scenario
+      url: https://www.sciencedirect.com/science/article/pii/S0925400507007691
+      kind: originating_peer_reviewed_paper
+    DEVITO_2009:
+      title: CO, NO2 and NOx urban pollution monitoring with on-field calibrated electronic nose by automatic
+        bayesian regularization
+      url: https://www.sciencedirect.com/science/article/pii/S092540050900673X
+      kind: related_peer_reviewed_paper
+    MOX_REVIEW_2012:
+      title: Metal Oxide Gas Sensors - Sensitivity and Influencing Factors
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3264469/
+      kind: external_scientific_review
+    MOX_TEMPHUM_2022:
+      title: Correction Model for Metal Oxide Sensor Drift Caused by Ambient Temperature and Humidity
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9101743/
+      kind: external_peer_reviewed_paper

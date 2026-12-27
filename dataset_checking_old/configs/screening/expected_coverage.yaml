@@ -1,0 +1,443 @@
+# Expected record counts per dataset partition, with their source. Used by `python -m fyp_checker coverage`.
+datasets:
+  household_electric_power:
+    partitions:
+    - name: full
+      job: full
+      source: individual+household+electric+power+consumption.zip/household_power_consumption.txt
+      expected_records: 2075259
+      expected_channels: 7
+      expected_source: UCI dataset page (2,075,259 measurements)
+  air_quality:
+    partitions:
+    - name: full
+      job: full
+      source: air+quality.zip/AirQualityUCI.csv
+      expected_records: 9357
+      expected_channels: 13
+      expected_source: file data lines (UCI page states 9,358 instances; 1-record discrepancy unresolved)
+      note: 114 trailing all-empty ';' records carry no fields and are counted, not screened; AirQualityUCI.xlsx is a format twin (archive_equivalence.json)
+    - name: xlsx_twin
+      kind: excluded
+      source: air+quality.zip/AirQualityUCI.xlsx
+      note: format duplicate of the CSV; value equality checked
+  batadal:
+    partitions:
+    - name: train1_attack_free
+      job: train1_attack_free
+      source: BATADAL_dataset03.csv
+      expected_records: 8761
+      expected_channels: 43
+      expected_source: context observed_rows / BATADAL site
+    - name: train2_partially_labeled
+      job: train2_partially_labeled
+      source: BATADAL_dataset04.csv
+      expected_records: 4177
+      expected_channels: 43
+      expected_source: context observed_rows
+    - name: test
+      job: test
+      source: BATADAL_test_dataset.zip/BATADAL_test_dataset.csv
+      expected_records: 2089
+      expected_channels: 43
+      expected_source: context observed_rows
+    - name: network_model_and_figures
+      kind: excluded
+      source: CTOWN.INP; Attacks_*.png
+      note: 'EPANET network model and attack figures: not time series'
+  etth1:
+    partitions:
+    - name: full
+      job: full
+      source: ETTh1.csv
+      expected_records: 17420
+      expected_channels: 7
+      expected_source: ETDataset (17,420 hourly rows)
+  metropt3:
+    partitions:
+    - name: full
+      job: full
+      source: metropt+3+dataset.zip/MetroPT3(AirCompressor).csv
+      expected_records: 1516948
+      expected_channels: 15
+      expected_source: context recorded_rows / UCI page
+    - name: data_description_pdf
+      kind: excluded
+      source: Data Description_Metro.pdf
+      note: documentation
+  penmanshiel_wt08:
+    partitions:
+    - name: hourly_parquet
+      job: hourly_parquet
+      source: penmanshiel_hourly_wt08.parquet
+      expected_records: 25867
+      expected_channels: 65
+      expected_source: publisher README (25,867 rows; 65 data columns)
+      note: regime-specific calibration; 4 regime segments
+    - name: hourly_csv_mirror
+      kind: excluded
+      source: penmanshiel_hourly_wt08.csv
+      note: publisher CSV mirror of the Parquet; cell equality checked
+    - name: upstream_10min_scada
+      kind: excluded
+      source: Zenodo 16807304 (not downloaded)
+      note: separate upstream dataset, out of scope
+  bdg2:
+    partitions:
+    - name: raw_electricity_pilot15
+      job: raw_electricity_pilot15
+      source: meters/raw/electricity.csv (15 meters)
+      expected_records: 17544
+      expected_channels: 15
+      expected_source: pilot selection
+      note: subset; superseded by the full-fleet job, kept for comparison
+    - name: fleet_raw_electricity
+      kind: bdg2_full
+      key: raw/electricity
+      source: meters/raw/electricity.csv
+      expected_records: 17544
+      expected_channels: 1578
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_chilledwater
+      kind: bdg2_full
+      key: raw/chilledwater
+      source: meters/raw/chilledwater.csv
+      expected_records: 17544
+      expected_channels: 555
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_steam
+      kind: bdg2_full
+      key: raw/steam
+      source: meters/raw/steam.csv
+      expected_records: 17544
+      expected_channels: 370
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_hotwater
+      kind: bdg2_full
+      key: raw/hotwater
+      source: meters/raw/hotwater.csv
+      expected_records: 17544
+      expected_channels: 185
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_gas
+      kind: bdg2_full
+      key: raw/gas
+      source: meters/raw/gas.csv
+      expected_records: 17544
+      expected_channels: 177
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_water
+      kind: bdg2_full
+      key: raw/water
+      source: meters/raw/water.csv
+      expected_records: 17544
+      expected_channels: 146
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_irrigation
+      kind: bdg2_full
+      key: raw/irrigation
+      source: meters/raw/irrigation.csv
+      expected_records: 17544
+      expected_channels: 37
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_raw_solar
+      kind: bdg2_full
+      key: raw/solar
+      source: meters/raw/solar.csv
+      expected_records: 17544
+      expected_channels: 5
+      expected_source: publisher meter tables (README counts)
+    - name: fleet_weather
+      kind: bdg2_full
+      key: weather
+      source: weather/weather.csv
+      expected_records: null
+      expected_channels: 8
+      expected_source: file (19 sites, hourly, irregular coverage)
+    - name: kaggle_derivative
+      kind: excluded
+      source: meters/kaggle/kaggle.csv
+      note: GEPIII derivative; value reconciliation in derivative_reconciliation.json
+    - name: meters_zip
+      kind: excluded
+      source: meters.zip
+      note: archive of meters/; CRC check
+  tennessee_eastman_process:
+    partitions:
+    - name: fault_free_training
+      job: fault_free_training
+      source: TEP_FaultFree_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples)
+    - name: fault_free_testing
+      job: fault_free_testing
+      source: TEP_FaultFree_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples)
+    - name: faulty_training_fault01
+      job: faulty_training_fault01
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault02
+      job: faulty_training_fault02
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault03
+      job: faulty_training_fault03
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault04
+      job: faulty_training_fault04
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault05
+      job: faulty_training_fault05
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault06
+      job: faulty_training_fault06
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault07
+      job: faulty_training_fault07
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault08
+      job: faulty_training_fault08
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault09
+      job: faulty_training_fault09
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault10
+      job: faulty_training_fault10
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault11
+      job: faulty_training_fault11
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault12
+      job: faulty_training_fault12
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault13
+      job: faulty_training_fault13
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault14
+      job: faulty_training_fault14
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault15
+      job: faulty_training_fault15
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault16
+      job: faulty_training_fault16
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault17
+      job: faulty_training_fault17
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault18
+      job: faulty_training_fault18
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault19
+      job: faulty_training_fault19
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_training_fault20
+      job: faulty_training_fault20
+      source: TEP_Faulty_Training.RData
+      expected_records: 250000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 500 samples per fault)
+    - name: faulty_testing_fault01
+      job: faulty_testing_fault01
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault02
+      job: faulty_testing_fault02
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault03
+      job: faulty_testing_fault03
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault04
+      job: faulty_testing_fault04
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault05
+      job: faulty_testing_fault05
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault06
+      job: faulty_testing_fault06
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault07
+      job: faulty_testing_fault07
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault08
+      job: faulty_testing_fault08
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault09
+      job: faulty_testing_fault09
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault10
+      job: faulty_testing_fault10
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault11
+      job: faulty_testing_fault11
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault12
+      job: faulty_testing_fault12
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault13
+      job: faulty_testing_fault13
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault14
+      job: faulty_testing_fault14
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault15
+      job: faulty_testing_fault15
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault16
+      job: faulty_testing_fault16
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault17
+      job: faulty_testing_fault17
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault18
+      job: faulty_testing_fault18
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault19
+      job: faulty_testing_fault19
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+    - name: faulty_testing_fault20
+      job: faulty_testing_fault20
+      source: TEP_Faulty_Testing.RData
+      expected_records: 480000
+      expected_channels: 52
+      expected_source: Dataverse 6C3JR1 (500 runs x 960 samples per fault)
+  smart_factory_iot:
+    partitions:
+    - name: five_pairs
+      job: five_pairs
+      source: pairs.zip (5 cleaned/issues pairs)
+      expected_records: null
+      expected_channels: null
+      expected_source: earlier pilot subset
+      note: subset; superseded by the full collections
+    - name: full_cleaned
+      kind: sf_full
+      key: cleaned
+      source: Cleaned Event Log (3,118 subprocess XES + MainProcess.xes)
+      expected_records: 3118
+      expected_source: zip listing (3,119 members incl. MainProcess.xes)
+    - name: full_issues
+      kind: sf_full
+      key: issues
+      source: Data Quality Issues Event Log (2,794 subprocess XES + MainProcess.xes)
+      expected_records: 2794
+      expected_source: zip listing (2,795 members incl. MainProcess.xes)
+    - name: bpmn_models
+      kind: excluded
+      source: bpmn-models.zip
+      note: process models, not time series

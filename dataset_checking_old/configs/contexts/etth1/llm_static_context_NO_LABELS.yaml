@@ -1,0 +1,34 @@
+schema_version: '1.0'
+dataset_id: etth1
+purpose: technical_context_for_downstream_LLM_without_event_labels
+original_source: https://github.com/zhouhaoyi/ETDataset
+context:
+  system: Electrical transformer monitoring; data originally assembled for predicting transformer oil
+    temperature.
+  geographic_specificity: China; precise transformer location undocumented.
+  sampling_interval: 1 hour
+  timestamp_timezone: undocumented
+  expected_load_patterns: Daily and weekly variation reported by dataset authors.
+  channels:
+    HUFL: High Useful Load (unit unknown)
+    HULL: High Useless Load (unit unknown)
+    MUFL: Middle Useful Load (unit unknown)
+    MULL: Middle Useless Load (unit unknown)
+    LUFL: Low Useful Load (unit unknown)
+    LULL: Low Useless Load (unit unknown)
+    OT: Oil Temperature (official unit not stated)
+  technical_background:
+  - Transformer thermal measurements can respond to changes in load with time lag.
+  - Seasonal and daily variations in loads and temperature can be genuine physical behavior.
+  - Without documented units and sign conventions, do not label negative load values invalid.
+  - Numerical outliers need contextual interpretation; no verified sensor-specific physical limits were
+    provided.
+  unresolved_context:
+  - Sensor type and calibration history
+  - Exact time zone and station identification
+  - Transformer model, rating, cooling mode and limits
+  - Outage, maintenance and process-event logs
+  evidence:
+  - https://github.com/zhouhaoyi/ETDataset/blob/main/README.md
+  - https://arxiv.org/abs/2012.07436
+  - https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iec-60076-7-2022-en.html

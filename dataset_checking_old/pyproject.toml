@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fyp-unified-screening"
+version = "0.2.1"
+description = "Unified context-aware deterministic time-series screening (standalone distribution)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "PyYAML>=6"]
+
+[project.optional-dependencies]
+screening = ["pyarrow>=13", "lxml>=4.9", "jsonschema>=4", "rdata>=0.11"]
+test = ["pytest>=7", "pyarrow>=13", "lxml>=4.9", "jsonschema>=4", "rdata>=0.11"]
+
+[project.scripts]
+fyp-checker = "fyp_checker.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["fyp_checker"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "examples"]
+testpaths = ["tests"]
