@@ -54,12 +54,11 @@ Thumbs.db
 # Defect-injection run outputs
 defect_injection/results/
 
-# Dataset checker: generated screening results (recreate with dataset_checking/1_run_checks.bat)
-dataset_checking/results/screening/
+# Dataset checker: generated results
+dataset_checking/results/
 
 # Editor/tool runtime files
 .github/modernize/
-dataset_checking/results/datasets/
 
 # Original datasets (7.7 GB) stay local; what we prepared from them is in dataset_preparation/data_for_injection/
 phase1_datasets/

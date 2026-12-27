@@ -1,50 +1,96 @@
-"""Settings of one dataset, read from configs/<name>.yaml."""
+"""Settings of one dataset, read from configs/<name>.yaml. A mistake stops the check with a clear message."""
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
+from numbers import Real
 from pathlib import Path
 
 import pandas as pd
 import yaml
 
+TIME_UNITS = ("s", "ms", "us", "ns")
+SOURCE_FILE = "source_file"  # as group_column: every file is its own series
+
+
+class SettingsError(ValueError):
+    """The settings contain a mistake."""
+
 
 @dataclass(frozen=True)
 class TimeAxis:
-    column: str
+    column: str | list[str]  # a list when date and time are in separate columns
     interval: pd.Timedelta
     tolerance: pd.Timedelta = pd.Timedelta(0)
     format: str | None = None
+    unit: str | None = None  # for times stored as numbers
 
     def __post_init__(self):
-        object.__setattr__(self, "interval", pd.Timedelta(self.interval))
-        object.__setattr__(self, "tolerance", pd.Timedelta(self.tolerance))
+        if not self.column or not all(isinstance(column, str) for column in self.columns):
+            raise SettingsError("time: column must be a name, or a list of names")
+        _set(self, "interval", _duration("interval", self.interval))
+        _set(self, "tolerance", _duration("tolerance", self.tolerance))
         if self.interval <= pd.Timedelta(0) or not pd.Timedelta(0) <= self.tolerance < self.interval:
-            raise ValueError("time: interval must be positive and tolerance smaller than interval")
+            raise SettingsError("time: interval must be positive and tolerance smaller than interval")
+        if self.unit is not None and self.unit not in TIME_UNITS:
+            raise SettingsError(f"time: unit must be one of {', '.join(TIME_UNITS)}")
+        if self.unit is not None and self.format is not None:
+            raise SettingsError("time: give either unit or format, not both")
+        if self.format == "mixed":
+            raise SettingsError("time: format 'mixed' guesses the order of day and month, write the real format")
+
+    @property
+    def columns(self) -> list[str]:
+        return [self.column] if isinstance(self.column, str) else list(self.column)
+
+    @property
+    def name(self) -> str:
+        """Name of the time column in the table given by the reader."""
+        return " ".join(self.columns)
 
 
 @dataclass(frozen=True)
 class Limits:
-    """Physically possible range of a channel."""
+    """What is accepted in a channel: the physically possible range and, if any, the publisher's flags."""
 
-    min: float = -math.inf
-    max: float = math.inf
+    min: float | None = None
+    max: float | None = None
+    flag: str | None = None
+    accepted_flags: list | None = None
 
     def __post_init__(self):
-        if self.min >= self.max:
-            raise ValueError(f"limits: min ({self.min}) must be smaller than max ({self.max})")
+        _set(self, "min", -math.inf if self.min is None else _number("min", self.min))
+        _set(self, "max", math.inf if self.max is None else _number("max", self.max))
+        if self.min > self.max:
+            raise SettingsError(f"channels: min ({self.min}) must not be above max ({self.max})")
+        _set(self, "accepted_flags", _codes("accepted_flags", self.accepted_flags))
+        if (self.flag is None) != (not self.accepted_flags):
+            raise SettingsError("channels: flag and accepted_flags must be given together")
+
+    @property
+    def is_empty(self) -> bool:
+        return math.isinf(self.min) and math.isinf(self.max)
 
 
 @dataclass(frozen=True)
 class WindowSize:
     length: int
     stride: int | None = None
+    max_gap: int = 0                # longest hole, in readings, that may stay inside a segment
+    max_missing_share: float = 1.0  # largest share of missing readings in a window
 
     def __post_init__(self):
         if self.stride is None:
-            object.__setattr__(self, "stride", self.length)
-        if self.length < 1 or self.stride < 1:
-            raise ValueError("windows: length and stride must be at least 1")
+            _set(self, "stride", self.length)
+        for name, smallest in {"length": 1, "stride": 1, "max_gap": 0}.items():
+            value = getattr(self, name)
+            if not isinstance(value, int) or isinstance(value, bool) or value < smallest:
+                raise SettingsError(f"windows: {name} must be a whole number, at least {smallest}")
+        if self.max_gap >= self.length:
+            raise SettingsError("windows: max_gap must be smaller than length")
+        _set(self, "max_missing_share", _number("max_missing_share", self.max_missing_share))
+        if not 0 <= self.max_missing_share <= 1:
+            raise SettingsError("windows: max_missing_share must be between 0 and 1")
 
 
 @dataclass(frozen=True)
@@ -53,23 +99,118 @@ class Settings:
     time: TimeAxis
     channels: dict[str, Limits]
     windows: WindowSize
+    member: str | None = None
     group_column: str | None = None
+    channels_together: bool = True
     missing_codes: list = field(default_factory=list)
     read_options: dict = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.channels:
-            raise ValueError("channels: list at least one channel")
+            raise SettingsError("channels: list at least one channel")
+        if not isinstance(self.channels_together, bool):
+            raise SettingsError("channels_together must be true or false")
+        _set(self, "missing_codes", _codes("missing_codes", self.missing_codes))
+        _set(self, "read_options", self.read_options or {})
+        used = [*self.time.columns, *([self.group_column] if self.group_column else [])]
+        if repeated := set(used) & set(self.channels):
+            raise SettingsError(f"channels: {', '.join(sorted(repeated))} is already the time or the group")
+
+    @property
+    def group_is_file(self) -> bool:
+        return self.group_column == SOURCE_FILE
+
+    @property
+    def value_columns(self) -> list[str]:
+        """The group, channel and flag columns, without the time."""
+        group = [self.group_column] if self.group_column and not self.group_is_file else []
+        flags = [limits.flag for limits in self.channels.values() if limits.flag]
+        return list(dict.fromkeys([*group, *self.channels, *flags]))
 
     @property
     def columns(self) -> list[str]:
-        group = [self.group_column] if self.group_column else []
-        return [self.time.column, *group, *self.channels]
+        """Every column to read from the file."""
+        return list(dict.fromkeys([*self.time.columns, *self.value_columns]))
 
 
 def load_settings(path: Path) -> Settings:
-    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-    raw["time"] = TimeAxis(**raw["time"])
-    raw["windows"] = WindowSize(**raw["windows"])
-    raw["channels"] = {name: Limits(**(limits or {})) for name, limits in raw["channels"].items()}
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        return _build(raw)
+    except FileNotFoundError:
+        names = sorted(file.stem for file in path.parent.glob("*.yaml") if not file.stem.startswith("_"))
+        raise SettingsError(f"no settings file {path.name}. Available: {', '.join(names) or 'none'}") from None
+    except yaml.YAMLError as error:
+        raise SettingsError(f"{path.name}: this is not valid YAML. {error}") from None
+    except SettingsError as error:
+        raise SettingsError(f"{path.name}: {error}") from None
+
+
+def _build(raw) -> Settings:
+    raw = dict(_section("the file", raw, Settings))
+    raw["time"] = TimeAxis(**_section("time", raw["time"], TimeAxis))
+    raw["windows"] = WindowSize(**_section("windows", raw["windows"], WindowSize))
+    channels = raw["channels"]
+    if isinstance(channels, list):  # only names: channels without limits
+        channels = dict.fromkeys(channels)
+    if not isinstance(channels, dict):
+        raise SettingsError("channels must be a list of names, or names with their limits")
+    raw["channels"] = {str(name): Limits(**_section(f"channel {name}", limits or {}, Limits))
+                       for name, limits in channels.items()}
     return Settings(**raw)
+
+
+def _section(name: str, values, kind: type) -> dict:
+    """Refuse a misspelled or a forgotten setting."""
+    if not isinstance(values, dict):
+        raise SettingsError(f"{name}: expected 'setting: value' lines")
+    known = {item.name for item in fields(kind)}
+    if unknown := [str(key) for key in values if key not in known]:
+        raise SettingsError(f"{name}: unknown setting {', '.join(unknown)}. Known: {', '.join(sorted(known))}")
+    required = {"Settings": ["file", "time", "channels", "windows"], "TimeAxis": ["column", "interval"],
+                "WindowSize": ["length"]}.get(kind.__name__, [])
+    if absent := [key for key in required if values.get(key) is None]:
+        raise SettingsError(f"{name}: {', '.join(absent)} is missing")
+    # An empty value ("format:" or "format: null") means the default.
+    return {key: value for key, value in values.items() if value is not None}
+
+
+def _duration(name: str, value) -> pd.Timedelta:
+    if isinstance(value, pd.Timedelta):
+        return value
+    text = str(value).strip()
+    if text.replace(".", "", 1).isdigit() and float(text) != 0:
+        raise SettingsError(f"time: {name} ({text}) needs a unit, such as 30s, 1min or 1h "
+                            "(a time such as 1:00:00 must be written in quotes)")
+    try:
+        duration = pd.Timedelta(f"{text[:-1]}D" if text.endswith("d") else value)
+    except (ValueError, TypeError):
+        duration = pd.NaT
+    if duration is pd.NaT:
+        raise SettingsError(f"time: cannot read {name} ({text}), write for example 30s, 1min or 1h")
+    return duration
+
+
+def _number(name: str, value) -> float:
+    try:
+        if isinstance(value, bool):
+            raise ValueError
+        number = float(value)
+    except (TypeError, ValueError):
+        number = math.nan
+    if math.isnan(number):
+        raise SettingsError(f"{name} must be a number, not {value!r}")
+    return number
+
+
+def _codes(name: str, value) -> list:
+    codes = [] if value is None else list(value) if isinstance(value, (list, tuple, set)) else [value]
+    for code in codes:
+        # YAML reads no, off, yes and on as true or false.
+        if isinstance(code, bool) or not isinstance(code, (str, Real)):
+            raise SettingsError(f"{name}: write {code!r} in quotes if it is a text")
+    return codes
+
+
+def _set(instance, name: str, value) -> None:
+    object.__setattr__(instance, name, value)

@@ -1,3 +1,6 @@
+# EXAMPLE ONLY, do not use this file for injection: the publisher filled missing hours with the hour before
+# and did not mark them. In 57 hours, these four channels are exact copies of the previous hour.
+#
 # Senvion MM82, 2,050 kW: rotor up to 17.1 rpm, generator up to 1,800 rpm.
 # The maximum of these three channels is the turbine's own maximum + 20 %.
 file: penmanshiel_wt08/dataset/penmanshiel_hourly_wt08.parquet

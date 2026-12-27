@@ -4,7 +4,8 @@
 
 | Folder | Purpose |
 |---|---|
-| `dataset_checking/` | `fyp_checker` package: screening of the original datasets, review decisions, signal viewer (`1_run_checks.bat`, `2_view_signals.bat`) |
+| [`dataset_checking/`](dataset_checking/README.md) | Light checker (`fyp_checker`): time axis, missing values, impossible values; gives the parts without obvious problems |
+| `dataset_checking_old/` | First checker, kept for its decisions and its viewer. Not used any more |
 | [`defect_injection/`](defect_injection/README.md) | `tsdq` package: controlled defect injection, its configs, docs, tests and defect gallery |
 | [`dataset_preparation/`](dataset_preparation/README.md) | Choice of the five datasets, [team decisions](dataset_preparation/TEAM_DECISIONS.md) and [data ready for injection](dataset_preparation/data_for_injection/README.md) |
 | `baselines/` | Classical (non-LLM) detection baselines |
@@ -15,9 +16,14 @@
 
 ### Quick start (dataset checking)
 
-Put the original datasets in `data/original_datasets/` (see [its README](data/original_datasets/README.md):
-the checker finds them there automatically, no path to set), then on Windows double-click
-`dataset_checking/1_run_checks.bat`, and `dataset_checking/2_view_signals.bat` to look at the signals.
+```sh
+cd dataset_checking
+python -m pip install -r requirements.txt
+python -m fyp_checker penmanshiel_wt08
+```
+
+The datasets are read from `data/original_datasets/` (see [its README](data/original_datasets/README.md)), or from
+the folder given with `--data`. Each dataset has a settings file in `dataset_checking/configs/`.
 
 ### Quick start (defect injection)
 

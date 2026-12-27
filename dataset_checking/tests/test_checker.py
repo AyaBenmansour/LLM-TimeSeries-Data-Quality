@@ -108,7 +108,7 @@ def test_a_problem_in_one_channel_excludes_the_row():
 def test_overlapping_windows():
     report = check(make_table(8), make_settings(windows=WindowSize(4, stride=2)))
     assert window_rows(report) == [(0, 3), (2, 5), (4, 7)]
-    assert report.summary["windows_without_any_problem"] == 3
+    assert report.summary["windows_if_no_problem"] == 3
 
 
 @pytest.mark.parametrize("suffix", [".csv", ".parquet", ".nc"])
