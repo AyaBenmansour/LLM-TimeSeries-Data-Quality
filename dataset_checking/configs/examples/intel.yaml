@@ -1,0 +1,8 @@
+# One file per mote, no header, date and time in two columns.
+file: intel/data/raw/Node*.txt
+time: {column: [date, clock], interval: 30s, tolerance: 5s}
+group_column: source_file
+read_options: {sep: " ", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
+channels:
+  temperature: {min: 0, max: 45}
+windows: {length: 300, max_gap: 10}

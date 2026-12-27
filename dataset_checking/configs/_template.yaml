@@ -1,20 +1,26 @@
-# Copy this file to configs/<dataset>.yaml and fill it in.
-file: my_dataset/data.csv        # inside the data folder; .csv, .csv.gz, .zip (one csv), .parquet or .nc
+# Copy this file to configs/<dataset>.yaml and fill it in. Remove the lines you do not need.
+file: my_dataset/data.csv        # inside the data folder; * reads several files, e.g. my_dataset/node_*.csv
+member: null                     # for a .zip with several files: the file to read, e.g. "*/run_*.csv"
 
 time:
-  column: timestamp
-  interval: 1min                 # normal time between two rows
+  column: timestamp              # or [date, clock] when they are in two columns
+  interval: 1min                 # normal time between two rows, always with a unit
   tolerance: 0s                  # accepted deviation, e.g. 3s for an irregular logger
-  format: null                   # e.g. "%d/%m/%Y %H:%M"; null = found automatically
+  format: null                   # e.g. "%d/%m/%Y %H:%M"; only year-first times are read without it
+  unit: null                     # s, ms, us or ns, when the times are numbers
 
-group_column: null               # column with the station, node or run, if the file has several
+group_column: null               # column with the station, node or run; source_file = each file is a series
 missing_codes: []                # codes that mean "missing", e.g. [-9999, "?"]
 read_options: {}                 # extra options for the pandas reader, e.g. {sep: ";", decimal: ","}
 
 channels:                        # only these channels are read and checked
   temperature: {min: -40, max: 60}
   power: {min: 0}                # leave out min or max if there is no physical limit
+  # humidity: {min: 0, max: 100, flag: humidity_flag, accepted_flags: [0]}   # the publisher's quality flag
+channels_together: true          # false: each channel has its own segments and windows
 
 windows:
-  length: 256                    # in rows
+  length: 256                    # in readings
   stride: 256                    # leave out for windows that do not overlap
+  max_gap: 0                     # longest hole, in readings, that may stay inside; 0 = every hole cuts
+  max_missing_share: 1.0         # largest share of missing readings in a window, e.g. 0.05
