@@ -1,0 +1,845 @@
+dataset:
+  id: tennessee_eastman_rieth2017_fault_free
+  official_name: Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation
+  official_url: https://doi.org/10.7910/DVN/6C3JR1
+  publication_year: 2017
+  data_type: simulated_noncalendar_multivariate_industrial_process
+  run_splits:
+    training:
+      file: TEP_FaultFree_Training.RData
+      number_of_runs: 500
+      samples_per_run: 500
+      nominal_run_hours: 25
+    testing:
+      file: TEP_FaultFree_Testing.RData
+      number_of_runs: 500
+      samples_per_run: 960
+      nominal_run_hours: 48
+  run_identifier: simulationRun
+  sample_identifier: sample
+  process_condition_label: faultNumber
+  fault_free_condition_code: 0
+  measurements: 41
+  manipulated_control_variables: 11
+  number_of_numeric_channels: 52
+  export_interval_minutes: 3
+  timestamps: no_calendar_timestamps; relative_elapsed_minutes=(sample-1)*3 within each independent run
+  across_run_warning: simulationRun 1 training and simulationRun 1 testing are NOT the same run; independent
+    seeds are stated by publisher, not verifiable from row IDs
+  license: public domain / CC0 according to publisher record; verify publisher terms before redistribution
+  source_ids:
+  - publisher_record
+  - independent_paper
+process:
+  overview: TEP simulates chemical production of G and H from A,C,D,E, with inert B and byproduct F. Units
+    include reactor, condenser, vapor-liquid separator, recycle compressor, stripper and purge.
+  simulation_operating_mode: mode 1 (as described for Rieth dataset; no real plant installation)
+  units:
+  - reactor
+  - condenser
+  - vapor_liquid_separator
+  - recycle_compressor
+  - stripper
+  principles_for_review:
+  - Closed-loop control can produce normal simultaneous changes in manipulated variables and process measurements.
+  - A rapid sensor change may be an expected reaction to a control action; it is not proof of corruption.
+  - Composition analyzers have slower refresh rates than the 3-minute exported grid.
+  - Fault-free code 0 excludes injected simulator process faults, but does not certify every numerical
+    value as measurement-perfect.
+  - Do not map real-world plant age, maintenance, or hardware calibration to this simulation without simulator-specific
+    evidence.
+  source_ids:
+  - simulator_variable_definitions
+  - process_flow_overview
+channels:
+  xmeas_1:
+    name: A feed (stream 1)
+    role: continuous_process_measurement
+    process_group: feed
+    unit: kscmh
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_2:
+    name: D feed (stream 2)
+    role: continuous_process_measurement
+    process_group: feed
+    unit: kg/h
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_3:
+    name: E feed (stream 3)
+    role: continuous_process_measurement
+    process_group: feed
+    unit: kg/h
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_4:
+    name: A and C feed (stream 4)
+    role: continuous_process_measurement
+    process_group: feed
+    unit: kscmh
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_5:
+    name: recycle flow (stream 8)
+    role: continuous_process_measurement
+    process_group: compressor_recycle
+    unit: kscmh
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_6:
+    name: reactor feed rate (stream 6)
+    role: continuous_process_measurement
+    process_group: reactor
+    unit: kscmh
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_7:
+    name: reactor pressure
+    role: continuous_process_measurement
+    process_group: reactor
+    unit: kPa gauge
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_8:
+    name: reactor level
+    role: continuous_process_measurement
+    process_group: reactor
+    unit: '%'
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_9:
+    name: reactor temperature
+    role: continuous_process_measurement
+    process_group: reactor
+    unit: deg C
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_10:
+    name: purge rate (stream 9)
+    role: continuous_process_measurement
+    process_group: purge
+    unit: kscmh
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_11:
+    name: product separator temperature
+    role: continuous_process_measurement
+    process_group: separator
+    unit: deg C
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_12:
+    name: product separator level
+    role: continuous_process_measurement
+    process_group: separator
+    unit: '%'
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_13:
+    name: product separator pressure
+    role: continuous_process_measurement
+    process_group: separator
+    unit: kPa gauge
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_14:
+    name: product separator underflow (stream 10)
+    role: continuous_process_measurement
+    process_group: separator
+    unit: m3/h
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_15:
+    name: stripper level
+    role: continuous_process_measurement
+    process_group: stripper
+    unit: '%'
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_16:
+    name: stripper pressure
+    role: continuous_process_measurement
+    process_group: stripper
+    unit: kPa gauge
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_17:
+    name: stripper underflow (stream 11)
+    role: continuous_process_measurement
+    process_group: stripper
+    unit: m3/h
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_18:
+    name: stripper temperature
+    role: continuous_process_measurement
+    process_group: stripper
+    unit: deg C
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_19:
+    name: stripper steam flow
+    role: continuous_process_measurement
+    process_group: stripper
+    unit: kg/h
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_20:
+    name: compressor work
+    role: continuous_process_measurement
+    process_group: compressor
+    unit: kW
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_21:
+    name: reactor cooling-water outlet temperature
+    role: continuous_process_measurement
+    process_group: cooling
+    unit: deg C
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_22:
+    name: separator cooling-water outlet temperature
+    role: continuous_process_measurement
+    process_group: cooling
+    unit: deg C
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_23:
+    name: reactor feed analysis stream 6, component A mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_24:
+    name: reactor feed analysis stream 6, component B mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_25:
+    name: reactor feed analysis stream 6, component C mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_26:
+    name: reactor feed analysis stream 6, component D mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_27:
+    name: reactor feed analysis stream 6, component E mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_28:
+    name: reactor feed analysis stream 6, component F mole fraction
+    role: sampled_composition_analyzer
+    process_group: reactor_feed_analysis_stream_6
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_29:
+    name: purge gas analysis stream 9, component A mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_30:
+    name: purge gas analysis stream 9, component B mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_31:
+    name: purge gas analysis stream 9, component C mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_32:
+    name: purge gas analysis stream 9, component D mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_33:
+    name: purge gas analysis stream 9, component E mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_34:
+    name: purge gas analysis stream 9, component F mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_35:
+    name: purge gas analysis stream 9, component G mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_36:
+    name: purge gas analysis stream 9, component H mole fraction
+    role: sampled_composition_analyzer
+    process_group: purge_gas_analysis_stream_9
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 6
+    documented_analyzer_dead_time_minutes: 6
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_37:
+    name: product analysis stream 11, component D mole fraction
+    role: sampled_composition_analyzer
+    process_group: product_analysis_stream_11
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 15
+    documented_analyzer_dead_time_minutes: 15
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_38:
+    name: product analysis stream 11, component E mole fraction
+    role: sampled_composition_analyzer
+    process_group: product_analysis_stream_11
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 15
+    documented_analyzer_dead_time_minutes: 15
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_39:
+    name: product analysis stream 11, component F mole fraction
+    role: sampled_composition_analyzer
+    process_group: product_analysis_stream_11
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 15
+    documented_analyzer_dead_time_minutes: 15
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_40:
+    name: product analysis stream 11, component G mole fraction
+    role: sampled_composition_analyzer
+    process_group: product_analysis_stream_11
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 15
+    documented_analyzer_dead_time_minutes: 15
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmeas_41:
+    name: product analysis stream 11, component H mole fraction
+    role: sampled_composition_analyzer
+    process_group: product_analysis_stream_11
+    unit: mole_percent
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: 15
+    documented_analyzer_dead_time_minutes: 15
+    expected_behavior: successive identical outputs are often normal sample-and-hold behavior; do not
+      identify stuck sensors from a 3-min repeat alone
+    source_ids:
+    - simulator_variable_definitions
+  xmv_1:
+    name: D feed valve (stream 2)
+    role: manipulated_control_variable
+    process_group: feed
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_2:
+    name: E feed valve (stream 3)
+    role: manipulated_control_variable
+    process_group: feed
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_3:
+    name: A feed valve (stream 1)
+    role: manipulated_control_variable
+    process_group: feed
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_4:
+    name: A/C feed valve (stream 4)
+    role: manipulated_control_variable
+    process_group: feed
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_5:
+    name: compressor recycle valve
+    role: manipulated_control_variable
+    process_group: compressor
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_6:
+    name: purge valve (stream 9)
+    role: manipulated_control_variable
+    process_group: purge
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_7:
+    name: separator pot liquid-flow valve (stream 10)
+    role: manipulated_control_variable
+    process_group: separator
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_8:
+    name: stripper liquid product-flow valve (stream 11)
+    role: manipulated_control_variable
+    process_group: stripper
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_9:
+    name: stripper steam valve
+    role: manipulated_control_variable
+    process_group: stripper
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_10:
+    name: reactor cooling-water valve
+    role: manipulated_control_variable
+    process_group: cooling
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+  xmv_11:
+    name: condenser cooling-water valve
+    role: manipulated_control_variable
+    process_group: cooling
+    unit: control_valve_setting_percent_assumed_from_simulator_convention
+    recording_interval_minutes: 3
+    documented_analyzer_update_minutes: null
+    context_warning: actuator command rather than independent sensor reading; changing values can reflect
+      closed-loop control
+    source_ids:
+    - simulator_variable_definitions
+qualitative_dependencies:
+- group: reactor_cooling
+  channels:
+  - xmv_10
+  - xmeas_9
+  - xmeas_21
+  explanation: Cooling-water control and reactor temperature are coupled; no fixed linear relationship
+    is asserted.
+  source_ids:
+  - simulator_variable_definitions
+- group: condenser_cooling
+  channels:
+  - xmv_11
+  - xmeas_22
+  explanation: Condenser cooling control and cooling outlet temperature are related, with dynamic delay.
+  source_ids:
+  - simulator_variable_definitions
+- group: feed_controls
+  channels:
+  - xmv_1
+  - xmv_2
+  - xmv_3
+  - xmv_4
+  - xmeas_1
+  - xmeas_2
+  - xmeas_3
+  - xmeas_4
+  explanation: Feed valve commands and measured flows are related but need not be proportional under feedback.
+  source_ids:
+  - simulator_variable_definitions
+- group: separator_liquid
+  channels:
+  - xmv_7
+  - xmeas_12
+  - xmeas_14
+  explanation: Separator level and its underflow respond to flow-control decisions.
+  source_ids:
+  - simulator_variable_definitions
+- group: stripper_controls
+  channels:
+  - xmv_8
+  - xmv_9
+  - xmeas_15
+  - xmeas_17
+  - xmeas_18
+  - xmeas_19
+  explanation: Stripper output, steam and temperatures are interacting process variables.
+  source_ids:
+  - simulator_variable_definitions
+- group: compressor
+  channels:
+  - xmv_5
+  - xmeas_5
+  - xmeas_20
+  explanation: Recycle valve, recycle flow and compressor work are linked but not by a fixed equality.
+  source_ids:
+  - simulator_variable_definitions
+- group: analyzer_groups
+  channels:
+  - xmeas_23
+  - xmeas_29
+  - xmeas_37
+  explanation: These illustrate distinct sampled composition analyzers; observe refresh frequency and
+    delay before labeling repeats or jumps.
+  source_ids:
+  - simulator_variable_definitions
+screening_policy:
+  structural_checks:
+  - faultNumber normal code
+  - run/sample uniqueness
+  - sample sequence 1..N within each run
+  - nonfinite/missing numeric entries
+  - run count and lengths
+  review_checks:
+  - robust baseline deviations trained on training split only
+  - large within-run changes
+  - level/control range plausibility
+  - small negative simulated mole percent values
+  disabled_as_automatic_cuts:
+  - sample-and-hold flatlines on composition analyzers
+  - statistical extremes under known normal simulation
+  - small noisy negative composition values
+  - unexpected sums for incomplete molecular species sets
+  relative_time_only: true
+  freeze_thresholds: fit on training split and save threshold calibration JSON; do not refit to test
+  confirmed_data_defect_rule: requires independent evidence; never use a checker rule violation alone
+    as ground truth
+  final_reference_status: fault_free_by_design_and_structurally_screened; not mathematically certified
+    clean
+event_annotations:
+  documented_time_specific_events_in_fault_free_files: []
+  interpretation: No injected process fault intervals are documented in these fault-free files. Normal
+    control actions are legitimate process behavior.
+  future_comparison: Faulty Training and Faulty Testing can later supply documented simulated process
+    disturbances; never treat all physical process faults as data-quality defects.
+unknowns_and_limits:
+- 'No real deployment, sensor manufacturer, installation age, service history, or calibration events are
+  present: these are simulated signals.'
+- No absolute calendar time or seasons can be inferred from the sample index.
+- Original random seeds cannot be reconstructed from simulationRun identifiers alone.
+- Exact sensor-noise and controller-parameter files used for the Rieth distribution were not supplied.
+- Some composition channels show tiny negative noise-like values; do not assert precise physical meaning
+  without reviewing simulator noise implementation.
+- No independently labeled spontaneous data-quality defects are supplied for these files.
+sources:
+  publisher_record:
+    url: https://doi.org/10.7910/DVN/6C3JR1
+    type: primary_dataset_record
+    supports:
+    - files
+    - normal/faulty partition
+    - 500 independent runs
+    - 3-minute export
+    - process label
+    - 25h/48h
+  simulator_variable_definitions:
+    url: https://github.com/camaramm/tennessee-eastman-profBraatz/blob/master/teprob.f
+    type: original_simulator_fortran
+    supports:
+    - 41 XMEAS descriptions and units
+    - 12 theoretical XMV names; only 11 present in Rieth release
+    - 6 and 15 minute analyzer update/dead time
+    - simulated process disturbance categories
+  process_flow_overview:
+    url: https://bibmon.readthedocs.io/en/latest/tutorial_tep.html
+    type: technical documentation
+    supports:
+    - reactor/condenser/separator/compressor/stripper process description
+    - simulator variables
+  independent_paper:
+    url: https://www.sciencedirect.com/science/article/pii/S0098135421000594
+    type: peer_reviewed_research
+    supports:
+    - Rieth simulated data sampled 3 minutes with 500 independent seeds, normal operation mode 1
+injection_recommendations:
+  default_target_channels:
+  - xmeas_1
+  - xmeas_2
+  - xmeas_3
+  - xmeas_4
+  - xmeas_5
+  - xmeas_6
+  - xmeas_7
+  - xmeas_8
+  - xmeas_9
+  - xmeas_10
+  - xmeas_11
+  - xmeas_12
+  - xmeas_13
+  - xmeas_14
+  - xmeas_15
+  - xmeas_16
+  - xmeas_17
+  - xmeas_18
+  - xmeas_19
+  - xmeas_20
+  - xmeas_21
+  - xmeas_22
+  - xmeas_23
+  - xmeas_24
+  - xmeas_25
+  - xmeas_26
+  - xmeas_27
+  - xmeas_28
+  - xmeas_29
+  - xmeas_30
+  - xmeas_31
+  - xmeas_32
+  - xmeas_33
+  - xmeas_34
+  - xmeas_35
+  - xmeas_36
+  - xmeas_38
+  - xmeas_39
+  - xmeas_40
+  - xmeas_41
+  held_for_contextual_review:
+  - xmeas_37
+  context_only_by_default:
+  - xmv_1
+  - xmv_2
+  - xmv_3
+  - xmv_4
+  - xmv_5
+  - xmv_6
+  - xmv_7
+  - xmv_8
+  - xmv_9
+  - xmv_10
+  - xmv_11
+  reason: XMV variables are controller/actuator manipulation signals, not ordinary sensor measurements.
+    xmeas_37 has small negative simulated mole fractions and needs explicit qualification. Treat control-signal
+    corruption as a distinct experiment if desired.
+  preferred_spike_glitch_burst_targets:
+  - xmeas_1
+  - xmeas_2
+  - xmeas_3
+  - xmeas_4
+  - xmeas_5
+  - xmeas_6
+  - xmeas_7
+  - xmeas_8
+  - xmeas_9
+  - xmeas_10
+  - xmeas_11
+  - xmeas_12
+  - xmeas_13
+  - xmeas_14
+  - xmeas_15
+  - xmeas_16
+  - xmeas_17
+  - xmeas_18
+  - xmeas_19
+  - xmeas_20
+  - xmeas_21
+  - xmeas_22
+  sample_and_hold_analyzer_caution:
+  - xmeas_23
+  - xmeas_24
+  - xmeas_25
+  - xmeas_26
+  - xmeas_27
+  - xmeas_28
+  - xmeas_29
+  - xmeas_30
+  - xmeas_31
+  - xmeas_32
+  - xmeas_33
+  - xmeas_34
+  - xmeas_35
+  - xmeas_36
+  - xmeas_37
+  - xmeas_38
+  - xmeas_39
+  - xmeas_40
+  - xmeas_41
+  short_and_medium_drift_possible: Per-run time horizon is 25h for training or 48h for testing, not months.
+    Long-term seasonal drift not supported.
+  timestamp_defects: May be injected on relative 3-minute sample indices, but no meaningful calendar-based
+    DST or timezone defects are available.
+  multivariate_note: Use physically related xmeas and xmv channels as context, without leaking synthetic
+    defect labels.
+  split_policy: Fit anomaly thresholds and experiment training data using only the training split; reserve
+    official testing split for held-out evaluation.

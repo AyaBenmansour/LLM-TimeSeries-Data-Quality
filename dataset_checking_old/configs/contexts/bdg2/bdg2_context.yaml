@@ -1,0 +1,299 @@
+schema: fyp-bdg2-context-1
+dataset_name: Building Data Genome Project 2 - selected electricity-meter pilot
+selection_status: provisional_15_meter_pilot_not_previous_collaborator_selection
+source_urls:
+  repo: https://github.com/buds-lab/building-data-genome-project-2
+  paper: https://doi.org/10.1038/s41597-020-00712-x
+  meter_features: https://github.com/buds-lab/building-data-genome-project-2/wiki/Meters-data-features
+  metadata: https://github.com/buds-lab/building-data-genome-project-2/wiki/Metadata-description
+  weather: https://github.com/buds-lab/building-data-genome-project-2/wiki/Weather-Description
+provenance:
+  provided_inputs:
+  - meters.zip
+  - metadata.csv
+  - weather.csv
+  timestamp: local_site_time_stated_by_publisher; DST convention unconfirmed
+  selected_timespan: 2016-01-01 to 2017-12-31 inclusive
+  cadence_minutes: 60
+  raw_vs_cleaned: cleaned replaces zero electricity readings with NaN; never infer defect ground truth from this
+    alone
+domain_context:
+- fact: A building's occupancy and usage type can change expected load patterns
+  applicability: generic domain interpretation, not timestamp-specific evidence
+  source: paper
+- fact: Outdoor conditions may influence electricity loads through heating and cooling demand
+  applicability: plausible dependence; no guaranteed one-to-one functional relationship
+  source: paper
+- fact: Site weather is contextual data, not a calibrated cross-sensor reference for the electricity meter
+  source: weather
+- fact: Zero electricity readings may reflect missingness, inactivity or shutdown; classification requires independent
+    evidence
+  source: meter_features
+  claim_status: methodological caution rather than confirmed cause
+metadata_limitations:
+- Building age does not establish meter/sensor age
+- Site labels are anonymized and do not reveal actual building locations
+- Building usage is not a timestamp-specific occupancy or equipment-state log
+- No verified timestamp-specific outage, maintenance or equipment event logs provided
+- Weather values and meter timestamps are site-local and timezone offsets/DST treatment have not been independently
+  verified
+- There are no independent real-defect ground-truth labels for the selected meters
+selection_method: Electricity-only, one or two meters from each of eight sites, selected deterministically with
+  coverage>=99.5%, zero fraction<=0.1%, max constant run<25 hourly points, >=100 unique values and metadata match,
+  preferring usage diversity; one additional Moose meter meets thresholds.
+selected_meters:
+- meter_id: Bear_education_Bob
+  building_id: Bear_education_Bob
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Bear
+  primary_use: Education
+  sub_use: Education
+  floor_area_sqm: 28360.3
+  year_building_built: 1952
+  site_time_zone: US/Pacific
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Bear_public_Rayna
+  building_id: Bear_public_Rayna
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Bear
+  primary_use: Public services
+  sub_use: Public services
+  floor_area_sqm: 15469.7
+  year_building_built: 1917
+  site_time_zone: US/Pacific
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Fox_education_Andre
+  building_id: Fox_education_Andre
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Fox
+  primary_use: Education
+  sub_use: College Laboratory
+  floor_area_sqm: 17044.0
+  year_building_built: 2005
+  site_time_zone: US/Mountain
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Fox_lodging_Helen
+  building_id: Fox_lodging_Helen
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Fox
+  primary_use: Lodging/residential
+  sub_use: Dormitory
+  floor_area_sqm: 51394.9
+  year_building_built: 2009
+  site_time_zone: US/Mountain
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Hog_public_Octavia
+  building_id: Hog_public_Octavia
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Hog
+  primary_use: Public services
+  sub_use: Library
+  floor_area_sqm: 18554.8
+  year_building_built: null
+  site_time_zone: US/Central
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Hog_services_Adrianna
+  building_id: Hog_services_Adrianna
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Hog
+  primary_use: Services
+  sub_use: Maintenance Repair Shop
+  floor_area_sqm: 4696.4
+  year_building_built: null
+  site_time_zone: US/Central
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Moose_education_Rene
+  building_id: Moose_education_Rene
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Moose
+  primary_use: Education
+  sub_use: College Classroom
+  floor_area_sqm: 37999.9
+  year_building_built: 1970
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Moose_education_Ricardo
+  building_id: Moose_education_Ricardo
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Moose
+  primary_use: Education
+  sub_use: College Classroom
+  floor_area_sqm: 14000.0
+  year_building_built: null
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Peacock_education_Yolanda
+  building_id: Peacock_education_Yolanda
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Peacock
+  primary_use: Education
+  sub_use: College Laboratory
+  floor_area_sqm: 3675.1
+  year_building_built: null
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Peacock_lodging_Lou
+  building_id: Peacock_lodging_Lou
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Peacock
+  primary_use: Lodging/residential
+  sub_use: Dormitory
+  floor_area_sqm: 11895.7
+  year_building_built: null
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Rat_education_Theo
+  building_id: Rat_education_Theo
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Rat
+  primary_use: Education
+  sub_use: K-12 School
+  floor_area_sqm: 26830.4
+  year_building_built: 1923
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Rat_office_Colby
+  building_id: Rat_office_Colby
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Rat
+  primary_use: Office
+  sub_use: Office
+  floor_area_sqm: 79000.4
+  year_building_built: 1989
+  site_time_zone: US/Eastern
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Robin_lodging_Janie
+  building_id: Robin_lodging_Janie
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Robin
+  primary_use: Lodging/residential
+  sub_use: Dormitory
+  floor_area_sqm: 6193.0
+  year_building_built: 1930
+  site_time_zone: Europe/London
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Wolf_education_Laurinda
+  building_id: Wolf_education_Laurinda
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Wolf
+  primary_use: Education
+  sub_use: College Classroom
+  floor_area_sqm: 18706.0
+  year_building_built: null
+  site_time_zone: Europe/Dublin
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata
+- meter_id: Wolf_public_Norma
+  building_id: Wolf_public_Norma
+  meter_type: electricity
+  unit: kWh per 1-hour bin
+  site_id: Wolf
+  primary_use: Public services
+  sub_use: Library
+  floor_area_sqm: 23500.0
+  year_building_built: null
+  site_time_zone: Europe/Dublin
+  sensor_age: null
+  sensor_model: null
+  documented_meter_event_log: null
+  evidence:
+  - repo
+  - paper
+  - metadata

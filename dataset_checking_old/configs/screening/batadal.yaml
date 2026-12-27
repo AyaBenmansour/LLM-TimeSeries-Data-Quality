@@ -1,0 +1,468 @@
+# Screening configuration - BATADAL (C-Town). Generated from batadal_context.yaml (CTOWN.INP-derived
+# tank bounds; flow/status pairs) by a one-off script; edit by hand thereafter and bump config_version.
+# Exempt constant values: OFF-pump zero flow and tank-at-model-maximum (context known_exceptions).
+dataset: batadal
+config_version: batadal-screen-0.2.0
+inputs:
+- job: train1_attack_free
+  path: batadal/data/BATADAL_dataset03.csv
+  role: reference_candidate
+- job: train2_partially_labeled
+  path: batadal/data/BATADAL_dataset04.csv
+  role: not_reference_split
+  note: Partially labelled attacks; -999 = unlabelled. Diagnostics only, never reference/calibration.
+- job: test
+  path: batadal/data/BATADAL_test_dataset.zip
+  member: BATADAL_test_dataset.csv
+  role: not_reference_split
+  note: Held-out attack challenge split. Diagnostics only.
+time:
+  nominal_interval_s: 3600
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600
+discrete_states:
+  default_allowed:
+  - 0
+  - 1
+  category: suspected_measurement_defect
+  action: hold
+constant_run:
+  channels:
+  - '@continuous'
+  min_points: 48
+  category: uncertain_requires_review
+  action: review
+  exempt_values:
+    L_T1:
+    - 6.5
+    L_T2:
+    - 5.9
+    L_T3:
+    - 6.75
+    L_T4:
+    - 4.7
+    L_T5:
+    - 4.5
+    L_T6:
+    - 5.5
+    L_T7:
+    - 5.0
+    F_PU1:
+    - 0.0
+    F_PU2:
+    - 0.0
+    F_PU3:
+    - 0.0
+    F_PU4:
+    - 0.0
+    F_PU5:
+    - 0.0
+    F_PU6:
+    - 0.0
+    F_PU7:
+    - 0.0
+    F_PU8:
+    - 0.0
+    F_PU9:
+    - 0.0
+    F_PU10:
+    - 0.0
+    F_PU11:
+    - 0.0
+    F_V2:
+    - 0.0
+rules:
+- type: condition
+  name: flow_while_status_off_PU1
+  expr: S_PU1 == 0 and F_PU1 > 0
+  requires:
+  - S_PU1
+  - F_PU1
+  apply_to:
+  - S_PU1
+  - F_PU1
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU1
+  expr: S_PU1 == 1 and F_PU1 == 0
+  requires:
+  - S_PU1
+  - F_PU1
+  apply_to:
+  - S_PU1
+  - F_PU1
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU2
+  expr: S_PU2 == 0 and F_PU2 > 0
+  requires:
+  - S_PU2
+  - F_PU2
+  apply_to:
+  - S_PU2
+  - F_PU2
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU2
+  expr: S_PU2 == 1 and F_PU2 == 0
+  requires:
+  - S_PU2
+  - F_PU2
+  apply_to:
+  - S_PU2
+  - F_PU2
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU3
+  expr: S_PU3 == 0 and F_PU3 > 0
+  requires:
+  - S_PU3
+  - F_PU3
+  apply_to:
+  - S_PU3
+  - F_PU3
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU3
+  expr: S_PU3 == 1 and F_PU3 == 0
+  requires:
+  - S_PU3
+  - F_PU3
+  apply_to:
+  - S_PU3
+  - F_PU3
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU4
+  expr: S_PU4 == 0 and F_PU4 > 0
+  requires:
+  - S_PU4
+  - F_PU4
+  apply_to:
+  - S_PU4
+  - F_PU4
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU4
+  expr: S_PU4 == 1 and F_PU4 == 0
+  requires:
+  - S_PU4
+  - F_PU4
+  apply_to:
+  - S_PU4
+  - F_PU4
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU5
+  expr: S_PU5 == 0 and F_PU5 > 0
+  requires:
+  - S_PU5
+  - F_PU5
+  apply_to:
+  - S_PU5
+  - F_PU5
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU5
+  expr: S_PU5 == 1 and F_PU5 == 0
+  requires:
+  - S_PU5
+  - F_PU5
+  apply_to:
+  - S_PU5
+  - F_PU5
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU6
+  expr: S_PU6 == 0 and F_PU6 > 0
+  requires:
+  - S_PU6
+  - F_PU6
+  apply_to:
+  - S_PU6
+  - F_PU6
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU6
+  expr: S_PU6 == 1 and F_PU6 == 0
+  requires:
+  - S_PU6
+  - F_PU6
+  apply_to:
+  - S_PU6
+  - F_PU6
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU7
+  expr: S_PU7 == 0 and F_PU7 > 0
+  requires:
+  - S_PU7
+  - F_PU7
+  apply_to:
+  - S_PU7
+  - F_PU7
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU7
+  expr: S_PU7 == 1 and F_PU7 == 0
+  requires:
+  - S_PU7
+  - F_PU7
+  apply_to:
+  - S_PU7
+  - F_PU7
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU8
+  expr: S_PU8 == 0 and F_PU8 > 0
+  requires:
+  - S_PU8
+  - F_PU8
+  apply_to:
+  - S_PU8
+  - F_PU8
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU8
+  expr: S_PU8 == 1 and F_PU8 == 0
+  requires:
+  - S_PU8
+  - F_PU8
+  apply_to:
+  - S_PU8
+  - F_PU8
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU9
+  expr: S_PU9 == 0 and F_PU9 > 0
+  requires:
+  - S_PU9
+  - F_PU9
+  apply_to:
+  - S_PU9
+  - F_PU9
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU9
+  expr: S_PU9 == 1 and F_PU9 == 0
+  requires:
+  - S_PU9
+  - F_PU9
+  apply_to:
+  - S_PU9
+  - F_PU9
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU10
+  expr: S_PU10 == 0 and F_PU10 > 0
+  requires:
+  - S_PU10
+  - F_PU10
+  apply_to:
+  - S_PU10
+  - F_PU10
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU10
+  expr: S_PU10 == 1 and F_PU10 == 0
+  requires:
+  - S_PU10
+  - F_PU10
+  apply_to:
+  - S_PU10
+  - F_PU10
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_PU11
+  expr: S_PU11 == 0 and F_PU11 > 0
+  requires:
+  - S_PU11
+  - F_PU11
+  apply_to:
+  - S_PU11
+  - F_PU11
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_PU11
+  expr: S_PU11 == 1 and F_PU11 == 0
+  requires:
+  - S_PU11
+  - F_PU11
+  apply_to:
+  - S_PU11
+  - F_PU11
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: condition
+  name: flow_while_status_off_V2
+  expr: S_V2 == 0 and F_V2 > 0
+  requires:
+  - S_V2
+  - F_V2
+  apply_to:
+  - S_V2
+  - F_V2
+  category: uncertain_requires_review
+  action: review
+  rationale: Context recommended check S2 (review only; attacks can conceal telemetry).
+- type: condition
+  name: zero_flow_while_status_on_V2
+  expr: S_V2 == 1 and F_V2 == 0
+  requires:
+  - S_V2
+  - F_V2
+  apply_to:
+  - S_V2
+  - F_V2
+  category: uncertain_requires_review
+  action: review
+  rationale: 'Context S2: valve open with zero flow is possible; review only.'
+- type: per_channel_condition
+  name: negative_flow
+  channels:
+  - '@group:flow'
+  expr: x < 0
+  category: uncertain_requires_review
+  action: review
+  rationale: Negative pump/valve flow; may be attack-induced or hydraulic; review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T1
+  channels:
+  - L_T1
+  expr: (x < 0.0 - 0.05) | (x > 6.5 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..6.5 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T2
+  channels:
+  - L_T2
+  expr: (x < 0.0 - 0.05) | (x > 5.9 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..5.9 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T3
+  channels:
+  - L_T3
+  expr: (x < 0.0 - 0.05) | (x > 6.75 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..6.75 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T4
+  channels:
+  - L_T4
+  expr: (x < 0.0 - 0.05) | (x > 4.7 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..4.7 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T5
+  channels:
+  - L_T5
+  expr: (x < 0.0 - 0.05) | (x > 4.5 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..4.5 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T6
+  channels:
+  - L_T6
+  expr: (x < 0.0 - 0.05) | (x > 5.5 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..5.5 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+- type: per_channel_condition
+  name: tank_level_outside_model_bounds_T7
+  channels:
+  - L_T7
+  expr: (x < 0.0 - 0.05) | (x > 5.0 + 0.05)
+  category: uncertain_requires_review
+  action: review
+  rationale: CTOWN.INP model bounds 0.0..5.0 m (+/-0.05 m tolerance, prior pilot); context S3 review only.
+statistical:  # sudden_change disabled: pump switching makes first-difference scale inappropriate (4.9k flags in trial on attack-free data)
+  channels:
+  - '@group:L_T'
+  - '@group:pressure'
+  global_outlier:
+    k: 8
+  isolated_spike:
+    k: 8
+  local_outlier:
+    window: 25
+    k: 8
+  level_shift:
+    window: 168
+    k: 6
+  variance_change:
+    window: 168
+    ratio: 4
+  low_variability:
+    window: 24
+    fraction: 0.05
+calibration:
+  source_job: train1_attack_free
+  partition:
+    type: whole_job
+events:
+  enabled: true
+  action: reserve
+segments:
+  min_points: 24
+  multivariate_sets:
+    all43:
+    - '@all'
+    continuous31:
+    - '@continuous'
+review_queue:
+  dataset_questions:
+  - id: batadal_simulation_scope
+    question: BATADAL is simulated; report separately from field datasets and use only dataset03 as injection reference?
+    evidence: Study design decision.
+  - id: batadal_inp_demands
+    question: 'CTOWN.INP demand patterns differ from those used to generate the data (official FAQ): keep control thresholds as review-only context?'
+    evidence: BATADAL FAQ.

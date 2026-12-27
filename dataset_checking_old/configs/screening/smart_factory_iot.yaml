@@ -1,0 +1,43 @@
+# Screening configuration — Smart Factory IoT-enriched event log: FIVE reviewed subprocess pairs only.
+# Each (publisher version, pair, sensor URI, observation URI) stream is an independent group.
+# 'cleaned' version = reference candidate; 'issues' version = publisher's data-quality-issue log (diagnostics only).
+dataset: smart_factory_iot
+config_version: smart_factory-screen-0.2.0
+inputs:
+  - job: five_pairs
+    path: smart_factory_iot/data/20130794/pairs.zip
+    role: reference_candidate
+out_of_scope_inputs:
+  - member: "Cleaned Event Log.zip / Data Quality Issues Event Log.zip (3,119 + 2,795 XES files, ~130 GB extracted)"
+    reason: Context package covers only the five reviewed pairs (90 stream definitions). Screening other subprocesses requires extending the audited context first.
+time:
+  nominal_interval_s: null          # event-driven, heterogeneous sampling (no documented global clock)
+  gap_factor_of_group_median: 5     # prior pilot: > 5x within-stream median step
+constant_run:
+  channels: ["@continuous"]
+  min_points: 50
+  min_duration_s: 5
+  category: uncertain_requires_review
+  action: review
+  rationale: Machine idle phases legitimately hold positions/speeds constant.
+discrete_states: {default_allowed: [0, 1], action: hold}
+rules: []
+statistical:
+  channels: ["@continuous"]
+  isolated_spike: {k: 12}
+  global_outlier: {k: 12}
+calibration:
+  source_job: five_pairs
+  partition: {type: reference_groups}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 10
+  multivariate_sets: {}
+review_queue:
+  dataset_questions:
+    - id: sf_units_and_ranges
+      question: Units and valid ranges are not in the context (FTOnto ontology unresolved). Approve leaving value-range checks disabled?
+      evidence: FTOnto ontology entries per sensor.
+    - id: sf_prefix_points
+      question: Cleaned version contains extra points at the start of each task (missing in the issues version). Treat issues-version omission as a publisher-documented 'missing/delayed event' quality issue?
+      evidence: Publisher paper (arXiv:2209.02702) description of injected issues.

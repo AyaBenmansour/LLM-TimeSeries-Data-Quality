@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsdq-inject"
+version = "0.1.0"
+description = "Controlled defect injection for time-series quality benchmarks"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+parquet = ["pyarrow>=13"]
+gallery = ["matplotlib>=3.7"]
+# Unified deterministic screening (src/fyp_checker). rdata replaces pyreadr, whose native DLL can be blocked
+# by Windows application control; lxml streams the Smart Factory XES files; jsonschema validates contexts.
+screening = ["pyarrow>=13", "lxml>=4.9", "jsonschema>=4", "rdata>=0.11"]
+
+[project.scripts]
+tsdq-inject = "tsdq.cli:main"
+fyp-checker = "fyp_checker.cli:main"
+
+[tool.setuptools]
+packages = ["tsdq", "tsdq.presets", "fyp_checker"]
+package-dir = {"tsdq" = "src/tsdq", "tsdq.presets" = "configs/presets", "fyp_checker" = "src/fyp_checker"}
+
+[tool.setuptools.package-data]
+"tsdq.presets" = ["*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "examples"]
+testpaths = ["tests"]

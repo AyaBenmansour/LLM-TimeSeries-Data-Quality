@@ -1,0 +1,72 @@
+# Screening configuration — UCI Household (235). No unsourced physical limits are encoded.
+dataset: household_electric_power
+config_version: household-screen-0.2.0
+inputs:
+  - job: full
+    path: household_electric_power/data/individual+household+electric+power+consumption.zip
+    member: household_power_consumption.txt
+    role: reference_candidate
+time:
+  nominal_interval_s: 60            # UCI documented 1-minute resolution
+  interval_tolerance_s: 0
+  gap_threshold_s: 60
+constant_run:
+  channels: [Global_active_power, Global_reactive_power, Voltage, Global_intensity]
+  min_points: 120                   # heuristic: 2 h of bitwise-identical minute averages
+  category: uncertain_requires_review
+  action: review
+  overrides:
+    Global_reactive_power: {min_points: 240}   # many exact 0.000 kW(var) values; resolution effect plausible
+rules:
+  - type: joint_constant
+    name: all7_exact_freeze
+    channels: ["@all"]
+    channel_label: <all 7>
+    min_points: 30                  # heuristic: 30 min of all seven minute values bitwise identical
+    category: suspected_measurement_defect
+    action: hold
+    margin_points: 5                # same margin as prior audited pilot
+    rationale: All seven channels identical incl. voltage at 0.01 V resolution; logger/data freeze candidate.
+  - type: condition                 # documented UCI relation; tolerance is a heuristic from the prior pilot
+    name: submeter_energy_exceeds_total
+    expr: "Global_active_power * 1000 / 60 - Sub_metering_1 - Sub_metering_2 - Sub_metering_3 < -1.5"
+    requires: [Global_active_power, Sub_metering_1, Sub_metering_2, Sub_metering_3]
+    apply_to: [Global_active_power, Sub_metering_1, Sub_metering_2, Sub_metering_3]
+    channel_label: <rest_Wh < -1.5>
+    category: uncertain_requires_review
+    action: review
+    rationale: Documented accounting identity violated beyond 1.5 Wh heuristic tolerance; rounding/asynchrony possible.
+  - type: condition                 # engineering context only (230 V +10 %); not a hard limit
+    name: voltage_above_253V_one_minute
+    expr: "Voltage > 253"
+    requires: [Voltage]
+    apply_to: [Voltage]
+    category: uncertain_requires_review
+    evidence_level: unverified_interpretation
+    action: review
+    rationale: One-minute value above 230 V +10 %; the regulatory criterion uses 10-min averages - context only.
+  # P <= V*I check intentionally NOT executed: the context marks it qualitative_engineering_context_not_executable_screen.
+statistical:
+  channels: [Global_active_power, Global_reactive_power, Voltage, Global_intensity]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 10}
+  local_outlier: {window: 61, k: 8}
+  level_shift: {window: 1440, k: 6}
+  variance_change: {window: 1440, ratio: 5}
+  low_variability: {window: 120, fraction: 0.02}
+calibration:
+  source_job: full
+  partition: {type: chronological_fraction, fraction: 0.5}
+events: {enabled: true, action: reserve}
+segments:
+  min_points: 60
+  multivariate_sets:
+    all7: ["@all"]
+review_queue:
+  dataset_questions:
+    - id: household_reactive_power_unit
+      question: UCI publishes Global_reactive_power in kW (convention would be kVAr). Keep published unit in LLM context?
+      evidence: UCI dataset record.
+    - id: household_timezone_dst
+      question: Timestamps are a strictly continuous 1-min clock; DST handling undocumented. Accept naive local time?
+      evidence: Data donors.

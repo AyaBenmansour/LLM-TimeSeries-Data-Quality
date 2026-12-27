@@ -1,0 +1,93 @@
+# Screening configuration: BDG2 FULL FLEET (all 3,053 meters, all 8 meter types, publisher RAW tables),
+# plus the publisher-cleaned tables (annotation only), building metadata and site weather.
+# Driver: src/fyp_checker/bdg2_full.py. The screening engine (Screener, fit_profile) is the same one that runs
+# the 15-meter pilot (configs/screening/bdg2.yaml), so the pilot meters get identical logic.
+# Every meter is an independent unit: no cross-meter or cross-building multivariate intersection.
+# No physical limits or units are invented: BDG2 metadata gives no per-meter valid ranges.
+dataset: bdg2
+config_version: bdg2-full-screen-0.3.0
+base_dir: bdg2/data/building-data-genome-project-2/data
+meter_types: [electricity, chilledwater, steam, hotwater, gas, water, irrigation, solar]
+raw_pattern: meters/raw/{type}.csv
+cleaned_pattern: meters/cleaned/{type}_cleaned.csv
+metadata_path: metadata/metadata.csv
+weather_path: weather/weather.csv
+expected:                    # publisher repository README / file headers, verified at run time
+  rows_per_meter_table: 17544          # hourly, 2016-01-01 00:00 .. 2017-12-31 23:00
+  meters: {electricity: 1578, chilledwater: 555, steam: 370, hotwater: 185, gas: 177, water: 146, irrigation: 37, solar: 5}
+  buildings: 1636
+  sites: 19
+scope_exclusions:
+  - path: meters/kaggle/kaggle.csv
+    reason: GEPIII (Kaggle ASHRAE) derivative subset re-keyed to Kaggle building ids and meter codes; reconciled
+      value-by-value against the raw tables (derivative_reconciliation.json), not screened as an independent source.
+  - path: meters.zip
+    reason: Archive of the meters/ folder; member CRC-32 values checked against the extracted files.
+# ---------------------------------------------------------------- engine settings (shared by all meter types)
+time:
+  nominal_interval_s: 3600
+  interval_tolerance_s: 0
+  gap_threshold_s: 3600
+constant_run:
+  channels: ["@all"]
+  min_points: 12                    # prior pilot: exact constant runs >= 12 h
+  category: uncertain_requires_review
+  action: hold
+  rationale: Stale value or genuine flat load (weekend, seasonal shutdown, limited resolution); cause unknown.
+rules:
+  - type: per_channel_condition
+    name: negative_meter_reading
+    channels: ["@all"]
+    expr: "x < 0"
+    category: uncertain_requires_review
+    action: hold
+    rationale: Negative hourly reading is unexpected for a consumption meter; sign convention unverified.
+statistical:
+  channels: ["@all"]
+  global_outlier: {k: 8}
+  isolated_spike: {k: 10}
+  local_outlier: {window: 49, k: 12}  # prior pilot parameters
+  level_shift: {window: 336, k: 6}
+  variance_change: {window: 336, ratio: 4}
+  low_variability: {window: 24, fraction: 0.05}
+calibration:
+  # frozen per meter, fitted on the first half (chronological) of that meter's own raw series; the same
+  # partition as the pilot. Every meter-type table is a reference_candidate job for its own meters.
+  partition: {type: chronological_fraction, fraction: 0.5}
+events: {enabled: false}           # the event registry holds no BDG2 events
+segments:
+  min_points: 24
+  multivariate_sets: {}
+# ---------------------------------------------------------------- per-type overrides
+type_overrides:
+  electricity:
+    extra_rules:
+      - type: per_channel_condition
+        name: zero_electricity_reading
+        channels: ["@all"]
+        expr: "x == 0"
+        category: uncertain_requires_review
+        action: hold
+        rationale: Zero may be missingness, shutdown or inactivity (context); the publisher-cleaned table masks
+          zeros (annotation, not ground truth).
+  solar:
+    # Zero generation runs are expected behaviour of a PV meter during darkness; a long exact constant run is
+    # still surfaced, but for review only (not held), and no zero rule applies.
+    constant_run: {action: review}
+  # Thermal, gas, water and irrigation meters: zeros can be legitimate (seasonal shutdown, no demand), so no
+  # point-wise zero rule. Zero runs >= 12 h are still caught by the exact-constant rule (hold, review).
+# ---------------------------------------------------------------- weather (site level, separate job)
+weather:
+  variables: [airTemperature, cloudCoverage, dewTemperature, precipDepth1HR, precipDepth6HR, seaLvlPressure,
+              windDirection, windSpeed]
+  constant_run_min_points: 24      # exact repeats >= 24 h, review only (no physical limits applied)
+# ---------------------------------------------------------------- injection suitability (separate analysis)
+suitability:
+  # Prior pilot eligibility thresholds (defined for electricity). Applied to every meter type, with the type
+  # recorded; zero share is not used for solar (night zeros) and is reported but not gating for seasonal types.
+  min_observed_fraction: 0.995
+  max_zero_fraction: 0.001
+  max_longest_repeat_h: 25          # strictly less than
+  min_unique_values: 100
+  require_metadata_join: true
+  zero_fraction_gating_types: [electricity]
