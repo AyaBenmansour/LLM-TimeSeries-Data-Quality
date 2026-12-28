@@ -1,0 +1,3821 @@
+{
+  "format": "tar.zst split into sequential binary parts; smaller transfer chunks",
+  "chunk_bytes": 8388608,
+  "datasets": [
+    {
+      "name": "batch_distillation_plant",
+      "source_bytes": 79420497,
+      "compressed_bytes": 76470756,
+      "sha256": "8821fbeece84df3a491eeb42907b7ae1c62cff3eda67a86eca9c3b5208b141d9",
+      "parts": [
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk000",
+          "bytes": 8388608,
+          "sha256": "91f3c4f7af38789155cc4fdb1c1e48530aebf6d070e078f19468840bc06d133c"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk001",
+          "bytes": 8388608,
+          "sha256": "f1861f52fb5e6ea0581a8d64980690ed657e7da3c9f05fd86fdd1471f19b6072"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk002",
+          "bytes": 8388608,
+          "sha256": "8539c88b64a3f5cc0b2b0940418d329962d930fb5a79e8b93d98881e54c781ee"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk003",
+          "bytes": 8388608,
+          "sha256": "40aee1c0fd9882362c79f80d3fe1d6e5781e830157040a7041aaeef2d2139e89"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk004",
+          "bytes": 8388608,
+          "sha256": "0c5fd8875422a73d722ce17e524b63b57ecdccc0f6d765fd5676f463d100bd2e"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk005",
+          "bytes": 8388608,
+          "sha256": "3e4d76fba82bc3b778045f1d9af6c0f229d688e06f63a699b2e61ad0d3d8616a"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk006",
+          "bytes": 8388608,
+          "sha256": "03e2a76071fce511ed53179624e37663ac16b5591a0aa435352954f8ae78017e"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk007",
+          "bytes": 8388608,
+          "sha256": "decb7e52078b71c90ff717531ae23f93cb2b7092ab935afda50d1840180f054f"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk008",
+          "bytes": 8388608,
+          "sha256": "cd9f5bcfdb6916fa8ca1955f6b96d501b28cc4df9d2964c067d284aa1fddfedf"
+        },
+        {
+          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk009",
+          "bytes": 973284,
+          "sha256": "ea726fa273cf14722cfc79934ff93bc8ac7b4f5bbec7859c11e5fc423623445e"
+        }
+      ],
+      "files": {
+        "phase1_datasets/batch_distillation_plant/data/00_Batch_Distillation_Plant_M-202210_Timeseries_Label_Anomaly_Metadata.zip": {
+          "bytes": 1726509,
+          "sha256": "2fc22d8d5aba3600d13b13029c73e9142c42e8cbf36b45a4cfcbf85205bdd1cb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/batch_distillation_plant/data/01_Batch_Distillation_Plant_M-202210_Timeseries_Sensors.zip": {
+          "bytes": 36470058,
+          "sha256": "1f53b67401458735f4e12c51e84415a52a04104e150e4cc9d560ab9d39545d01",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/batch_distillation_plant/data/02_Batch_Distillation_Plant_M-202210_Timeseries_Actuators.zip": {
+          "bytes": 8777587,
+          "sha256": "31d0e4147960b74113e06d5856d381334b7282c50729ba6e55916df516bef27a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/batch_distillation_plant/data/03_Batch_Distillation_Plant_M-202210_Timeseries_Sensor_Uncertainties.zip": {
+          "bytes": 31912981,
+          "sha256": "10052b724868c247dabab6a9b9de9e834742f7b87ee361c1c2b963a4316579f4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/batch_distillation_plant/data/06_Batch_Distillation_Plant_M-202210_Tabular_Plant_Information.zip": {
+          "bytes": 392921,
+          "sha256": "c5fc9e7c6eb1d61aa0b568999ba3b886a1fe794ca7b20b6e312e0ae851ce5020",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/batch_distillation_plant/data/07_Batch_Distillation_Plant_M-202210_Tabular_Operation_Logs.zip": {
+          "bytes": 140441,
+          "sha256": "c3059f961ce798f9938f7bd4fba2c3427a86f6b434774f54f22011d91bceffcf",
+          "matches_prior_audit": true
+        }
+      }
+    },
+    {
+      "name": "eye2sky",
+      "source_bytes": 38522149,
+      "compressed_bytes": 37335621,
+      "sha256": "f1d00ad3a171dc079d8689442cac970a9f9e34eb2f4c359eb76ab76aef4cc5ea",
+      "parts": [
+        {
+          "path": "archives/eye2sky.tar.zst.part000.chunk000",
+          "bytes": 8388608,
+          "sha256": "ee1300a4991e6aa660cf163ccc510c449167798e8f51a1126dddf6c17ba36530"
+        },
+        {
+          "path": "archives/eye2sky.tar.zst.part000.chunk001",
+          "bytes": 8388608,
+          "sha256": "abf2e71ed3bbdbbdc7e50e490883774396b759fe3be7228b28f0a2c93c8a2f31"
+        },
+        {
+          "path": "archives/eye2sky.tar.zst.part000.chunk002",
+          "bytes": 8388608,
+          "sha256": "3cccddf15db91fd96605f20c2a255e690e7fe8061f4aa14481a69b82a3097a30"
+        },
+        {
+          "path": "archives/eye2sky.tar.zst.part000.chunk003",
+          "bytes": 8388608,
+          "sha256": "1347d99bfc2d11dbc94185315e595380e3b11ce7175bcb1d3013f4bef06d46e7"
+        },
+        {
+          "path": "archives/eye2sky.tar.zst.part000.chunk004",
+          "bytes": 3781189,
+          "sha256": "a562a5bf7804b86881ebabca781fa55707f3a812d099de1d9009ef39ef0777b2"
+        }
+      ],
+      "files": {
+        "phase1_datasets/eye2sky/data/OLUOL.zip": {
+          "bytes": 38522149,
+          "sha256": "03045d7c749d2f69450a3eb02a630e1d555d474102041717024034d32ce551fd",
+          "matches_prior_audit": true
+        }
+      }
+    },
+    {
+      "name": "intel",
+      "source_bytes": 208552760,
+      "compressed_bytes": 25425872,
+      "sha256": "5091c0e3eb6320c4d1dba8a6c4b827f9e1f3b75a9dcba13eb8762fa52a58c408",
+      "parts": [
+        {
+          "path": "archives/intel.tar.zst.part000.chunk000",
+          "bytes": 8388608,
+          "sha256": "c38a72a231e3d2fba6dd3168f1bbebb6a24ed9c96a53731a85694062c58dbf39"
+        },
+        {
+          "path": "archives/intel.tar.zst.part000.chunk001",
+          "bytes": 8388608,
+          "sha256": "042b053407950e1ae77ebcad1eab09aebdaf5b491c3a7bcf87ed4e960ca10f8d"
+        },
+        {
+          "path": "archives/intel.tar.zst.part000.chunk002",
+          "bytes": 8388608,
+          "sha256": "d8d19cc3cb99f981cedf89d51d20fa0898a4bb62d252c397674ce5ef4ce5492a"
+        },
+        {
+          "path": "archives/intel.tar.zst.part000.chunk003",
+          "bytes": 260048,
+          "sha256": "73ac526a3e2b72e5bcfa432bf8b9074376535ebed12060abce5dce90c05fa83b"
+        }
+      ],
+      "files": {
+        "phase1_datasets/intel/data/interpolated/clean/Node01_interpolated.txt": {
+          "bytes": 806731,
+          "sha256": "3749cc8b0cf4a8ec769f7bc8f216193eb7110f467272b30ae6e26cc64567592d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node04_interpolated.txt": {
+          "bytes": 810520,
+          "sha256": "13511d5709c5c5bc06753a92d95177b5235235c1b36a6d1d4d04d9c9bde999ba",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node06_interpolated.txt": {
+          "bytes": 819828,
+          "sha256": "06d8fdcf953c2c99df85bb1337983b5aa59b71a1dcc88e2d741df97991f19d2e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node19_interpolated.txt": {
+          "bytes": 830456,
+          "sha256": "bf0f9ee01ebd878cdb5fec42cf8ca2e1f52e60624640548c93ed137877c037b3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node22_interpolated.txt": {
+          "bytes": 825494,
+          "sha256": "b25fbb33de7c3745f8cd761734883ef9993fa34b7a351705051b0616bfb2dd4e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node23_interpolated.txt": {
+          "bytes": 832031,
+          "sha256": "aa109368cfa3dc1baa4f2ad759b4fdcf1574a02cfbbc010c3acd4310181e3843",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node29_interpolated.txt": {
+          "bytes": 835969,
+          "sha256": "060053364a77dbf40876d8a516b5814c71dfaf619f56bde96ba281b56d468a6e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node33_interpolated.txt": {
+          "bytes": 835823,
+          "sha256": "36a3bf4586349bc22aae560ebd82428120286734ae4d2aba89c2c05c248ae796",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node34_interpolated.txt": {
+          "bytes": 833693,
+          "sha256": "855758b34e3c433da56f61063246e8ede689b96d023ba683c5f566e6e3be002a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/clean/Node45_interpolated.txt": {
+          "bytes": 829010,
+          "sha256": "9e7bdb9f2af43322f8f6fdf5b9ac379e6deae4de4dd55d9518d4563e7b4f1826",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=19_sensortype=light_faulttype=bias.txt": {
+          "bytes": 834489,
+          "sha256": "837e65217fc537746a8d196ca6eaa7fdc7445339f347ed27269ddabc852d1362",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=19_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 830599,
+          "sha256": "0b357b5460a12ea31c7135e9fc580b36f95458d17f1e807727b3d975dfffdac2",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=1_sensortype=light_faulttype=bias.txt": {
+          "bytes": 814032,
+          "sha256": "9ec7a7f496210e9f2eb63fea999bea2e933ee6053efd6dcac9842f8c542561b0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=1_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 803986,
+          "sha256": "f0b77247578a5e840a0d701ce45fea1564ea5d8d30ad4797031a55dffbbdd59d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=22_sensortype=light_faulttype=bias.txt": {
+          "bytes": 843697,
+          "sha256": "848fe2997c02bf27dbfcf1a859fa77f0947cd4a5b417761b3fecf3aa7ea709c5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=22_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 816190,
+          "sha256": "b5cd7d385dbd8c45da4f57adad0c71a798dd18fc9bf595640d88ae1b6c38ea41",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=23_sensortype=light_faulttype=bias.txt": {
+          "bytes": 843939,
+          "sha256": "f0012432208082f50ec98d6eeca008582a358972c6d8ac9e0de5b06b25d07ac4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=23_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 826181,
+          "sha256": "a1043a91adf3fbc318ccfcea0e4fba8f2c2a3a6440fb7bc7a982162c8c09116a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=29_sensortype=light_faulttype=bias.txt": {
+          "bytes": 839988,
+          "sha256": "a6f0393849f06d5bd946a431d959244ea209cf53c8e763bd96cb292d67746be3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=29_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 836383,
+          "sha256": "91eb77f4e0703e8db0c956cffccd5a810405a93c39c99349c1126a86f82afd27",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=33_sensortype=light_faulttype=bias.txt": {
+          "bytes": 833357,
+          "sha256": "1ebd6e12785f0810f0e87eabcdad15eec8c6a389eeaa69dc8003f62259f090af",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=33_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 842320,
+          "sha256": "573391bfc5675ed26300609a59ad047273246385539cddb9c3597adefee90985",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=34_sensortype=light_faulttype=bias.txt": {
+          "bytes": 835916,
+          "sha256": "3270724bf2d47e45af5eca8bef1c1b1ca40b51183aebfb4ff00d0a072c0e83d8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=34_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 836396,
+          "sha256": "3c86eb16167722e5b8a00bef013ba60d6367d00ea33f2ed0d6676ecf88ec022f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=45_sensortype=light_faulttype=bias.txt": {
+          "bytes": 843735,
+          "sha256": "c1a35ef0a18bfee66f121c13dde62c7f23a84d423cbf7c2b35ef622718257a3f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=45_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 821059,
+          "sha256": "e0ba503c141f904cd94d1c0d55925ce8ec4d6e5fb7aac9975998d6217cac03c3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=4_sensortype=light_faulttype=bias.txt": {
+          "bytes": 816484,
+          "sha256": "aacfc42e6f74a943009c7f8cb22e39764510ce64fa1f2d490afb5088c098a04f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=4_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 811017,
+          "sha256": "baae81fdba6c1914d7cb8c0e43ebd21380a7018b430a7edb43d2447f22cc35c4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=6_sensortype=light_faulttype=bias.txt": {
+          "bytes": 820503,
+          "sha256": "688dd01a42076c472e0034025081e1fb98cb62367a5a551e44f2685a5b973453",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_bias/mote=6_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 822680,
+          "sha256": "3c452f13089cab3f0473ea3f78cfe4e7a1b064fb35997b222c14cea5cb99dbae",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=19_sensortype=light_faulttype=drift.txt": {
+          "bytes": 835195,
+          "sha256": "339d1e356d7d45468f42daf5318ff40340e412f4cfa8f0d251768f0093929495",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=19_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 831188,
+          "sha256": "dc0bcf01bd44a71d7357ee13b3f992ad6581275527132433e82a7547e33906dc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=1_sensortype=light_faulttype=drift.txt": {
+          "bytes": 816201,
+          "sha256": "2c5d68a7ce902772cdcaf784ccf6c338c539b11b586b73461050a273ec61b84a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=1_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 804369,
+          "sha256": "ccacfd7f3d2bebb2dfac59b4c848a5cf97f3bc7eaa34534a00e46e68d6a41e74",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=22_sensortype=light_faulttype=drift.txt": {
+          "bytes": 843964,
+          "sha256": "73b945eb00d687cc988c3235039b21adb6809b1561a6188cd2986b7f9083fcb2",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=22_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 816531,
+          "sha256": "652bf0bff59d2ebe46e28667d733ec2171f98759dc4202624187677947d52a72",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=23_sensortype=light_faulttype=drift.txt": {
+          "bytes": 844840,
+          "sha256": "3130e991c1d99c4989ea5f46371709675ac02a379d85f58e97617db530337510",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=23_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 826964,
+          "sha256": "5eab55de56e2c326ccd4fad9d228e2683fa2b37d13cdfe47658fbf26bcc3447f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=29_sensortype=light_faulttype=drift.txt": {
+          "bytes": 840656,
+          "sha256": "d65e6de101b14ba3b84bdaa96930889adce0b301917be1769b6b9c983524ae4b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=29_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 836853,
+          "sha256": "6efb9420bc7cdca712c0fef834abd83566a6931daf53c80d91ea8e322c074ca4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=33_sensortype=light_faulttype=drift.txt": {
+          "bytes": 833627,
+          "sha256": "76046cd09fcce4bb7d1b372113f623dc6542efb6de904e9cba7ce64fe4cd27ae",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=33_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 842688,
+          "sha256": "e8ff429b228a4184d1371e2a21c83bea87e74bb2046bc4d88895a35956e55899",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=34_sensortype=light_faulttype=drift.txt": {
+          "bytes": 837462,
+          "sha256": "11a2df4302d7c637226a4a40cf5b09cf8e1d619efee4275254ff0aa6680b9191",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=34_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 836515,
+          "sha256": "7bbd715f43719ee08a059de676e5200a8003ba95b3d22e7d3fe6a012ff452e8d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=45_sensortype=light_faulttype=drift.txt": {
+          "bytes": 844179,
+          "sha256": "85f6d93cccfb97927f0fec5422efa7666119b403ab9359cf4fc6504358eceac1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=45_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 821770,
+          "sha256": "fde2a19ee3c14316d9223968849b8c03c9a54c93c83a2cce8b5966aa177ba0bf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=4_sensortype=light_faulttype=drift.txt": {
+          "bytes": 817912,
+          "sha256": "cce78947a73fd88c3882061c7b42c2b3300b380d5ad1ded3acd307a9b2700f78",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=4_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 811977,
+          "sha256": "ab8a3554813301fdece6cf7063c2280ce0a0e8d68c78a8816e2e06ed2c51647a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=6_sensortype=light_faulttype=drift.txt": {
+          "bytes": 821045,
+          "sha256": "22d60d2f8adb8bd429e2863f4cd67b58f8d9ef8c8977ba413de1958b0e01b246",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_drift/mote=6_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 823304,
+          "sha256": "c4f5016e38f04c70216cf4a7c09e2cab92e617c173b9aa1e1a57a2aa645090e1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=19_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 833550,
+          "sha256": "558c440a3db4ec4d875fee35af7504db7a2c663f53b9b490473465d591176f62",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=19_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 830597,
+          "sha256": "3417319838498ae06a18bf257b160097355b0268bae5bd3539aaf53ba837f436",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=1_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 813964,
+          "sha256": "582b4acc016eea05592496d8b48b4d38a271ded42a7f1e29f7a081870b03af2e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=1_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 803983,
+          "sha256": "0565db366ae6dff2d0857bbc8e88489179684891c32b09f1ee07357e14ad5c11",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=22_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 843679,
+          "sha256": "7c186538e7474595a1e9d9318e34f15bc6be61bc7af590d3bc8dc56b6dccc2e8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=22_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 816177,
+          "sha256": "b7bc38a110b0d2aa1c9a84a6e6854fc944e3efe962e0fbad30520f1a273d485e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=23_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 844341,
+          "sha256": "732b5be37dce465688d4125205e86234bebf84b48039afb0ca5a1f5b1aa887ae",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=23_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 826180,
+          "sha256": "388aa896a0f0a0a4618b64e22da3bf0ab906b490afd5cba7f13b7354cd00255a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=29_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 839751,
+          "sha256": "db6ffbe9ffd639fc079986efe54700e69d3e3a8846a484f4554b48e8690c185c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=29_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 836372,
+          "sha256": "97a037afd9fab3f271ee7f929a08b203a9499be5b25b7129584c5f53456b6cf6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=33_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 833021,
+          "sha256": "f0e88349e3ab4ecb4351855507d631c245167a6ce3777e750c704b9e3519cbc5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=33_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 842317,
+          "sha256": "829e61803a7fc8380f31c75f3e24303176799975f8b7058cdbb6668611063175",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=34_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 836505,
+          "sha256": "d5cde4786c461c0cf8b1134665c2ef579f02c36ed05855ea4d0275d3ed4c366f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=34_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 836370,
+          "sha256": "cf6d5daf28bbd0b4cb6c8fd302898e1f345c0ace5cd75f5c44ef56536af80c0c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=45_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 843012,
+          "sha256": "699f42196936bf12d1678358f29341087c2f64e296c1114b47a471c5f3f80ecb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=45_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 821010,
+          "sha256": "34ef2c47ac3e3f473c0955ea61e54b21b77dc61acc2de9c64e575eb669c026e4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=4_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 816574,
+          "sha256": "e08c2fc467b0c62fd9cc0bdedc297bd7008de9d267a0a71c2b85c1d5dbbb177a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=4_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 811012,
+          "sha256": "96baa249ce23d012cda71bea0c3e9a97254fddff2f11d0f2e4b689f00b27e46d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=6_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 820837,
+          "sha256": "3dd4b990d86f0eb99de5211e63d211302fd8e41a5ff986b38c7b42f85abfe8d9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_malfunction/mote=6_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 822679,
+          "sha256": "17cb45077c687ee3a4e9d10fd86b04b05fac085505423a9ccc05964c08036e62",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=19_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 834034,
+          "sha256": "91e75c7851b92fd389808e535251f95e9a320b84cd19afb5d82127337d8f93c8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=19_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 830534,
+          "sha256": "dcf660fa3d04d797989a8fa82a7d734c731e148788089a9b71faceabe5f797fa",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=1_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 814829,
+          "sha256": "4e9be907abbe3cf84bd3d48d663599eac1369017f2ac4068b12dd99766fdaf8b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=1_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 803904,
+          "sha256": "99dcb0001a5f3da296031dd865705e12929e442616939dbea444d800945487bd",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=22_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 843290,
+          "sha256": "c6492aab9cc6beda7afb6a76478dc2c53f27b7cdc534e54224209c29626ede8f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=22_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 816533,
+          "sha256": "24f7c0f66c9db26d67f901f9378306a904dd641cac5a3effc36e45a39ca28891",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=23_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 844085,
+          "sha256": "1f111f290d710b15e9cfde22816ab7fc278c060d4dc471318be277c54b50e260",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=23_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 826032,
+          "sha256": "6413019531ad6354cf961ad5e63ed6abbb93a0e801a2e2154257941399f36361",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=29_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 839894,
+          "sha256": "fd73fe0721c2979658453c148a7e99015c31fec61850f0b98cf30ae4b0d5bd64",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=29_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 836413,
+          "sha256": "8daf9e94ac1e177330c7f42eb7e620bbb02e64f58992283b9452ec65666299bd",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=33_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 832906,
+          "sha256": "3657d06021c43d74a3f460e3dd685c3fb1fa0945528c635566c82e2bfa969ce1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=33_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 842259,
+          "sha256": "8131fb5ba82d2aabb054c312526bf66b0b30e294ef01e535d37870d120ff3851",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=34_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 836337,
+          "sha256": "fcebc09d236679eb50f72ee5ac381ba19edea6d092a9598fc485951e96617df6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=34_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 836363,
+          "sha256": "510f02be15a5caf584d2de2bbbd7b868fbadac939869dccb08f29aa6124fa689",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=45_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 844144,
+          "sha256": "de62fc527a9d58c54af25be9a857f149a1508782a3f7b76be2d417311d66a58b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=45_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 820807,
+          "sha256": "c152d2604cafca09122e2fb878b78f38a95bc3afe5a9f862fd29b2ff1e9829a1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=4_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 816733,
+          "sha256": "396d7712b7fe86ba20cc4dd711a4bb59fcb9d01d670928e5d8ed925055ad4687",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=4_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 811286,
+          "sha256": "97374e954565a2af57938b4b011d7e18b561e9390d3b193c2457ac6f680b3df5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=6_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 821307,
+          "sha256": "f4873f7dd0b2bb72b8a54ae0585f8463a92f82e59989310d4aae1db9cd66f7cf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_mixed/mote=6_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 823025,
+          "sha256": "2f9e373fd6a055a042b058564fe0995718da4db00ea23598a823247ffc43ec70",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=19_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 839230,
+          "sha256": "bd0e6c4a80579c81969c35642845d00f90a6c667cf5720ff06db2898b1e59b3b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=19_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 836984,
+          "sha256": "bf03d70cf1d1f45befce264ddaa724d7c7ebf4cbd56a57b63a4bb14c2f7b78c1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=1_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 819708,
+          "sha256": "1f2091879b6ad2de2ee934deaa47ff70388e9a9f493f9c3136dd820978f9389f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=1_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 810370,
+          "sha256": "0e0d435d3a7d6c299ab8769086f3bcc496dd33262a42eb0c3b7b469312e0eaae",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=22_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 847879,
+          "sha256": "1205a9d7583b99e40e86e3b3a694e69914885c757ea98a22db92b5f7c491a11e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=22_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 822593,
+          "sha256": "d0fc33f077b79e05f2c9976c372c014f6a341176f46e00af43477be99596e19a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=23_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 848864,
+          "sha256": "3688053fabe1151a3344f41293126b51f8d00f719eea1d1b63e5d9fd5c0ec7e3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=23_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 832559,
+          "sha256": "db1116ca8677d848e73987b5c78cdff76c92b43c6b3cb1f7ad600a4b6e4ad00b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=29_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 843997,
+          "sha256": "76dea62f75432dbe34b61aad578a34e3bd5cdfb4ec19a47e67e829876108df9d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=29_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 842783,
+          "sha256": "d5aa98ef09a42a8e6dd7236a28b0a078377ff6aa0186bf387f573bba2b746d83",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=33_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 837069,
+          "sha256": "b0fe72ddf5f87a7601bae8fceb2c9527e350409167ea5c2c9f7a13b002f21b3b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=33_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 848702,
+          "sha256": "e3908377a4608636d6bcdacef15bec2ef5cb14fcbe28ca52546f9f0e514e0e71",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=34_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 841451,
+          "sha256": "7a5cea811d6141a80dc6329a92da2cb538da9364a6a06326c3cf759bea3fa26d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=34_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 842770,
+          "sha256": "6ff88eb0bab9f1376cfaf3f7c2779ce00969f5e13534b4535f6258c39c2ef2e8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=45_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 848931,
+          "sha256": "1e8a72d9bf22ac8d68afd1d4a7c856bdd7677cc97a94e7d4c200be6b94b4e997",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=45_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 827436,
+          "sha256": "2412262b572fdf51a706ee2a3f3bf56868837ae8750e6dc6458a71baa38f0af8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=4_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 820985,
+          "sha256": "347e100756f29413068c6ad2d37e419cf8b7ab184957cba5b6a4854ca1932cde",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=4_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 817405,
+          "sha256": "a7304cff5cceead47a95d5f80a1b902d9086d67c31b0fda64ca01b704c35fb0f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=6_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 825271,
+          "sha256": "b81e5e1e62191f463883626259a6b3d4c38e25b1928be2df1f9dde9b28290257",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_polydrift/mote=6_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 829060,
+          "sha256": "d0ca2f4d0af9c294ca51678a5cd2624fbec82d75db88b6b1fbf6e3ff063cbefe",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=19_sensortype=light_faulttype=random.txt": {
+          "bytes": 833935,
+          "sha256": "71a7c5283f23b371d7d00d8969cfceeb7cfe19765056f13e2083c71b3555be86",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=19_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 830599,
+          "sha256": "ad8d1c8dddc64c0df150caedc552d6c01956607d9d07557181d5fdbf98964ac7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=1_sensortype=light_faulttype=random.txt": {
+          "bytes": 814495,
+          "sha256": "597ce8ef331259987a90bff79e14880090fa91e658b8f5c1ce71f8deba78dd87",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=1_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 803986,
+          "sha256": "1bad6f793af0b77f42f253f6e3f9c864a879168d8160be04349504a7d94e15b3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=22_sensortype=light_faulttype=random.txt": {
+          "bytes": 842730,
+          "sha256": "5aad5107a10ecbf8157c193eef2eebe9877cbbf979c2ad8e67b6b151533b73c7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=22_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 816323,
+          "sha256": "828fc84aa56a35a7ad73b504064fb411ee8967815eed0316e00b2e7d8a8ede1a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=23_sensortype=light_faulttype=random.txt": {
+          "bytes": 844268,
+          "sha256": "176fd5c31a87ab9450e60f727702164d66bfd182d11eaf4f312f3a4bf171399e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=23_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 826301,
+          "sha256": "8be432075f504f8870513af295faa7aa3e28a0d4d2b3f251b60779bc3dcebccf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=29_sensortype=light_faulttype=random.txt": {
+          "bytes": 839690,
+          "sha256": "895ead910df09d33008de606706ef4ac7759d06c9fb9d546d725b0b0b14cbd0f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=29_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 836409,
+          "sha256": "f708a90f3fefd09c4f210d708b916de70486f432a3dd9f9d9abc61ec2e95de59",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=33_sensortype=light_faulttype=random.txt": {
+          "bytes": 832879,
+          "sha256": "42a6686dc8337a270d4aa28b3507559aa72cacb1c627a82700b9d952474a5b7f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=33_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 842320,
+          "sha256": "499826114b47913dc9242acfbc21c6a2ddf69bb9e53bf4d5b4b496124eb161d1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=34_sensortype=light_faulttype=random.txt": {
+          "bytes": 835997,
+          "sha256": "cfde44f4a52efd160ef2d95dac134f1d4c58b1bd2be359888817d81d6d9a3805",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=34_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 836424,
+          "sha256": "ac2170c980b1d79c328825eabb8fca29fae0874181c8ec2ad045567225c1c9e6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=45_sensortype=light_faulttype=random.txt": {
+          "bytes": 842721,
+          "sha256": "3004c515e0b6a8aad45eb4717d0a4e26c28d43e0236ae9e91fd460cb8c1a4c91",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=45_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 821068,
+          "sha256": "8106e9b35a87227ba1d21dc7a97abaa4c5703b20ba19a6af5752aa794f4ba342",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=4_sensortype=light_faulttype=random.txt": {
+          "bytes": 816659,
+          "sha256": "7b66ca142fb7a13ac5d399d69781196e7d86d11940e0eb6aec3adda27f0a57f8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=4_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 811017,
+          "sha256": "cedcea4440d02cf97e578f581431507f5179310a3f4e97f63ba62477d603e2b9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=6_sensortype=light_faulttype=random.txt": {
+          "bytes": 820396,
+          "sha256": "f9ac3d732571c8be7d8a481c1eec989300f7ae68d969b28074057615c0bb096c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/interpolated/injected_random/mote=6_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 822680,
+          "sha256": "2a4c9c3ddc86dac28ac59856120c6f163cc726c8d00c16c69b25f80220713ab9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node01_clean.txt": {
+          "bytes": 523972,
+          "sha256": "0ca7c862179312b4cb413ece7278c00409051b7518dd54a56b458eed10bcfe86",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node04_clean.txt": {
+          "bytes": 463815,
+          "sha256": "7ab7e2e111606a061ba33fc32763fce47a250f7bbb0545fdfa9cf0e99b6e02c7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node06_clean.txt": {
+          "bytes": 383258,
+          "sha256": "ff8dc51adfa812c39035544639c590961c0f3a4fc57456517028cc85064da25c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node19_clean.txt": {
+          "bytes": 457325,
+          "sha256": "84947ee90f8240c26dc2a71a056503f168ff7fb819a215fc0cc6944c84a59541",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node22_clean.txt": {
+          "bytes": 732750,
+          "sha256": "1b90eabf0a96e19f48d39e1093e215c6f2a284755c8cf08a8f076eb2e1109ead",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node23_clean.txt": {
+          "bytes": 640694,
+          "sha256": "9618e972bcf6b0209fd0271ba94ebf53a68c78c64f3f2f7534cdb6288d00e80e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node29_clean.txt": {
+          "bytes": 458033,
+          "sha256": "313d70fba19293592415572fa3a181d0dde3e073b245486b2e46814b9ceb442d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node33_clean.txt": {
+          "bytes": 288878,
+          "sha256": "f406c15169ea9ec85a62513474eff16a0621faa11e2b2bb45d5a873c8a440c14",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node34_clean.txt": {
+          "bytes": 395552,
+          "sha256": "c799305ecd0edf245782c6dbfdcb779a3460feaade25ce240eb3d2e1f7e007bc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/clean/Node45_clean.txt": {
+          "bytes": 697911,
+          "sha256": "f951ef9acdf8455df9437f81a4ea786ec72b30e3bfa517900a540618d1569732",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=19_sensortype=light_faulttype=bias.txt": {
+          "bytes": 480307,
+          "sha256": "d95ba76bd5777e8d4dbd62a17b01f1133f7eef4fa787a2fe27dd0feb23c372bc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=19_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 480993,
+          "sha256": "c2e6ca89afbf42c33e6a659cff26772645180408d2da76097a8c8734df329a00",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=1_sensortype=light_faulttype=bias.txt": {
+          "bytes": 537213,
+          "sha256": "b58b793c1a1a3674be2e84ce4119b2fa8ec95f63b6d2d48e2602e0c4d536457c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=1_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 538601,
+          "sha256": "a48de9cf88ef6b774fc093f58dc85a52d2509c4667d9fb7ac38d159fecf930a5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=22_sensortype=light_faulttype=bias.txt": {
+          "bytes": 768470,
+          "sha256": "95c4df91f149fcd078d8ef30360904c2942816212eb01902df9dce769c37be7e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=22_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 769509,
+          "sha256": "59c52a937b91a432b63c4ca2876c325dd22b4e1f9c65853e4c3edb8f4085b788",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=23_sensortype=light_faulttype=bias.txt": {
+          "bytes": 671136,
+          "sha256": "e297c16af76abea677665fb5966aa42c159524ee97825eba316524cc6ac577c8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=23_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 673634,
+          "sha256": "472aa4cb249333499be41ef84b5affe4cc1d59e6025a59cff173a90d747f8b8a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=29_sensortype=light_faulttype=bias.txt": {
+          "bytes": 480467,
+          "sha256": "27492f6bc3cdc482f2d49881e8560cec1e6031a4736ddd67c1ab5e7a1dafb90d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=29_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 481274,
+          "sha256": "6b28e1c3df08f684f9d19058252f5e34265398cc82ca2db56d1c6ec6771f543d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=33_sensortype=light_faulttype=bias.txt": {
+          "bytes": 302943,
+          "sha256": "3672c519e8ab8dd3bbb67f01e8e4ddc351c7455720d91725e12e6e4b41501714",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=33_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 303000,
+          "sha256": "64fdaf3364b60de92282240b74022a54fc0db625cd4ed07a1e4695a5205fd523",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=34_sensortype=light_faulttype=bias.txt": {
+          "bytes": 412595,
+          "sha256": "2e16b4794f9aca2bacb61f389270497e05ac53138f4078dc1333e2467dcafdaf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=34_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 413578,
+          "sha256": "f54461c0180bb2a5128dbfae074d161adc6618ad3ba864dbf0f5b5002ce8ba54",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=45_sensortype=light_faulttype=bias.txt": {
+          "bytes": 731084,
+          "sha256": "49da7704b9d5d9bdb3726499f436b719668c4b9122024f3f6e30cbaacb3444ff",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=45_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 731685,
+          "sha256": "dad2f765055c8edc3c4e69ce81222f3e95a1bf6ef87af0918d3467dbf4e0bdc2",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=4_sensortype=light_faulttype=bias.txt": {
+          "bytes": 489060,
+          "sha256": "336b2f3f8f1edad4607ec7990d813a7858ca59a1250df0a769839c4dcc2b7b04",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=4_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 487967,
+          "sha256": "be0609b98e1239ae8f2107a000af4e3aaf206b9e6222ad7e4c03ba1353644677",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=6_sensortype=light_faulttype=bias.txt": {
+          "bytes": 401311,
+          "sha256": "696f7052e5986daa689c1c71a029d4190eb54e3bf7a52a4f6084e707a02cdad2",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_bias/mote=6_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 401582,
+          "sha256": "de621d188c3e1ea74671c000004e4feb45a07dbb0b1f082c7cd4ee82f9239c8f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=19_sensortype=light_faulttype=drift.txt": {
+          "bytes": 482072,
+          "sha256": "43a5fe79754372c0d68b58d31bfd5deb008de1f91be512538de4e46a1288eeb1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=19_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 482558,
+          "sha256": "ca7b56d08df59b69b3c9e03a513d2ae74e0c66c0d87b6178afca9e007b814fdc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=1_sensortype=light_faulttype=drift.txt": {
+          "bytes": 540025,
+          "sha256": "b27faf2905802005a875c7097386ab057b3eb8fb6cb1479f83296ee793be6f30",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=1_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 539553,
+          "sha256": "603a3b28d6b5389a037bfe595a2b4ad39e4003dc684f325575c49e8fa2c6fb66",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=22_sensortype=light_faulttype=drift.txt": {
+          "bytes": 774948,
+          "sha256": "7295a2dc8cc44a33a55d33a9d197dc68816fb29a48813e580f9bcf934e2fa626",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=22_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 771468,
+          "sha256": "b082f43ac469a038a379f8e028708c06b3a873a5f0bbc5e00905ed6ae6f01b23",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=23_sensortype=light_faulttype=drift.txt": {
+          "bytes": 675763,
+          "sha256": "fbdce44fa99d2d1ac98878eeffb2e8501814385a727418ec2cadfc0eac317fea",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=23_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 674352,
+          "sha256": "81674d709b49a4684cd0d6d6eb29e023b002902ae8c5c015e06aa644f839d75f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=29_sensortype=light_faulttype=drift.txt": {
+          "bytes": 483728,
+          "sha256": "26ddbec33eb74e0f22143a2c849c8171a3f37a4a00fa534b434d073526cded2e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=29_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 482497,
+          "sha256": "50ffae7eb26f6824635ef7cc48f2691b8909c0bbe5e546f3105cb062d06514ab",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=33_sensortype=light_faulttype=drift.txt": {
+          "bytes": 304041,
+          "sha256": "cf556b49b3f403911583009bbd75fe3a7d1eea9d99239cfbc3df2cff20120ee6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=33_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 303969,
+          "sha256": "a6ae2c681ee8b78721ddd54bf2131a222d5d3b9079c434126076ba3997612e81",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=34_sensortype=light_faulttype=drift.txt": {
+          "bytes": 413600,
+          "sha256": "1bfc732022566941330c7c1503d9f0e52f46ee33463a9b86d1d643984c696117",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=34_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 414379,
+          "sha256": "88d549958dd466fe09ecb1c8b6b4ecc56201c715f769002642928a12218567f5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=45_sensortype=light_faulttype=drift.txt": {
+          "bytes": 736147,
+          "sha256": "de18473fe83e4a69135e9c24013dcdc6761b0614e1cf57273637b3ca3e8b28aa",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=45_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 734154,
+          "sha256": "f7a672d80e0602f91bd5109ae3b8ca0dbaa630a51ad722dd3d1ba45b1cb6b13b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=4_sensortype=light_faulttype=drift.txt": {
+          "bytes": 488098,
+          "sha256": "49aaf30f48a5a08479b98df8e17097baf06c3c12c383dddf43bfa0b808c463ff",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=4_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 489317,
+          "sha256": "d5fccaa4a6c324772aadd483a41c2449ec2366ad785d458dd30480f8365dbc7b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=6_sensortype=light_faulttype=drift.txt": {
+          "bytes": 402717,
+          "sha256": "3020956c1bec30eb7add5e487703b37c78e2b20fe6f2b0c1668c1090b13eb142",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_drift/mote=6_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 402758,
+          "sha256": "2dabcf2969de4395a38622cbf99011b641c87d8bf58bb1718fa307e475cac55b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=19_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 482370,
+          "sha256": "51b9bfd5eb03f6d06c45e472270a043a76c6679c387857f1df8d52f490f7b3a1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=19_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 480735,
+          "sha256": "cfbdef9e81a6bc33072435a6bad1e19917fc925d2e2e540f4be06ae86f7fae3b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=1_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 541094,
+          "sha256": "769807a6b2ba9b4fc306533d08cd414cb6033c251613c0ea3224449a9ccf4ae6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=1_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 538308,
+          "sha256": "64341d6ea978cf7a7f957af8e3e148529dd1f0a986ee4f8a854fdc8e99d36910",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=22_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 773058,
+          "sha256": "98d5975780bc25be5d2576a6e3457e8307b9c2656a47d842357d3750d9f815ab",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=22_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 769049,
+          "sha256": "2cacff5b7b142c08466cd81d6943329e474b26fa3ac116656eac0c8c394d3f9c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=23_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 674457,
+          "sha256": "f3bd40a56f88bf4a244c3a6a0ee45da23ec0cd182af75b387d639f5472174509",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=23_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 673268,
+          "sha256": "24cd9f9b0683d88162c13e3eab5e7f08d2cac95c70b86193aa8aaed9c17e69c8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=29_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 482687,
+          "sha256": "3c95a5988c35488b58d124c233fac004b81d96da97dfc966e4e3138b5d76dfc1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=29_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 481417,
+          "sha256": "c395a1ba5228a672d7fb4dfebf865b1b8b48b40208aea5f7ff30f39609f454ed",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=33_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 304245,
+          "sha256": "0012c1a81dbb5111b6714181bbde1491f6dfe2fecf9997d07371aba044a39085",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=33_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 303155,
+          "sha256": "f7933d6db0777d4263bf62253f3927dc460b6fc33101a5a1d1e9f9c0c4f4273b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=34_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 415509,
+          "sha256": "7f2e32a4f22553a6e3489c9f8acd40f7fd0b8467d39d7b71f33b9016cce52712",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=34_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 413357,
+          "sha256": "b053604d16887c174f3f6f1864db54e117bd7f37acd482adb20a4b8471338a12",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=45_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 735168,
+          "sha256": "1c16aa558c1eca86f8f83db3c72588ad69ebcbd9a95c2b8ac8ad324d23b468f9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=45_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 731770,
+          "sha256": "9333235b797b1bff0e938503af7c72d76b159de561f814c068eb131f0be2b99c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=4_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 489504,
+          "sha256": "febc9c51d72226629e9852b7eca193a25ac2c3c660f30a3bd1eaf4db46b37e32",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=4_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 488219,
+          "sha256": "31cb76492889952fbfa520bce572c213a964bf1f52fc595f6bb199fe2dc82381",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=6_sensortype=light_faulttype=malfunction.txt": {
+          "bytes": 403170,
+          "sha256": "2762cea6adaca5d68c3fc605cda665953264c0ee9e0add1bb72cf32f3d4c6aa6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_malfunction/mote=6_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 401677,
+          "sha256": "4954ba32bf2b0be0f676b3415f364af912151b6acd3280f95de39bfd88faa60b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=19_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 482031,
+          "sha256": "081582a8f6584f9e2d29b379ccdf7a329c28fd4dcec90a6fb726b18c24ceaf17",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=19_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 481024,
+          "sha256": "a6973145ba21e9292b569032d0b29710405e63a7e5d15b81f48993032c5b803c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=1_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 551867,
+          "sha256": "305fac2e279bee551ce8258199b0c6e8d950c744485ffb6326aa6891315132a7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=1_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 538672,
+          "sha256": "cbd5cdd9597b94f23fd050a4329fad9be1dce2f47486dcd39297789066ead0a3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=22_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 769886,
+          "sha256": "ebe72bb9c15c85fc68f0236a95d2c948d95c1a406a8ea2fface4b58dea5b4653",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=22_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 769637,
+          "sha256": "d982175eaafc2236f4c0e0ba4eb12ef33ddd26589c16f5f0ebe4363039743bf3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=23_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 673769,
+          "sha256": "5c15efb6e2883658ca870f6682e06eb35999435fbc103dd97a76ba0e0d4ac885",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=23_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 673562,
+          "sha256": "7b00c445192294d968c80a59bc8bfac7d7e7c20d5603ccd761428490a122c194",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=29_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 481370,
+          "sha256": "c44958dd7e1030dfe41b03334a28afbdce0fd01950a9530cc742c76c398d1946",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=29_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 481995,
+          "sha256": "2416b566c4fc7632359fefcfa213075b58084580784f9cdd33b8b58356c87de8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=33_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 303543,
+          "sha256": "9622e2ff1844b0f8b5dc60d2f05f9f6bab4e68ce55399507bb4a4330cceadc14",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=33_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 302923,
+          "sha256": "670cf45969ee3b2d28247cfc8e9c0810588a4366eec3e16bed89cfc655ed89b5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=34_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 413833,
+          "sha256": "ebfa12bec4a116723bac8eeeb3a10d131d71fd6375fa2fabb56b580056adaf11",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=34_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 413430,
+          "sha256": "304024b4dceead29180529a4f5c3c3b097ceabe2860bab32f94f2316cb273f0c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=45_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 748617,
+          "sha256": "2e31bd2143d12b2571f901e5b9dfc37e78282d9dda7c42401099f91597230e0e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=45_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 732309,
+          "sha256": "8ee5595f06670cf8795b56d60716208863663df171d1187c9ec14bab12db689a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=4_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 490238,
+          "sha256": "e8de6a9b90e6ac7d126d93d709ac6ed2e19bb87419e40d151e55fc82e3e28817",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=4_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 487712,
+          "sha256": "034fe2debf15f90c2de357b27be5d4c429853d80b14942f26a3adf290db6d1a9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=6_sensortype=light_faulttype=mixed.txt": {
+          "bytes": 402196,
+          "sha256": "b8981ddb9ec50c39309a99ccce2be3b3230f0c7464d63197825017ce9f2aa905",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_mixed/mote=6_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 401935,
+          "sha256": "d18c20bf4ab0daf5f9c4110ca0093a32ca6d18e523d7d8e745942ebdfca7c5b9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=19_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 473431,
+          "sha256": "583d5efff89a3408769f3f8cab336d5d9b07ed956b077ec2785f4917a22dd7f8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=19_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 471688,
+          "sha256": "7f8d86c4d405ae1821f941473de9a514daeec36b086bc042a29df39c5ca587bc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=1_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 542381,
+          "sha256": "04b4c3c3208d7263c2f4dc1fa52dc1cd730febfd30c121465cb09da10319d4c6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=1_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 540944,
+          "sha256": "43f0b3afd6c922ab4b00657e43c12320958984403a41252530cd307e60bef7c9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=22_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 775076,
+          "sha256": "683f4fc6cec0812eb5b07211d64accd42001348a8a1b45d8d88d3139b25e38d7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=22_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 754810,
+          "sha256": "9687c0315f7fb225a078cf1cb20e3a8b83e46b74180c21e2a5159c78e904f6ac",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=23_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 678576,
+          "sha256": "8f683dca907ea04e74ec3977e4b81ac811c7cef93351d28f945f7eaefd064b25",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=23_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 676477,
+          "sha256": "ed1c94a3204d0b9f636d4b0b452fc1ec61678fab3058379fa01eed76d609afb7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=29_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 484487,
+          "sha256": "d85bf017edc9928823c119a675d66f4066e2fa894a7d91cdc2efc5ce6452a182",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=29_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 483484,
+          "sha256": "ff9123828e4a721e03d2d4471e2c826ef14f2aabaac23fdec67fbd43121d299b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=33_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 305227,
+          "sha256": "3f83107e894f2a16e05c5005ece124cca6b90bff101bb78011a265115ddf7400",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=33_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 304417,
+          "sha256": "3f6b28f3378b45d11db9e2e9f409d8684495069677ba2d36a0f4d271b2891d21",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=34_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 416133,
+          "sha256": "56e961cb0032e1f913a5815b97c6dc79c80dc438a74e29669d8bf7e68c8c0077",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=34_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 415413,
+          "sha256": "aba76e959ae5e30ebd8f0ba5770c2f5ca9008ac2d7a4e7074cecbc9b9f0182a9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=45_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 738395,
+          "sha256": "5ea1abfe7447f0179f8d5eec00e902eda4157b104cfaafc9aa7e276f14988fe6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=45_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 735234,
+          "sha256": "b15d3bfe08399b84389ad6c5bc3b6d5d371c73532fc0996c36d5c4b642ef76bb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=4_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 480678,
+          "sha256": "2c779e1541991e3ee48110f0092e7c537f16aaa5835cbf55feb2bbdbee5248c7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=4_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 478997,
+          "sha256": "729ec5e8945577f7ab7ad3dd56ac20ea1e76287e9d67970f54d74d15df2d40c4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=6_sensortype=light_faulttype=polydrift.txt": {
+          "bytes": 394722,
+          "sha256": "436212f6a13489f77da747afe50e31866b7529dc0f0060628d4150945f3f5a11",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_polydrift/mote=6_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 394072,
+          "sha256": "6e512afa06bc8b70e49d2f56faa276e33b42da2cb09f1e86e860340d47c26131",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=19_sensortype=light_faulttype=random.txt": {
+          "bytes": 480640,
+          "sha256": "ca37ac18f901e145e6b4c65754baa7c3f9adf1af0f9f90e25ec8da84ba6c284d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=19_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 480726,
+          "sha256": "26e1592732d674523aaf5b060dbe43694f7d4d5507416dcd077fae9cdb4ac020",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=1_sensortype=light_faulttype=random.txt": {
+          "bytes": 538279,
+          "sha256": "9c065644de8902d8398669a9c1d0385b8795e51c98124b15110115f0ba2b0deb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=1_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 538346,
+          "sha256": "53e1b3f20434eccb655a9f83a3c13967fdb7126456a9b681f0b9da6530e93d82",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=22_sensortype=light_faulttype=random.txt": {
+          "bytes": 769263,
+          "sha256": "c3c6d0edfe11d841ff623337e61b3d07cdd0ec00e2affdc9783a552087c89fbc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=22_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 769140,
+          "sha256": "b82c055e11b858e9d1bb4b47bcb726105d03042af5a146deb6670a6e9fe099ac",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=23_sensortype=light_faulttype=random.txt": {
+          "bytes": 673075,
+          "sha256": "67cc39b21ba9ac89e5f6d36550de6821b90ead660a505f23d0176b24ff104fba",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=23_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 673343,
+          "sha256": "9e5b197a02b163f1ad887c9bdca1bd389a65a069fe53793f285d43465738238c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=29_sensortype=light_faulttype=random.txt": {
+          "bytes": 481350,
+          "sha256": "3153151d46fdb41863c85d71a9e93a26e4b1a0d1bff6054f58234f4b441b4800",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=29_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 481452,
+          "sha256": "1565fde4c67ec44e6fc3bf005fdbdb3270a4778c097777a6f7c7fb4f7f96a3bd",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=33_sensortype=light_faulttype=random.txt": {
+          "bytes": 303050,
+          "sha256": "2bf7366c7849419661fd999e57012de0bcef4c12270e91402ee7d6ef077a9787",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=33_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 303163,
+          "sha256": "a776f91e682a722e617734ed0d25ff47bb85c782cbaef60131e44100b90ede48",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=34_sensortype=light_faulttype=random.txt": {
+          "bytes": 413421,
+          "sha256": "23ede1ba991e6650bd6ee6d04a45a5e2760856bce1bc6ac157c9947416889955",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=34_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 413378,
+          "sha256": "90e33555971b74e862125b8de48abfa4d6d1eccb4518ca1113d7a0beabb0e481",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=45_sensortype=light_faulttype=random.txt": {
+          "bytes": 731662,
+          "sha256": "ed41ddbfa0d89ab7e04b4bc032ae2f5330e9d1452566a6c654c7e5e4f7f051eb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=45_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 731818,
+          "sha256": "822e09da4e10753e4d2b5975581a0a738fb5a7351e78328b3bbc484702cd4a0b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=4_sensortype=light_faulttype=random.txt": {
+          "bytes": 488295,
+          "sha256": "6c31e614342997c8998be5b1b25e1160865b3a857c974bf43482bccede44b6ba",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=4_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 488248,
+          "sha256": "50892591eae1ec6538a0740124af7fc7cd717d6eed4cca8ecd4320e29c61e93e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=6_sensortype=light_faulttype=random.txt": {
+          "bytes": 401653,
+          "sha256": "4c3ac93974da649bb5d9e3729296e8a72bc768f2d4c6649e6bb656ac028e7766",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/not-interpolated/injected_random/mote=6_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 401690,
+          "sha256": "865f5e67b848064e5eb05caed814edc87af276ceffc5156cd50a41b74481880a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node01.txt": {
+          "bytes": 2816254,
+          "sha256": "5a80dcdc34a5d322f39ed55e0c5cd6c999bce59d0841bc233e9b407861b289d8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node04.txt": {
+          "bytes": 2873389,
+          "sha256": "85d9272c39a0ce2b89fbd20558d1e4d2d918f3ce7c0287041086bb927568d2e6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node06.txt": {
+          "bytes": 2338821,
+          "sha256": "b579c47617fd2da61ec88480c28a1844d195e67fa9bc4186a05ea33c87b3fca3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node19.txt": {
+          "bytes": 2627748,
+          "sha256": "275da0cced548bc48eb959710e9c1af6b68690e194e4082f9470403a3e72a2b6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node22.txt": {
+          "bytes": 3987711,
+          "sha256": "fccc7889dd42efbf416249d89cc50faf61d412f275a3f703f92ad224846e613b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node23.txt": {
+          "bytes": 4144153,
+          "sha256": "5f03c7082a401d3682184bd7fd3ce1e773d8b20d4b4d460e72906b88dfa35149",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node29.txt": {
+          "bytes": 4286012,
+          "sha256": "f2f1b3162489c6363addccc93b66c8d11c77a4d466759b53c18a66adc4cda147",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node33.txt": {
+          "bytes": 2374407,
+          "sha256": "778874463dcee66c0110943d0c6e690ef01132e969bfb621d3a58c31edd71dc6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node34.txt": {
+          "bytes": 3255099,
+          "sha256": "c63e8e95eab1951a93497d977d192988f10f5a6244fec7a8e1db66a04cfb7191",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/intel/data/raw/Node45.txt": {
+          "bytes": 3543689,
+          "sha256": "bded179a93deb2e6e4d241c1466bf4f7ea76cce6f834e1122cdfab03f740f5e8",
+          "matches_prior_audit": true
+        }
+      }
+    },
+    {
+      "name": "sensorscope",
+      "source_bytes": 93395172,
+      "compressed_bytes": 15402624,
+      "sha256": "420354d57a567649d0c930fec3b2fe8be85c75d542c069a272d24aba4f60f8be",
+      "parts": [
+        {
+          "path": "archives/sensorscope.tar.zst.part000.chunk000",
+          "bytes": 8388608,
+          "sha256": "36cf78af7860a2ac8a08a3d170eba1336b4931ca1b560212cab62d7eb8896916"
+        },
+        {
+          "path": "archives/sensorscope.tar.zst.part000.chunk001",
+          "bytes": 7014016,
+          "sha256": "64f390f4eed24acb438ea653b86e04196bc6791c44ee9fc02aebd39ae93cebd1"
+        }
+      ],
+      "files": {
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-15_interpolated.txt": {
+          "bytes": 556995,
+          "sha256": "16f0899ded0890fff3cf76bcc505ce9287cfc3340dd1ce8c18d2e10efca49d99",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-17_interpolated.txt": {
+          "bytes": 388880,
+          "sha256": "c31b45d928f23ab38dfd23116d7e2f22ef7dfd0b2e3cfd2d99c3b29463604616",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-18_interpolated.txt": {
+          "bytes": 124305,
+          "sha256": "9cb65b2e180fb90430802b47e3c1e099be27e182ba5944377cd1c09af8f83e9a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-19_interpolated.txt": {
+          "bytes": 121005,
+          "sha256": "b28b831757a1b4863151ac58a7bf1786dd10798c536e38fc561186c06483868f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-20_interpolated.txt": {
+          "bytes": 371460,
+          "sha256": "bc580ffd23a138b35c32544abf63629555801340253af10d5b36844a75fc7a60",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-29_interpolated.txt": {
+          "bytes": 262203,
+          "sha256": "4e3f00ccc59a44e0bc565dfa6ddd86a9ac12e31c051c041a43988d30e085d891",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-2_interpolated.txt": {
+          "bytes": 406882,
+          "sha256": "0cca6b5344752622d33a3ffbeb4be681093c0a4246cd0fa5ef325ff0c7a6f10c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-6_interpolated.txt": {
+          "bytes": 139902,
+          "sha256": "38f59f07d3edbc56286d6b6024565b17d30d81e0251e544c7fbb16ba8900c5a4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-7_interpolated.txt": {
+          "bytes": 384859,
+          "sha256": "2395aa62375552cf355e18d76c140fb86b89cfea6315ea1a079f416be122f9b4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/clean/stbernard-meteo-9_interpolated.txt": {
+          "bytes": 114812,
+          "sha256": "9234ce52e945aadcf20c3f77ce4caeb184cd96490f8132cab6840e89c1e3a823",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='15'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 557583,
+          "sha256": "a913c010c85e14aa35b43ea9ac611cf5b7479b025cafe57b7b06dab69fa481f1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='17'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 389750,
+          "sha256": "6de7fd0b02cfbc0fc3ee5cdcac83e21380311b23a69c85e9e705c4192771c017",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='18'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 124636,
+          "sha256": "30f1ed44f187745a018b2960e711a62a76d615f3c906ff834eb38a0140fdf1d5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='19'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 121488,
+          "sha256": "bac3fa876b91e94947cc7359baa330d067444c2a95ad0512f4895df216b44774",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='2'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 406809,
+          "sha256": "ca94ab853b28ab5317bfe3d7c5013d615c9d11a0ad0cc90340aa462a1d52055f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='20'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 371558,
+          "sha256": "ae437bc0d9cb58a729e196d2a761d6dc6573d35dbbbc03285ea9e140b72387bf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='29'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 262851,
+          "sha256": "625e28c693fe3bd68b2e6bb98126a51bcb65e0064e01f8f677e43262cf5b7114",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='6'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 140341,
+          "sha256": "ea89f40637991033ace96684c8544aedf300026f6b86d78f198332eaf9548684",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='7'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 385362,
+          "sha256": "57f86ad6c36c03af2188d24526192c8dc756a7dc929746be3c7be8538251edb7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_bias/mote='9'_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 115289,
+          "sha256": "4ef0b3a920b3aa2f1f784b407830c24a95c6732c228511d100d9601d7db40f41",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='15'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 557907,
+          "sha256": "30ae6985b859954b6ddab3bec1012e86624181eda63cb0b4e12a2308226d9723",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='17'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 390536,
+          "sha256": "18e34470f51768dbb6829bab61b205dbdf66b76e19cdc4f7efd93e13961358ec",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='18'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 124785,
+          "sha256": "fe6f7f6758f6265feaecf0d188a0c1a88f856ac31ecf6c94a99452df47dabfaf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='19'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 121566,
+          "sha256": "752a3b5fd7e973ba4004ad76a84b73ffb68e7c2ee3f30ddab5c455c207962675",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='2'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 407674,
+          "sha256": "4cb73495bbe63fc185cb86d77155d5c69119e44fc3e258a475b0cd381f10c111",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='20'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 372677,
+          "sha256": "e1f8cc2ad4fead52b7cac74bd9e07d46cf3bffa4c46b882a9401710b7bb4db9e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='29'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 262554,
+          "sha256": "3d5ed46755c100a54ef360163ab0bd69a28e51c0c112b818975a2a8d66ce67dc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='6'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 140545,
+          "sha256": "eee6bdbabbc4e38bd1ee35e2f52d5018f651cfdfc52e35d6327f5285936c671a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='7'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 386223,
+          "sha256": "1a1b131d50a981f6da49562d9ecfefb7676b277ad2dc6c2a51eb11fd7093add4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_drift/mote='9'_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 115088,
+          "sha256": "c8bac68cfdb4dd4f131f0cb3d8176449143c1b44ae2f0f1230c0541f878a1263",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='15'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 557120,
+          "sha256": "16d6a6f8b8824e87a8d135cab704a405a5581d20376f0815fef03673c891fc91",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='17'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 389237,
+          "sha256": "94fe21ce8cbd914fa77903e3ce09d0f9c285301e2c13fe64e42220aa7237d407",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='18'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 124360,
+          "sha256": "4233908eae7e20ee2e76aefb6e5fff3bcb24549877cc98102e00fc8878b22a16",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='19'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 121060,
+          "sha256": "9605791a4f2c3cc56972d0ee99ed0416ad227e9c9669323d4959f1bf681cdf45",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='2'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 407076,
+          "sha256": "8eb5cdf0fc870aa2f31cd544c3ba2c5a8a499fd35b7dd29a293b7fd4cc6f0508",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='20'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 371596,
+          "sha256": "9ef273b53de31442d3e5dc01a1ea09550d9f10c107fc49db88bd09140584931b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='29'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 262341,
+          "sha256": "9bf1250b9e2c38af6cec9423d81bbee2cab51e6cd3cb8825568a7387d8f1d6c0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='6'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 139924,
+          "sha256": "9a52a04cfcd8c7103ae2e032e3b30a5089fc63c3e5a5f6ca5f0b0c5c547aa17e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='7'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 385045,
+          "sha256": "a29f8e0629c774a4c961fcdcfba018d0eb2b80875cea3f95d00dae9e4dae068f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_malfunction/mote='9'_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 114937,
+          "sha256": "ca660e68c1d097751030314be53212fbe29a38911991cb5087b750deaab2806e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='15'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 557558,
+          "sha256": "02656fa4f1efe6bed9ad15533a6bbf5896752d79bcb65951d7d401d626d3e616",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='17'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 389333,
+          "sha256": "9919aa3da3d859890f7874a1e63fae9c7fab2cd7ac1493378d5c1877bd21dc0b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='18'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 124514,
+          "sha256": "7046433b0445258ad1404aaa55b4ac6e7803236633ba7df9cc331c3f572a648c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='19'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 121246,
+          "sha256": "44f4549ade1a084bba02430106773c6964271fe9ea9100be7179f6abb1220972",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='2'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 407332,
+          "sha256": "30d08526607dcf9dbb0d2f18682ff52b65d72ddd5417523744f8807e80f7afc1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='20'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 371890,
+          "sha256": "6c988efffe366e0d3d5467ae8e29e30143dd840436e30f01a71de265c5ab75cc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='29'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 262602,
+          "sha256": "309310223c1a573c24bbaf4788b76acb21ecb1a06e7bbb0a5628be5afc08a209",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='6'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 140129,
+          "sha256": "bde1e1edaa4a36b457fb76a582e4d9e7025a46c7fc1492691bf4e57d1eeb1345",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='7'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 385782,
+          "sha256": "2ef02a84d05e17a6d5c6d8586d09726a783a97944b50572d391e94999dc270dd",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_mixed/mote='9'_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 114927,
+          "sha256": "7ab61a2d88c5c1f760f17112f1fb5196a0959098e0cb2367f113a114b036f0e2",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='15'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 564341,
+          "sha256": "d83e5ca70a405e33facf4e618bb77b21bee7361530610ebe4fec4ed6d2aa7503",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='17'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 394035,
+          "sha256": "656e83fabd72308ce333b3b1edaf1d1a4ff6f5df3738b6fc64cba992993b75c0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='18'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 125366,
+          "sha256": "b84e6061e0ee5248a3fe24a60b6b333e228896bca2dab531604dd6810063e410",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='19'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 121947,
+          "sha256": "e5023689c801921046dbf2a823e28f65f511074f5808bfb5da139965222e9520",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='2'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 412022,
+          "sha256": "816224b4ddd357df7e7dd2278da5d7f788eb91f2611403d1028c60c9705a008f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='20'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 376254,
+          "sha256": "3827ca4d253a82ce4819578018a6a0aef6297f2bcb840ccf16e1bb05017647eb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='29'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 264902,
+          "sha256": "97419d791d0cd64d29f2679f07c696d5b1dcf43e7b92a293df52aaa48d616b83",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='6'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 141123,
+          "sha256": "0033f7cd1725a68c01c99af24545235c0dc091a01c9b9c771cce9cce176a3b4d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='7'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 389909,
+          "sha256": "72a22fe0e5a48c82836e30226ad1a0edca4296747dbddf5d30ffd60d456b5607",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_polydrift/mote='9'_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 115772,
+          "sha256": "c848833fed9bb3d919d5db930acb3e134f1f3707d200334fc631f7064277dc70",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='15'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 557391,
+          "sha256": "7dc6f1e4281b480d260ae0cb03507a75f2e7acba4d057ec774455ddfcbba6942",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='17'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 389398,
+          "sha256": "d21d827a8202e3fbdb1b2594df03fb99d7dd2d28e9dce5c4e89acdbf067a209c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='18'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 124419,
+          "sha256": "b5fad6e67e4715b05f5e4a60c1b327d7c55a5235c6bc19c8cde3c79b93f24a2c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='19'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 121113,
+          "sha256": "50d5e4de16a2006288bed5f60e004c9810e7ebcac2cb1024d3bbb44bf1c83125",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='2'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 407126,
+          "sha256": "3ec56fbd2e22bc4b297e55a14cece9ab56f4f13ec7c1dc470288737be98a2d30",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='20'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 371807,
+          "sha256": "0bc66a007cff59637d2ceea3b9124448643c8ce4e41796f6c5792a0c55b87cda",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='29'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 262410,
+          "sha256": "2fb411c534d1e818714079359bfa1826a469cb297ef3c26a78d1edeaf1afd9bc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='6'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 140024,
+          "sha256": "04947cc8172544857e77b2803f33db241e07b069c43e137aa201b7e8188c465f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='7'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 385334,
+          "sha256": "0bbcb22883fa00757e354e46ccf78ccf681210559f0dc851fcd249d7d7eca1c4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/interpolated/injected_random/mote='9'_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 114993,
+          "sha256": "e111825975194264d2d88825522ea622e8e32cfec8f384d67cc829b8b1ff67c8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=15_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 554508,
+          "sha256": "d8e36a7c1d53e39bca55dd69a8af31db15a70185a4671f8a20116d0376bebe1b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=17_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 380873,
+          "sha256": "0333e59115d69f93692fdfb9150e79e4a1d7fe281449eae5dbb2ddbbcce7ec7f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=18_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 123369,
+          "sha256": "fcfda11a0e3719b9c070454701b2f9aca44607c25c99a5afae558de2d3ee59ea",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=19_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 120272,
+          "sha256": "039eb6822358c2f8406abd1edaf90fbae8a174b64e6464c8bef89f58eae5a063",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=20_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 369511,
+          "sha256": "21a2f31dec05664a6beace9dd605dd918bfb08e6e2ccd9968a692cb968fc9a28",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=29_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 259100,
+          "sha256": "175b86498ecbb378a6a4adbe023a3da02744a6843d49306451a0075f4e3a2c06",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=2_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 393341,
+          "sha256": "b52490e421dbaba20ea4cf0998d31d5860ce0226edbba10c7601821e175ee928",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=6_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 134958,
+          "sha256": "f6c289688b611561cbc40108d6bc9312ba3be92e6244733dbf6586d4f329f485",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=7_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 377683,
+          "sha256": "91b47b0254e1e079fa7e0f491ea9b3d0f7eeaabc477aa1e9f7d7383a34ffd960",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_bias/mote=9_sensortype=temperature_faulttype=bias.txt": {
+          "bytes": 110594,
+          "sha256": "cdd4ac3219251d7438d9973a2206286dc3697f42ff4ba0529856956dec6d74bc",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=15_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 560043,
+          "sha256": "237c6f7aaecc4a88ed1565982cccf507db821a1846bcf01746fd1a4067647b78",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=17_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 384277,
+          "sha256": "9f72f22aaf77e00081da7796f552bcfaedd349a45ced086494f85d539d40da31",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=18_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 124735,
+          "sha256": "b6a439fe6b6dc36f91e07457cdd7beefbc650dbf992dd21c6366ac02f6e3f88d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=19_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 121355,
+          "sha256": "a7397e397b787976b6113a185b64f5e53ed8ddfbdcd5b6dc49b4a91a9bbeaef5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=20_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 373904,
+          "sha256": "1e4cf86c034e0eaa438ce98286d83fd6b928284f95071d92f55029c5dfad80d5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=29_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 261229,
+          "sha256": "ece0edf965b846cabdb3811510fd3359578a86dad8f6bce42d3e96ad9c2dacf0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=2_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 397332,
+          "sha256": "b3862d8a40e85c8d6609e4908650bbcae8661cebd3d8fde0d2b02a8910539e0f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=6_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 136081,
+          "sha256": "81e56c71355b0bb8ceca6478b2ad42d210c1c0003b0cc73253ad94a4a3941be4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=7_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 381620,
+          "sha256": "8eaf758467a72046d22072c92c13c99875ffdb5cb0815968c32775c610591d73",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_drift/mote=9_sensortype=temperature_faulttype=drift.txt": {
+          "bytes": 111709,
+          "sha256": "ed0fc307501bc1b3b8e6d7ac7070e8cd306f7e573e7285e25150ae62720d1052",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=15_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 558265,
+          "sha256": "f843362381c9cabe0d3923568016a5e2cc289ae673a652512951a9181e3ca346",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=17_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 384239,
+          "sha256": "7a468e99be45af750fb5e8bd5a7c9d2ae89adb6d188fb3f24fedae79981ac275",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=18_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 124440,
+          "sha256": "fb2b8dbcea728aa59ca6ebb3cad08e8fa0a976415049a1def3192c0a8e365e8c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=19_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 121069,
+          "sha256": "7491ec3db7da815db4fad6a8d9a9dda04a47e00bb1462dc2102b707fe76f869a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=20_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 373446,
+          "sha256": "6023f928717a0a643dae80753ddefb94ac8ce8a3195356e01750e45d991b37c7",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=29_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 261350,
+          "sha256": "c4ae92501c8c730820e8b431d54b063d97ac61f56e75cc53ebb8853501e6ba5e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=2_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 397020,
+          "sha256": "0569429ca3a1ed2c2980f03bdb0b64d7a767df277d7be9c30ede7de9d5072f85",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=6_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 136043,
+          "sha256": "9948dc61ed7c600ba6c0861d12b357f5bdcdca85790f2cff636d959858ecf578",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=7_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 381272,
+          "sha256": "54392fe721db0378c79a5e9f4b828c5538db720c6c70ea768f910b7e7ad411fb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_malfunction/mote=9_sensortype=temperature_faulttype=malfunction.txt": {
+          "bytes": 111359,
+          "sha256": "ad079501ae38ca42f3d0288b58ea7bb6e67a718901895ae9cb3f5e2e974246c3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=15_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 555594,
+          "sha256": "06db0e87a412d22bebe5e652a6b370165938002055661a1c62242e7e3d602b5a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=17_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 381949,
+          "sha256": "60956baf03512a08fc2524f1fee7ca19ee7ec783968c3507455ccaacb6abd166",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=18_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 123789,
+          "sha256": "4d0d7005c74f9b4010cf412baa93aa11bea2788897e5129092fdcd12006b337c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=19_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 120633,
+          "sha256": "09e5e1ebf2c36f5222740d84a09c56b17211fcb532fe65e2c41c6d3bcdee0729",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=20_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 372041,
+          "sha256": "aaf0702d24486137bc57f714556057a681c943c39f271d8ff7119317253d040b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=29_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 259332,
+          "sha256": "5e59b9f8b008f6907bae53996fb117effa70058a97e85d0b7a76da8f327231f5",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=2_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 395217,
+          "sha256": "ec7e2db2b4cc40ae74d95805236716d48e96751dda2b16297c4a0381ff25b30a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=6_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 139212,
+          "sha256": "cca2c384545709602d8ee0e99d551c8fa5af8965b7c0f047b0c26f7de280fbee",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=7_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 378553,
+          "sha256": "daa2229af575eceb573ef55cbbdb63f862fbad70848312ff9df2f605e4fa76cb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_mixed/mote=9_sensortype=temperature_faulttype=mixed.txt": {
+          "bytes": 110938,
+          "sha256": "427244687b00966f823c22979c4db00404b27a48431de353b6449b2b624d5368",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=15_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 592662,
+          "sha256": "4b76cf183bbbaad2d4d135ced476036d60526843508bfe35730e6de424f9b7c1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=17_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 407205,
+          "sha256": "989bb408e639a247ec8cfa6cab1d022231066b5e72fc1134e62bb9d023157319",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=18_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 131894,
+          "sha256": "b2d70ffb907e3895a92114f15d05067344490bc487a9d8b5ed768ed279dc6e73",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=19_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 128214,
+          "sha256": "d3efd16fef7d1ef9d1d41cac270d43f83c3d9e1a7e62dcc3b003421e3b5c6fbe",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=20_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 396060,
+          "sha256": "9be8d5d479f8a2e363b324069f67da4ee81f31f3050c022ce2d94e014f5752ab",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=29_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 284030,
+          "sha256": "02d81edf15835057905ee6c0793bcbc08d396f94fc7f9282ecb405ab22d92cff",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=2_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 434825,
+          "sha256": "d272aae05caa36163e0b01b39aa33d2463c8d4bca3575451962941a9190e675f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=6_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 148715,
+          "sha256": "b63a72900e203df318cab8e6eb0ccbd760cdab65f625afafa0c0487f28158d96",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=7_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 404873,
+          "sha256": "b670d82392e0b7a730116debbf57cd41ed7c3a2aff4c010da76e6f0cba05703c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_polydrift/mote=9_sensortype=temperature_faulttype=polydrift.txt": {
+          "bytes": 118376,
+          "sha256": "0bc2ecd71d2c9e8e8b4e101961fe225e3abf1f8e32b252645eb642d63ab1fa37",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=15_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 552321,
+          "sha256": "09a940898617b0a2ebf2fbe9b4781cbdecee7c3d424b1691a4e7a8b05c514570",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=17_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 379353,
+          "sha256": "957788b7a37264fe321d9e11e086bd5390e847ddd81981ec963968cb2be9e67f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=18_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 123148,
+          "sha256": "7f4d377bf052d8034d1d1664e4c7e29378215a03c33e5687016f557d84f74a99",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=19_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 119762,
+          "sha256": "d828e84d9eec2597e513c0bb3f54fd6acb21f40cb07cf521a26243aeb1102e91",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=20_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 369019,
+          "sha256": "c0f054893a9ee8fe04d0512edde6d6f78b3a23eb31892cb3e198f2fb6a3df842",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=29_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 257953,
+          "sha256": "add35bf8fc2676dbf5e44ae31fec1cbf9f251c8a33e7f671be1231a2d751c09f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=2_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 392189,
+          "sha256": "4a30e6d656ee767c7b8bc91347a58d0eb13045644478bfb0a5510e30bcc0087e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=6_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 134374,
+          "sha256": "b921e63c8b4c856d0e8f94acd3386ba6280e8b2bdd3008b9b7b0f73cb5f86b02",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=7_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 376502,
+          "sha256": "6e2d62e6da2b07bdbd9e2797a431167ecbf0021c392925abe615ca479fc815b8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/injected_random/mote=9_sensortype=temperature_faulttype=random.txt": {
+          "bytes": 110178,
+          "sha256": "6563b0e88f36bdb5386b1a3ed645ff9ae242d7f600ed4912aa4256da669f9630",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-15_clean_formatted.txt": {
+          "bytes": 523105,
+          "sha256": "c0d7cb90e022ce9fc8f981e50b285c3dbe6772806cc0774bcd12b1fc06fbab9d",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-17_clean_formatted.txt": {
+          "bytes": 359390,
+          "sha256": "e726b53494abc2a0bd494d9780df483b8ac54a592aef563ed41817171514ddf8",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-18_clean_formatted.txt": {
+          "bytes": 116575,
+          "sha256": "c60ff055b193f959e251d712016e5c2e8fde5783984f77683cdaa424e582c074",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-19_clean_formatted.txt": {
+          "bytes": 113363,
+          "sha256": "8baa34c53b87b4833d4819948fc2ca13a0ae64eef38b8b855ddbb61622cf37e3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-20_clean_formatted.txt": {
+          "bytes": 349491,
+          "sha256": "ace3de9d338b7627392a1716f6ff7a316c0208b2a78eb84c4b3c38d1ccff415a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-29_clean_formatted.txt": {
+          "bytes": 244429,
+          "sha256": "41e5727c40788079a721d439873b97745aca49b777715e8d8dda222a512da1b0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-2_clean_formatted.txt": {
+          "bytes": 382148,
+          "sha256": "abbc33b337ef59f60ae8a725a74f94c096c37d5461cd32459953765cff8c269a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-6_clean_formatted.txt": {
+          "bytes": 130892,
+          "sha256": "0b4de9cd0bfaa9bb2f67e60a3235347d8b6cf169e68dbf87cc2588b198a9050c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-7_clean_formatted.txt": {
+          "bytes": 355967,
+          "sha256": "360b0bee40191d2cb154af1de794bb87e4efd3c327a238a3d0f866dd575afd31",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/not-interpolated/motes_clean/stbernard-meteo-9_clean_formatted.txt": {
+          "bytes": 104222,
+          "sha256": "2eef1c7d29db881e57d9185bccd33818387e8e15dfed471324b72918eb5aa332",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-10.txt": {
+          "bytes": 2632832,
+          "sha256": "f64ec4068d96b8c73df56553525d223eef883ec68865e13857f40298325a138e",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-11.txt": {
+          "bytes": 2131752,
+          "sha256": "87a2b4e08a3e97c61f228a9ab87c445fe8da130a8839b057415f73f42905499f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-12.txt": {
+          "bytes": 2691636,
+          "sha256": "97b5e4c6b5dd1cb2dc34944e1e59cf011a81e1d8ff7425f29380caea9d9b5509",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-13.txt": {
+          "bytes": 2695032,
+          "sha256": "a5bc046b39be697b51a7ba8abf8f02771970d15a8f9b1f8f9c016e9e44d58f71",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-14.txt": {
+          "bytes": 2614996,
+          "sha256": "971df725741b1f6a3f5f06bbd70c59c310bed7c8b1f3c7537dff624448e52e3c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-15.txt": {
+          "bytes": 2482804,
+          "sha256": "4d2af75c58c8f23e9e31da0ad6973731563bd1f526c0ba5a2e47bfba14b362f1",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-17.txt": {
+          "bytes": 2177649,
+          "sha256": "d6ec74fb70e9284e75151909996a541f19271da9d1e3dc927439c34618ecd0c4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-18.txt": {
+          "bytes": 2289372,
+          "sha256": "5b618d4804ded10c70b140e7e67b29d2ee69b066443facf1a5e025f0bfebc343",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-19.txt": {
+          "bytes": 2224208,
+          "sha256": "e3eb0a056c1a3f30655d7283c61fd17eca611a98d506a4b77df4c60b3bfce465",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-2.txt": {
+          "bytes": 1843487,
+          "sha256": "8228177e3377d3c79c25052bd54667221434a742f06c37331b53568bd50b0c93",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-20.txt": {
+          "bytes": 2650123,
+          "sha256": "26a3ea43c42e1b6af4b965ad46f80b7259eeff0cdee01e1e7c32cc6a7e6ec9b6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-25.txt": {
+          "bytes": 1907507,
+          "sha256": "d94adbf34550f67517ecca0d29595410b296165747ae21e4a24fb1f94d0cfc56",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-28.txt": {
+          "bytes": 1904104,
+          "sha256": "ee278e020cfdddc18b44f6fe6043253c88c56d2c657698dbd4e392fc63fe5ae6",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-29.txt": {
+          "bytes": 1912840,
+          "sha256": "aeefeab246918e4971dff33b0b417105a5afe7fc50af0a09af36f12e79f26b48",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-3.txt": {
+          "bytes": 2802759,
+          "sha256": "70b741da6dcb4994f68c997fbc57acc3a09f1d84dc9f6346c67261fcc90d519c",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-31.txt": {
+          "bytes": 1887456,
+          "sha256": "720dd0ac1246dd50a8965552d61e5a3b11b6d6d46cb0e68e504f65ddf6848954",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-32.txt": {
+          "bytes": 1920878,
+          "sha256": "ec56d39ab02500b04d8ff8df01299df84dee0f1052f594c88f5a69265a6aa8ae",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-4.txt": {
+          "bytes": 2825810,
+          "sha256": "680ea52bdfc017ff4bcb20bf77cbe9af3dff8bb65b8a3eec5093391cf3572e7f",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-5.txt": {
+          "bytes": 2406389,
+          "sha256": "a1eaab6f02b69170f92b3b3129b8049ced679033b7ad2d5b50b994ff316e94cf",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-6.txt": {
+          "bytes": 2111340,
+          "sha256": "3f7dd133c9f19e106e1eed778060b81a002d79f2ddc8c01f2cc7135ea2d9f8fd",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-7.txt": {
+          "bytes": 2177793,
+          "sha256": "96c8a5705e581ca5024714a74af83e97ec5067eaa07953d35b9bb54eeae74ee4",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-8.txt": {
+          "bytes": 2472725,
+          "sha256": "0b4d172b49fbf5908860f337fc5b91d8dd45fb1a144ca2f08afde2ce0ee3400b",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-9.txt": {
+          "bytes": 2573635,
+          "sha256": "8c32b411916ea38f21bf6c807ec2868e3102614d446575807eaa430dd06c49c9",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/sensorscope/data/raw/stbernard-meteo-def.txt": {
+          "bytes": 335,
+          "sha256": "43e0439706a6f11f670266b40c4a7badc42b134e911e1dc10e63c75917aafdfc",
+          "matches_prior_audit": true
+        }
+      }
+    },
+    {
+      "name": "utrecht",
+      "source_bytes": 7787952960,
+      "compressed_bytes": 2224316859,
+      "sha256": "8656532951b6aa3b78df59d53c2d92a0953bc481ca2fd805eb44956b8cf2871f",
+      "parts": [
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk000",
+          "bytes": 8388608,
+          "sha256": "d8d8a8974b8d8f47fa13b7b9a976ea69d211c9b3e4728a913f1c1988dce0ecd2"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk001",
+          "bytes": 8388608,
+          "sha256": "6bf2b677af9aef40ee63c2e194b673037338cbe258fcc30d70ed77f8196fb1e1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk002",
+          "bytes": 8388608,
+          "sha256": "c31cdf16e4c5e680ecf217b889148b41a0352644648e47df98d6f41e63c3f3d4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk003",
+          "bytes": 8388608,
+          "sha256": "518cc56be5ea184f148b9474896b83bb480bded7eaa2636248585c932ae370c5"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk004",
+          "bytes": 8388608,
+          "sha256": "dee8c736b304aff641a5028d012191ecda8ea52fcdf177e273ad3bb4b58ba18d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk005",
+          "bytes": 8388608,
+          "sha256": "0abce6a82462326b0b349688100a3202ddc558010a5369817849a54099646fbb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk006",
+          "bytes": 8388608,
+          "sha256": "c3aadf1b93fe27aba839448fca11c4db89eee0e5cbd753cdbaa312d0ce036af1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk007",
+          "bytes": 8388608,
+          "sha256": "4ec5b2e655c99f46174cb0c4d906a1aa483bcaa7b6c5602fb5f7e600a0c2bc0e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk008",
+          "bytes": 8388608,
+          "sha256": "b94cca1531c47b86a430ed8a7375d69cc9f4fc430feb6bdd868454ea14a5337f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk009",
+          "bytes": 8388608,
+          "sha256": "fa8ca2dfc174a552605550e2c6398b8a69e877a9094c92d2ce8fdf266f7450c9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk010",
+          "bytes": 8388608,
+          "sha256": "eefe612199e95f3552adca3e32b793caa80504a031d73caafffa93e829dd9eb1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part000.chunk011",
+          "bytes": 2097152,
+          "sha256": "852b5253e0f134af457e407d5f8c399d6acb7d539ab3bdf80214e8cb5b0f3df2"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk000",
+          "bytes": 8388608,
+          "sha256": "38b75def37a9a0bdbb846aaeb21d7d8862892868c59900a413a7ad314b2b5c53"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk001",
+          "bytes": 8388608,
+          "sha256": "e26a754e1150d725f9adac185d1e5007acd94c65dbabd1c61d38c2b4a6983781"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk002",
+          "bytes": 8388608,
+          "sha256": "e886c87267cd275e5309d4866abcb168c2c5ffaf5995ba073bb9710a9d0068dd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk003",
+          "bytes": 8388608,
+          "sha256": "bf1872e8bb05ba989c8513f450ddd49d6022a4e69d83bc5fe41438839d15909e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk004",
+          "bytes": 8388608,
+          "sha256": "2916a2db2ddef67877f8fff5060d36bcda9adaf736086dd0815e1dbde37640dc"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk005",
+          "bytes": 8388608,
+          "sha256": "265a1bddc0a5992b8f3741b4364e020394e7843ca526bc4437a525310b652ceb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk006",
+          "bytes": 8388608,
+          "sha256": "d597e2d9dc43fdfda5acfbb8fbf06a3d4685356fc849f1e3bbaf0bc0aaeaac61"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk007",
+          "bytes": 8388608,
+          "sha256": "339bb3b2f799418c954d152e1c682730825aea3c46abc8982ff2fde570e67660"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk008",
+          "bytes": 8388608,
+          "sha256": "38280dcb648a7e816cd85f01311f8ffc11607a42668f453b26fbf57894aeeffb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk009",
+          "bytes": 8388608,
+          "sha256": "4b564d3607f1c786b742a34e8cad364779c2c93bc2602617d3f4adc90d8cea7b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk010",
+          "bytes": 8388608,
+          "sha256": "77ae3b532a7389d9b7dd5e831792185153a01693e80c120a3a4ab681519a73dc"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part001.chunk011",
+          "bytes": 2097152,
+          "sha256": "bd7fe0037952d16e8d4bb895c3c74132a19397a121cd4448d40132b60dea88d3"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk000",
+          "bytes": 8388608,
+          "sha256": "bb753191fb67fb5f772aaec5148c4cf8a02e97fba9935affdff20169f5fc5505"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk001",
+          "bytes": 8388608,
+          "sha256": "086254d81d46fe45d7267f8f02b4106d3a5ecfb9913196cc8988474f66507071"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk002",
+          "bytes": 8388608,
+          "sha256": "ff298b07adedfa5c72b58a72680d61b45c45af1b8bc7b9e3bee5308ae9ac8f85"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk003",
+          "bytes": 8388608,
+          "sha256": "370a8cc2a6e4b6f2dfc62c632534a0dff3995fd0c0a6fba021833fe7b8bb94c9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk004",
+          "bytes": 8388608,
+          "sha256": "9532c5acd7e3e08f5c9caa4d949604ca4da6404fa35fbdeb9a34ab386dc97faf"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk005",
+          "bytes": 8388608,
+          "sha256": "292147ffe48859bb93ec1b6e2bbd3218f372a369d782f680c3f9e5e7382e0dd9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk006",
+          "bytes": 8388608,
+          "sha256": "af0e40e5f14ea852b31046bfb4183f0eba5b2d51b69a941bd1d958f5dff3b60b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk007",
+          "bytes": 8388608,
+          "sha256": "b9fcb6cde604b383780f32fe1e19e22a2c018e4d18ccb7c79a284031e614adea"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk008",
+          "bytes": 8388608,
+          "sha256": "a261df2e1e8cbfa89aafd38bb7734e1fea364091dbf1299c4877f0cb557d4e74"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk009",
+          "bytes": 8388608,
+          "sha256": "0194e0d9a3595d83326c473b9ca02a05476804ca7f564f0a712a1c056de0bb01"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk010",
+          "bytes": 8388608,
+          "sha256": "374b959e7c01ee73354508e6c18f192c110bf7c6ff3b1f844ef625bfb4abcb06"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part002.chunk011",
+          "bytes": 2097152,
+          "sha256": "04b3f16b9088874f97ac0f5babda76b3c380497632f38c89f8e6bf88e733e48a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk000",
+          "bytes": 8388608,
+          "sha256": "acfb8cf667621983d25760f66e1573c60ecce02e63f34d05b38a392380fc3738"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk001",
+          "bytes": 8388608,
+          "sha256": "c2763f922b03fe3da8c55d82f8922974c08a3bd74eeed7f58778b899911899b4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk002",
+          "bytes": 8388608,
+          "sha256": "b0464f72080757b61333b23cf5a84c5c910e7f04a66e22002751df3ef2661edc"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk003",
+          "bytes": 8388608,
+          "sha256": "d216768c6e26cdf15f5fc76be85309141487b8049a04b143c35a30c99acb8750"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk004",
+          "bytes": 8388608,
+          "sha256": "5abbcf496d00139034265ad4b71bf2cb3f52c013a06084bcb4c21dce8c47b8ad"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk005",
+          "bytes": 8388608,
+          "sha256": "373d8961e127c793c5aee6ab0da07fba8c466c4c4479719efef517e9adf2faca"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk006",
+          "bytes": 8388608,
+          "sha256": "2a4489aaf1cba5d70209ade2eccc76f4a45da859bc85ffcc0f345a9981faec96"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk007",
+          "bytes": 8388608,
+          "sha256": "14f1435ca7846fc537383fbccb4df54073b9085cc44c9307f612c0cde67de808"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk008",
+          "bytes": 8388608,
+          "sha256": "b5155e87b402dbca877ef1af94d3f479632223729a929bff4bb85c4c36eff919"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk009",
+          "bytes": 8388608,
+          "sha256": "ae33aabac76ca46254d253f64b642c9700370b20fd43c52d50f5f4e7935862cd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk010",
+          "bytes": 8388608,
+          "sha256": "8484d4070851b9fb60b143a8363488aee030ea2f5e92dbaa383aeeb0ce1a9a4e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part003.chunk011",
+          "bytes": 2097152,
+          "sha256": "92feb6c23919def339534836b90d70b8af7e18a23649f957b3a3e1529d6e0e74"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk000",
+          "bytes": 8388608,
+          "sha256": "1debfbe12d5cec554f298bcb247dbb1db904bb148828ca4a39815eece0cd5261"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk001",
+          "bytes": 8388608,
+          "sha256": "d089d0d57918e6c0e8662d65b8e04caee6732e2bfee42783f2373a27ee51103c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk002",
+          "bytes": 8388608,
+          "sha256": "4331a8bea55cf8d7337c121d8f36480f6b24b0cff334ac81513f9fc471301ff8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk003",
+          "bytes": 8388608,
+          "sha256": "32594bacffac2a945bf8bca02494d55a8412e53e946a13ddc84776fe3e13439a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk004",
+          "bytes": 8388608,
+          "sha256": "793df487472a927d43d163792aa1e143fa668b8b7bcb8f4890047caac73ae55f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk005",
+          "bytes": 8388608,
+          "sha256": "dde5d3c41db144645b86616150cc1fa68b0a998fb560614487d1535468e4ab07"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk006",
+          "bytes": 8388608,
+          "sha256": "709b661fa6290fe39469bd48e19019928f29a9b21e236575b41ad5e9ed3104fb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk007",
+          "bytes": 8388608,
+          "sha256": "6dbca6e12fc3c1332e0869fa00243f6e797ef700952865d9785a4eabb15f6aa0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk008",
+          "bytes": 8388608,
+          "sha256": "b1a52c9c63bc43d354a81d9b7de5b802be28329f70037a428f917f576a977825"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk009",
+          "bytes": 8388608,
+          "sha256": "97980a88a525f468c3e033389d1aff9ea44401468d6469eea80212ac6c9b6c77"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk010",
+          "bytes": 8388608,
+          "sha256": "aba9413f41396f2648274834582224f025c06726432039791d446bcf2b1c2fb4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part004.chunk011",
+          "bytes": 2097152,
+          "sha256": "c92c5aa423669cb3985893073a1e52d84504b8acf69920939996a7447d3b527d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk000",
+          "bytes": 8388608,
+          "sha256": "f79f80ad886a693f741cd9ebceae3540e6eccccfb2d262d9b3315d710ea3d0be"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk001",
+          "bytes": 8388608,
+          "sha256": "070ed04856b87b47eb90019501c5a9aa8275e4b197a0ab6d738d4bac1008fc56"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk002",
+          "bytes": 8388608,
+          "sha256": "8c553787e2a5022a7545779013c5087128f524d4211b16cc42bc77f9ca8bfaa1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk003",
+          "bytes": 8388608,
+          "sha256": "c0fe53f85293f4f60c102aa92ebcdb1ccfae36d0ff123d6571cc1030a87e2079"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk004",
+          "bytes": 8388608,
+          "sha256": "116d49701803498945309842233d354ff201b9cff7e052e0f5fc1b0e4430f8fe"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk005",
+          "bytes": 8388608,
+          "sha256": "6f512cae4f13e6cc0c9f732ca1d01e75ff0145d78e6e873c805aafc4f0c7e275"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk006",
+          "bytes": 8388608,
+          "sha256": "1165e32bfc68ed6ddc4e619f1880a0afff5c550c87ad0c0256dc6e49c9dbc4e2"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk007",
+          "bytes": 8388608,
+          "sha256": "581e945c57dfc6b6ebf9b76ac1d6c741f181c3bb168049497c81d2b041405779"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk008",
+          "bytes": 8388608,
+          "sha256": "f4d86c6119aaf46f76e1d597102c36825b7e3d665836aece734a6f50c7cbc64e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk009",
+          "bytes": 8388608,
+          "sha256": "81d722e02142dd232afd2723f3b5d04909070c6a61d41ef506bbd8a7ee01f0b7"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk010",
+          "bytes": 8388608,
+          "sha256": "d1a1515c3cdb071ef5a5c1a241d052330220530b5155cf779bd020403a8f519a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part005.chunk011",
+          "bytes": 2097152,
+          "sha256": "8f1507cbf07d368279a7164ca23d44214a356d645a0edf88a9237d2b919d0517"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk000",
+          "bytes": 8388608,
+          "sha256": "6d69ef61dc8e2bba27baede42d877927dd4d8013b1fa0e4f516c00e16a74186c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk001",
+          "bytes": 8388608,
+          "sha256": "2e47233fc574370b0d167eabeb1b30cb230267b7049bec381d739d3d03f54725"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk002",
+          "bytes": 8388608,
+          "sha256": "3303a867c7971a946b701b843fe811964803f5f87dfa6001fdc7e87cb2506544"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk003",
+          "bytes": 8388608,
+          "sha256": "11e66573e7fe6bfec7ed8167bc9d3e149241893c69f7c825626fe76c747c464a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk004",
+          "bytes": 8388608,
+          "sha256": "f8a1d32d32be62d4415e498c854af114b72bcd5e6307985d9d8a752d3a893349"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk005",
+          "bytes": 8388608,
+          "sha256": "cfa70bee75656083c79483445200db67096fd90758f84bb95960853e913a33fe"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk006",
+          "bytes": 8388608,
+          "sha256": "34f6ee4b8255906cdc53050634ed6bae9f5e509575eb85aba8090e25b36daac9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk007",
+          "bytes": 8388608,
+          "sha256": "e1dc58551c5ae6d1315fb787c01f6880a1d73aea9297be51618073cc784163f3"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk008",
+          "bytes": 8388608,
+          "sha256": "5fbae6c1ce6349ffc73ea406b7dbbb137207fb06887902867161f5109cf5da29"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk009",
+          "bytes": 8388608,
+          "sha256": "cb3b05261ebad3ecc46d4b9200013f8ac4dda9173fc6d45fb780b283d4165819"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk010",
+          "bytes": 8388608,
+          "sha256": "74cec49be55cbb1780d7b3869cc023b4a8ef5ff6b2ca3921e372abc6ed8ff94f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part006.chunk011",
+          "bytes": 2097152,
+          "sha256": "3365be61c18e2a70eb1436833cdc99421b2f7df2aaaba4b8d3ef399254bf863f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk000",
+          "bytes": 8388608,
+          "sha256": "13b9096e832da8a2a37a9262fd4df3653500291941061d570448f458d9420b88"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk001",
+          "bytes": 8388608,
+          "sha256": "016f78e3d8e8f1e48589a3457f13e35e52b6a5be8dde73eca02b213268b793dd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk002",
+          "bytes": 8388608,
+          "sha256": "442a974ca3d814e4b5a3a1de27c5087579801fbe9dc2ff25313d55eac0919e2f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk003",
+          "bytes": 8388608,
+          "sha256": "7b085ea2ab42e24c352d7ab21654ff32e8202f5eb6e9b28ecb0bb6be39839423"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk004",
+          "bytes": 8388608,
+          "sha256": "674037d026b41f284cdc2a919987d17aa16254f780a34b40f3d0b2f27e298265"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk005",
+          "bytes": 8388608,
+          "sha256": "5730f8ed64fe8397a6125f1db669e811b45b8e3a5dc13eff4c7cf82154fbb49c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk006",
+          "bytes": 8388608,
+          "sha256": "67b8afc281414a517f9c9a809662df4c58d6a85bb9e03ccaa2557aa4c3303085"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk007",
+          "bytes": 8388608,
+          "sha256": "ab029b735b7c392befa2915bcdc171070f3a605868672744414bf7ca1aef3e27"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk008",
+          "bytes": 8388608,
+          "sha256": "e301341200cc4b5c25379726b492be2e0dad1228d93f9adf20ed57224ea38e85"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk009",
+          "bytes": 8388608,
+          "sha256": "28f2ebca8b4b0b88728ce06054ddfe048c1d800551567740c0a2f64b8136db49"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk010",
+          "bytes": 8388608,
+          "sha256": "db90810fcbf78e551083fd48e899f391efdfd7f4b298de03c50c147c18a623d5"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part007.chunk011",
+          "bytes": 2097152,
+          "sha256": "3a98e7d952585fc144c68e756b0a03f0c3331810d5ef20a038921631e7deec41"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk000",
+          "bytes": 8388608,
+          "sha256": "d76e6a85cd7a26d0f628f0158628d11f561d16bdb8eeab185fd1470c38edc713"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk001",
+          "bytes": 8388608,
+          "sha256": "cabf8e0c34614233e59a3cc77cf1e796f687939fa6c5c162e91efc644fdd3f06"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk002",
+          "bytes": 8388608,
+          "sha256": "05ea261f04008d7c8260a32d81a4ebcd16fa4c4d547f0a3f80400e397064371e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk003",
+          "bytes": 8388608,
+          "sha256": "58a55b44caca675256a534cf8239c3e4a2a7cd039438f88f1c5c8fd734bc6d7b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk004",
+          "bytes": 8388608,
+          "sha256": "9f96d04e521bc16ece015991b650809fcca1216e5bf8f3ab0403b4ced1df4a7e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk005",
+          "bytes": 8388608,
+          "sha256": "3fda6cca55d87b766df958119d19d0b316005dcc4aef353c300a0ed0f848a7f6"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk006",
+          "bytes": 8388608,
+          "sha256": "313d0f9bbf791218885631d1ef0c759774fb60d62aa3325ad0cbe59be2e4d373"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk007",
+          "bytes": 8388608,
+          "sha256": "13c755add535370ad82479c4508b98714da7c6435b6c97b249bfefcfa6027070"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk008",
+          "bytes": 8388608,
+          "sha256": "58d6f2997ff054d59f6a9efc9465ae0ecdc08855377ac31a4bdec594ed335c35"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk009",
+          "bytes": 8388608,
+          "sha256": "a5a6dcbe9db3017f5fadd8d36995ba2b19a68e4caca102aef0eab148240c2541"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk010",
+          "bytes": 8388608,
+          "sha256": "63be106ad42bd64a1189d249e4d625f07701867b77ab54f392a4bc46842d1647"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part008.chunk011",
+          "bytes": 2097152,
+          "sha256": "7dab9ef1a096f57ea7390f3a8ab977b3a720e273e200ef493ba0c9e63e2c385a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk000",
+          "bytes": 8388608,
+          "sha256": "9830f4b82b1281daa8fed1884f4f08176ca43f3dd464b023fdb8a1375777b220"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk001",
+          "bytes": 8388608,
+          "sha256": "5dd38515446f289fd14e2cd8a8cfb0100d7afefab6eb283bc6612d808225c6af"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk002",
+          "bytes": 8388608,
+          "sha256": "70fa783bb6caf7de857aa2bb721d29831140d10b4059ccf30e604460b7bc179f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk003",
+          "bytes": 8388608,
+          "sha256": "75579963af160fe3769145ca4994131c3e13e243626aee396458b62a058625b4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk004",
+          "bytes": 8388608,
+          "sha256": "627481c2e915764ea60b686009f61523f6200b712130de28a2b448b560ea0a95"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk005",
+          "bytes": 8388608,
+          "sha256": "cd79b8ef32219b2d1c9aa5deb10da190782c05011517acb1e4ecee01250f944d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk006",
+          "bytes": 8388608,
+          "sha256": "3a538cc12e9c5039086679b74e0ce7a34161bd01aaab861b0fc1c0da3d55e872"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk007",
+          "bytes": 8388608,
+          "sha256": "4848eb70c440df3a3344758533f9d097d6c2f277868fcfad7278f50a1835fcb0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk008",
+          "bytes": 8388608,
+          "sha256": "1724d2bbf4c5c4b30de2338795c52c685ee2f6e9da1b4343f53b9c933ce29a6f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk009",
+          "bytes": 8388608,
+          "sha256": "c6144a6b60e06ee6db28c0b59c7c4d1a0ba880b32c100d117ec5cb854e51a986"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk010",
+          "bytes": 8388608,
+          "sha256": "dcaca2b2f3dcc222de9cf10b5b95619595516cdd29dcf711f5f792ec32d61a54"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part009.chunk011",
+          "bytes": 2097152,
+          "sha256": "c6116d68674d3106d88b749672ab591508b8fb7faca5421d392d029fe4861253"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk000",
+          "bytes": 8388608,
+          "sha256": "d0fbc795a019ba31c0ef34ad04d41b72a1c896fa0b2e99d31f00e63aff5c51e7"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk001",
+          "bytes": 8388608,
+          "sha256": "0249891c502cc45b4208b026d1be1bfa0d8c78837cf550ec5d9ce2a4745976c4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk002",
+          "bytes": 8388608,
+          "sha256": "e0cd06a16821fc15043f95150a38688d401922fbf52ce505e89e1dec2e36ffbb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk003",
+          "bytes": 8388608,
+          "sha256": "9d40d74cdeea0c3af1516f9d4549d34b3d0fb89d9b9db297b2a620274667809d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk004",
+          "bytes": 8388608,
+          "sha256": "0ab358e846a6230e255c8f9bbe2073b83d2bf45d417c3fa21ac7eca00fd24c8e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk005",
+          "bytes": 8388608,
+          "sha256": "e832a0934ab7427abafffdcf7fea03f8bf34cf6fcb67474debd62c398f5d58b1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk006",
+          "bytes": 8388608,
+          "sha256": "2020978b759dd1a44dbac91ddcdd06f7dc779d7ad078f12085c93c5b725a12e0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk007",
+          "bytes": 8388608,
+          "sha256": "6fa51a4c32ffe4962b2c65637706176737263405324e94e2b8c68d1a6f214dcb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk008",
+          "bytes": 8388608,
+          "sha256": "37edab0561ef7a59c0d8f4f31778b821615a9f721a3c8b54c2db7527f56f5990"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk009",
+          "bytes": 8388608,
+          "sha256": "e4fa16c55f791d87aa7c1567058729bf303bd988b6868a7650318365251c0147"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk010",
+          "bytes": 8388608,
+          "sha256": "12c7d80c29fb0faad77ace21cd0c4d207df54022bf7f4f3332c960928db671bb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part010.chunk011",
+          "bytes": 2097152,
+          "sha256": "4f497c8e338ff44a835b57e8e103d6354344e3b9a89d5be30c3d7bad0f2cbee8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk000",
+          "bytes": 8388608,
+          "sha256": "0db27ee4eb20e69604a7a85385fa4bd0ac9e56a240f377590a64587b33c7bbaa"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk001",
+          "bytes": 8388608,
+          "sha256": "3f8e6dbbe011c396ed7b4abaf4046158320e61e310958ce39661d763a506de1e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk002",
+          "bytes": 8388608,
+          "sha256": "92fe4d2749ea2ff4ee07b0cf4fe490e8d3a2e1fc4b73e8ee52d3845b5cffde54"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk003",
+          "bytes": 8388608,
+          "sha256": "412ba6a7c8cf74f8c03090afeb1bc3bcd5842b9e33de40b9a308769f1b66230f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk004",
+          "bytes": 8388608,
+          "sha256": "6f55d7390314ccdbec68afa544b571e1fabf7edbc964faadda30b4783d3fd885"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk005",
+          "bytes": 8388608,
+          "sha256": "102f6f26bf43b0d0ef50f3c3cf7bd94ed152fb7c3674c83902d643b46a4c3129"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk006",
+          "bytes": 8388608,
+          "sha256": "186d5880ad57a1267cd76efa4f8da10d7aec39acd3fc9918b2781b0446c761a8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk007",
+          "bytes": 8388608,
+          "sha256": "936c360d79826bf022cb614542105e7d54bc2dde2a102daa01aa5dbf4cb2d017"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk008",
+          "bytes": 8388608,
+          "sha256": "7984e221f6e61d3a123e9352d660a61ff943556062a12891b41f21b1f8883751"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk009",
+          "bytes": 8388608,
+          "sha256": "a62c3118d38aa853aaeb8b1adfa22892ee45d13c9307a74074a7139a7d452da0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk010",
+          "bytes": 8388608,
+          "sha256": "0da1de17d228c8e75e0e66a2adcb5ef7651eb434aaf400af6dacad21fe5894df"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part011.chunk011",
+          "bytes": 2097152,
+          "sha256": "6c9103ea1a066b6bda609b77148defda96ae1b9ba80095f50c07439748e6f50b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk000",
+          "bytes": 8388608,
+          "sha256": "b792709bf9b4a7675247025e6144c6f50404dfa2d7e289abc6e25734b1f9424b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk001",
+          "bytes": 8388608,
+          "sha256": "b0479859de4d6f87f5a67f19bf340ee13ab22852e2fc45cfaea158169550d1ca"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk002",
+          "bytes": 8388608,
+          "sha256": "2ce3375c5f55bdbff65f7433ef5204e48461a17f4b627cebaf3f4e5c6f9d78d1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk003",
+          "bytes": 8388608,
+          "sha256": "a3db8efe7dc295f82b9e4fd4e7b39665c37414f7590625104bd7e2773676048a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk004",
+          "bytes": 8388608,
+          "sha256": "fe89261d21360f40e4f5ff97ac81b6c8118f3608a65dd034dc684546a989c8ce"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk005",
+          "bytes": 8388608,
+          "sha256": "97192e2357a2264e452b5f14d2b161dd3ca81be4896226f45af30b37d240db78"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk006",
+          "bytes": 8388608,
+          "sha256": "c4192d461dc929bc9867377ac84b340ec7ac62b41f3477a7300743050eef61b4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk007",
+          "bytes": 8388608,
+          "sha256": "2c80565e317fd06e04e02027174630108b6c3a9e019b6203e2074cf3a4be8f7f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk008",
+          "bytes": 8388608,
+          "sha256": "74d5851a18120bc35e59c1d106734412d499e2a04b80d2f179bec4e92dff9ff0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk009",
+          "bytes": 8388608,
+          "sha256": "67499804e31fee03a2b7a4db0e0bf39b57792044df13197078674fe0f45eaad4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk010",
+          "bytes": 8388608,
+          "sha256": "adf1a847baff66d87e251511984e3933d48c2b778b7d67ea5874a8e259d554bb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part012.chunk011",
+          "bytes": 2097152,
+          "sha256": "05c5e95909decdea60729f66de135c50be29012e1ff784d51177b7a5d7e22dc8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk000",
+          "bytes": 8388608,
+          "sha256": "a9a0d6c3db472c52d201eb570dcbe5dda0ebd0cb62656c7b7799fb53cbc1bb38"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk001",
+          "bytes": 8388608,
+          "sha256": "8e9a6987b2306495f70e0d8edd5645070b3316f4c95a6fd1d31d6c01f59b9a40"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk002",
+          "bytes": 8388608,
+          "sha256": "64baca430a3946b510c1e3ba5732e079d95b994de20ba9333a93a576412be6c0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk003",
+          "bytes": 8388608,
+          "sha256": "583acbaa8059e4a589f2b0e15396f45ce8825602d11e404d3aa777747d1129cd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk004",
+          "bytes": 8388608,
+          "sha256": "5ef335a8ec83be9998d6fed5151e94b3dfcf6e25bfa9d880c3e76b97254a2b8c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk005",
+          "bytes": 8388608,
+          "sha256": "459292a6713478e9abb14229038d903e097794b53fd897736c6fc2e1d504ad49"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk006",
+          "bytes": 8388608,
+          "sha256": "4eb2ba20ffbeda7caa1c96f97d470fc791b97bfa7b24860526fbbc91b29da251"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk007",
+          "bytes": 8388608,
+          "sha256": "3f0c5f3b561ffbac85a9decf3183c683432c9256416e3a138381e55e70a5abe4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk008",
+          "bytes": 8388608,
+          "sha256": "130cafcee256e0e7c83c62944ef842f4c9a694fb9adda581765c30f3954a02a8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk009",
+          "bytes": 8388608,
+          "sha256": "3043f65f91669d48c8fddc531043a8b1c00af2547faca3426d18129116755c82"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk010",
+          "bytes": 8388608,
+          "sha256": "6d6983f490461ccf99456ca654bb7feb2d4f96a694c2c284f9c6b6d6e2bb7e2b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part013.chunk011",
+          "bytes": 2097152,
+          "sha256": "7de5341386a8c900fc8a9b29bc289598ba5ffd2134df96e6f3d1c53bffb2ad72"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk000",
+          "bytes": 8388608,
+          "sha256": "66feb74d025ba9eb6cff70418e3b131f21e50eb9945edaab572c8b857140cb35"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk001",
+          "bytes": 8388608,
+          "sha256": "8393bb409d19a3cae06f58c11f3ab91bb7fee7eb9e4d216f1e35636b0907bb1c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk002",
+          "bytes": 8388608,
+          "sha256": "359a727f1e9bbb93bf81feadd6a742a4178cecea79b48a0ed6ddc8df7a0478f7"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk003",
+          "bytes": 8388608,
+          "sha256": "45839dfbf54406173dde7b41911e719e990e2a643790671371b323bb53626820"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk004",
+          "bytes": 8388608,
+          "sha256": "d758d35d839bda8b5e6a7e24f48496f7640b75aa81f7b8879c0ff4ec98b7ddfb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk005",
+          "bytes": 8388608,
+          "sha256": "ff3bc5264869fd99690343fb9c2b483d3cd44353e4a03a9dbb7846c99d40862d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk006",
+          "bytes": 8388608,
+          "sha256": "2dbc8dde6f31f4178ab2e48cc6d19a54bb8a607dd977fe176f434f5a2515a65c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk007",
+          "bytes": 8388608,
+          "sha256": "5baac3e3af5e5384a8939422ac0a1488251a790a17f3d52ec975855885f9601c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk008",
+          "bytes": 8388608,
+          "sha256": "82b1f0d20b021891e78800cb95365141b9cbea01ef04dd418097fadac6adae55"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk009",
+          "bytes": 8388608,
+          "sha256": "ff9cdfe3d91c22852269693aecefcba1a350eeaa7765bae315e8718d9af814b3"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk010",
+          "bytes": 8388608,
+          "sha256": "f2d598156024c7175e4f1cda774c4ae16b0e57779562ca1e15ba888935b01384"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part014.chunk011",
+          "bytes": 2097152,
+          "sha256": "963b077cedb1b9641e149d9559fc73f9489cf4b897918f33c120ce9675ba8944"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk000",
+          "bytes": 8388608,
+          "sha256": "d5583d8e3d4654ba97f155f7e5532144759c8f47f79da5fe54fc4de0f6f321cf"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk001",
+          "bytes": 8388608,
+          "sha256": "e49b6be8d7e9e201bdb8c57ed76e9175b1f5c73d6b4072638ff0bcb9c33d83ed"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk002",
+          "bytes": 8388608,
+          "sha256": "a31aa695f778ef24391342fd7e41a74deb8506ce49648188ea03c6d4fa3b4f65"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk003",
+          "bytes": 8388608,
+          "sha256": "5a6d48937b9b7467217f4822f95dab50fdc73c5838b8bfea4a12118d6e60fe17"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk004",
+          "bytes": 8388608,
+          "sha256": "e31e894d032b03cfedf5d40706098e124e5084cc77b74741ce2d15fba79608ae"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk005",
+          "bytes": 8388608,
+          "sha256": "e18aa4630a9291a28e1b85b19372fd8ea5c2dc76eaa62f65cd95a4d2b531f491"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk006",
+          "bytes": 8388608,
+          "sha256": "4a1dde234260e4da02fad933297e968d0cd4c456417656f65614b0dc5a7cb361"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk007",
+          "bytes": 8388608,
+          "sha256": "b372d36e046a4f40f674632cbea1ac37513a455845ffd056a4e0195bb3c95525"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk008",
+          "bytes": 8388608,
+          "sha256": "d4b66566575bbe9cbafa630574600b634377e470032ff7f5272afe6a22c662f8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk009",
+          "bytes": 8388608,
+          "sha256": "8cc66ad81503b00df095211dab43e2d6995ed6f25724d6c55a37000c39cb5f82"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk010",
+          "bytes": 8388608,
+          "sha256": "4e802e828edb7617899ea4aa7714c58788a3830e4ef1908839c372a45b9fba05"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part015.chunk011",
+          "bytes": 2097152,
+          "sha256": "d0a81def3095184c707eb3b5de428c17c673cc2cb66e0cf67249f9ffc601aacd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk000",
+          "bytes": 8388608,
+          "sha256": "1f8ba16d2939418a1785e486f8d8ec08885b0c366beeb43420e67653a5a7b14c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk001",
+          "bytes": 8388608,
+          "sha256": "275c69212a9e8d1d61bef0b5f4e6072e73a3eb39622ea32ce5c1cfd63a0f9858"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk002",
+          "bytes": 8388608,
+          "sha256": "9ed851fabe72f3f7f8ff606fb9f30c5b36dfbd3c26f19895dd67becaf74ee985"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk003",
+          "bytes": 8388608,
+          "sha256": "51ef6bf58927df9823a1f259e78ef07af6002e913b32a51709811993dfc99182"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk004",
+          "bytes": 8388608,
+          "sha256": "e005086a05b4e6bf3b43935e16f7c3d4cfe4249f524bb748faafd92b5c860619"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk005",
+          "bytes": 8388608,
+          "sha256": "58f789b41ef682d8306f5adc62182be4012bcd6ee455909f6d4a6f8c58e0d623"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk006",
+          "bytes": 8388608,
+          "sha256": "4fdcb45b6be3833d538eed6a681448c8373d28b1814ae3acba474ab6874edaf9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk007",
+          "bytes": 8388608,
+          "sha256": "055adf70d417fa954cf7b899d270838f541a345604f31fdb6c81e994f08d8e94"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk008",
+          "bytes": 8388608,
+          "sha256": "23d2d79dd993063f6fc013df12c974ed321ff5e858d85c0fc37cf687107dfc39"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk009",
+          "bytes": 8388608,
+          "sha256": "a1d114d88b3ffb6edaa679c5d9eb81adbaec3caca4baa296263853cf60d576e9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk010",
+          "bytes": 8388608,
+          "sha256": "83a859af0dfe6370b7451f37c0a93a08008642215a82600be368ba037d7b4357"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part016.chunk011",
+          "bytes": 2097152,
+          "sha256": "dc136e08956bce9fd0231497542cde57aac114e0be2400a660648a283911c19c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk000",
+          "bytes": 8388608,
+          "sha256": "41363af3615f0cdf23e62e46f552892615c03fd6b9b403fec24fcc6d35984383"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk001",
+          "bytes": 8388608,
+          "sha256": "16ea67174dc385008d7398c6092ef022a7e075186cbff7cdd7e7793b4ea79175"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk002",
+          "bytes": 8388608,
+          "sha256": "c2ff9329e6f28a2ef7858a1108ca12583bf9e4456c4b853b65ba1acd07698dcd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk003",
+          "bytes": 8388608,
+          "sha256": "a36d63c851982e0ce5f4f4a919d1609ab5a0c8209fc25f04f6942f96c6d53e51"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk004",
+          "bytes": 8388608,
+          "sha256": "8fa2d6a2aff3e51b03e088f0130dafa5ec11d7cab433b6a85d24041eda6d4b71"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk005",
+          "bytes": 8388608,
+          "sha256": "647d9619797a5cd8dbe82cf8e434352c1bfa8648f5bb45d7c69c1cbff5652c13"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk006",
+          "bytes": 8388608,
+          "sha256": "355fdc039fc4998415168cd3394e5b7c2c14020e830f61c3c772de22dbb5eefa"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk007",
+          "bytes": 8388608,
+          "sha256": "75d4ccac7f2348f8d4ed9d49bcb1b9b9748254deecab8066ae83d58e2a8ac75d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk008",
+          "bytes": 8388608,
+          "sha256": "088bd9c76a62eceebc2028eef912e26de0271cea6900dff7fc88cc006a26d27c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk009",
+          "bytes": 8388608,
+          "sha256": "76b0de2a67246f332410fc5de035acacd2976fe191af68508fec18a9e48256c0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk010",
+          "bytes": 8388608,
+          "sha256": "8fba51c136a3207221063fbff59072c49c2326930a15e4a475e8b072f020f159"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part017.chunk011",
+          "bytes": 2097152,
+          "sha256": "5edf08b403088cb218b7773b5c9bd9c9236dfed00e89658b1c35115b5032d0a5"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk000",
+          "bytes": 8388608,
+          "sha256": "ca08c94f026cbb95f6d145f5452498ee35b231d6b09d71ca01e7f3b507126a6e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk001",
+          "bytes": 8388608,
+          "sha256": "1e8434862e3261302e8f1991206138730daf6493d8fca66e603599ff8742fb7c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk002",
+          "bytes": 8388608,
+          "sha256": "b10c19943390fee872b56f15c90e41ed2a6c8ff9fcf7b2e873913a32027e9eb8"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk003",
+          "bytes": 8388608,
+          "sha256": "b5dcacadc26f05816e57566e4d36b8c21479381de82c546aa03c31ad50fe2053"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk004",
+          "bytes": 8388608,
+          "sha256": "4513592a25da6096c226894f99d32bf3ccf91e7e8c786082362e2d0aecf8f07b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk005",
+          "bytes": 8388608,
+          "sha256": "fd33f5f8160b0e3fa0745c1a4cb87d166ee22d6606b4c56e7898af0946a49b36"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk006",
+          "bytes": 8388608,
+          "sha256": "c31a4892d726f4fe4578126b39398616f0c1fe9c48d0ddcce02edbd7d51326ed"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk007",
+          "bytes": 8388608,
+          "sha256": "99942fc1739bae46e569507a41619698518ed8069011b8c44b5f20b398962a85"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk008",
+          "bytes": 8388608,
+          "sha256": "592482078aa9a403aaa4b12d8b3a13f8aa60ff0cf2c830942db4649fade53dbd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk009",
+          "bytes": 8388608,
+          "sha256": "cdd368ca778777dac562f73f9c3e2a7cbbe8302de225ff2bede6de50216a497b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk010",
+          "bytes": 8388608,
+          "sha256": "a4a982eb1fce3ac53cf31ce5a021fb6ddd388e54c150f26ea84b72ec3415d8fb"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part018.chunk011",
+          "bytes": 2097152,
+          "sha256": "bcef4a2d7894cd52f34adddb8efd46eacddfc0765a1f7132e458f9cb4c6f8efe"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk000",
+          "bytes": 8388608,
+          "sha256": "c6d32286d25fc2be83a2bb53862a79a418729fe01336a1af9e68f8ae8c10c2d0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk001",
+          "bytes": 8388608,
+          "sha256": "f1c8bc456ddd3b520dd01892c7da69589e20e12394066caf4e686546dae8397a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk002",
+          "bytes": 8388608,
+          "sha256": "f751e9ed9405d835a29d1e0ce6f9bc1047ca987ae2e96710420acc4138187358"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk003",
+          "bytes": 8388608,
+          "sha256": "ec80c32e8953940efecaac767201ac458c3447192b324f76fc9819b5cdfb77f9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk004",
+          "bytes": 8388608,
+          "sha256": "7370b382008ecae0877de99855ead1fb18c98ea313d79be431e822acc1be9143"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk005",
+          "bytes": 8388608,
+          "sha256": "3da8632d982f99d012c55fe4daf05640827d922b76d233b23b452255365fd50b"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk006",
+          "bytes": 8388608,
+          "sha256": "4cb505bf253dbede8646fa3391ca0eadb7d6fe5b356ebd4a71dc9ea44b715235"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk007",
+          "bytes": 8388608,
+          "sha256": "48523bc34e1bc07fcc3664fd12e4635bfc14493a61f82ce37129fd199db8b18c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk008",
+          "bytes": 8388608,
+          "sha256": "994081f9ee9ebca286d59b90e4b09091d5b7af724039159fbbbddee8996d8ba2"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk009",
+          "bytes": 8388608,
+          "sha256": "22c051cb61d99fa888e833d202aa6fa4451d8c593dbf4dca7d2a62e4177afb59"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk010",
+          "bytes": 8388608,
+          "sha256": "af80be59229a53f8f1449a3f32ae41c3d1aa8ee7aceff9f835bd61be67578f9e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part019.chunk011",
+          "bytes": 2097152,
+          "sha256": "a001f826d2093d1b7ef647602d102ed8b2cd06ab352afba2775996dbd159a72e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk000",
+          "bytes": 8388608,
+          "sha256": "ef88452d5cd7488c1db76d49c5c9c581408b0c09fdff607ce5dc5fe755d66f0c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk001",
+          "bytes": 8388608,
+          "sha256": "dffbd9f6bd05b219d24e6202558554a86c9a845efdeb6e9219c808ec48b97850"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk002",
+          "bytes": 8388608,
+          "sha256": "0e1edc7d65c379824fdc240dfdf951549e336adaede15b37dc2ed7c4240d2053"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk003",
+          "bytes": 8388608,
+          "sha256": "b8b7a3e00f3dffb8227fef810760f0e64044f292fc8dc6ccfb21f48c51ad69c9"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk004",
+          "bytes": 8388608,
+          "sha256": "445ca88301cbf77f6527679b2127636229d7260284818302f5102199fa05bf24"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk005",
+          "bytes": 8388608,
+          "sha256": "1154d0161a40991d8b3a76ff99fdb0bef9f06d7e852f934442fa46f0e5610b5f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk006",
+          "bytes": 8388608,
+          "sha256": "a943b81d55b739b4dd3fda4a32fef74333e7c1873f37f072bfcf53e2c856d0f4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk007",
+          "bytes": 8388608,
+          "sha256": "32e6ff1aaaca51d48ca8089400dbd7a223e5fbb4867332cbaf0da62e45baa2bd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk008",
+          "bytes": 8388608,
+          "sha256": "ebe710271fdaba0dd2dbbdeb094668af2809f5ad6b05bdec0b55a03899397ce3"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk009",
+          "bytes": 8388608,
+          "sha256": "9e7953f8bca93d3d55e31d41ea2c2e839b23800093bd9f6d81f6442533ccc2f4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk010",
+          "bytes": 8388608,
+          "sha256": "05fffa301436b57e8d431cb370ebdd63c286fe33b78439883b558b7d61773838"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part020.chunk011",
+          "bytes": 2097152,
+          "sha256": "2ca4a9b2f49cf727fb25899c8808a6ae0afaabb1670633c83fe31ebd80c1345f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk000",
+          "bytes": 8388608,
+          "sha256": "4bf024f75004b00d01b73abc15af756ea0b06ee38540db5c34e5284c19077fa6"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk001",
+          "bytes": 8388608,
+          "sha256": "f877592aad1cace89b242c83d969fd0568d93331e4a8088f5f1ca882897d2858"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk002",
+          "bytes": 8388608,
+          "sha256": "dd766dca460569a082dd3a3fb3ed3aeb4c1b186867d9d2f33e6d14d848ee7ae4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk003",
+          "bytes": 8388608,
+          "sha256": "eaefa044bad65a35d8b941638a7c1402aab9c22c8b0c869bf9a1819c21580a53"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk004",
+          "bytes": 8388608,
+          "sha256": "edcb8793f17a51cd99a1672fe615830d8818d8cccbb2fd8e2d141162b107a4d4"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk005",
+          "bytes": 8388608,
+          "sha256": "4bad023f75f1590bbfd7f40a29d714395cc5fae261b6b0bf1b67c29acd7c68ad"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk006",
+          "bytes": 8388608,
+          "sha256": "b0abf70a5539b19ddeffff3b4d3059679ca0a60d3452e20e61b7cddf162bb631"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk007",
+          "bytes": 8388608,
+          "sha256": "002cd7b045528751df92e334aff90e66a4054424ef52756084670ce391959e54"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk008",
+          "bytes": 8388608,
+          "sha256": "3d89689bc2892b30fae2f69c043652b6c77ccb6a6f172627a1ffd20807fb75ca"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk009",
+          "bytes": 8388608,
+          "sha256": "eeb5d980cf5eacff339ebee13aaddebabaa4a9b00a1a2d90dce74775b564700e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk010",
+          "bytes": 8388608,
+          "sha256": "f61fab1b84ba2bf7154383918445151c631716071aa50a1c79421687da5d00fd"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part021.chunk011",
+          "bytes": 2097152,
+          "sha256": "269c3ce70ff12bb8bb7e589bc2185771382452cb2cdd74e30f117c261a3799a0"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk000",
+          "bytes": 8388608,
+          "sha256": "faee5560538878de085899d88213035537648396f2f04ed02f94285b604f639d"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk001",
+          "bytes": 8388608,
+          "sha256": "d04914e34454c3773aa3232825922e6cec01a4dd6c6530e7cd9d8caf26a45cb1"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk002",
+          "bytes": 8388608,
+          "sha256": "7400ae0cd3f46056f7d1f09b4958e1d1a0836f40fccd58f0af15fe035eec2a33"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk003",
+          "bytes": 8388608,
+          "sha256": "34e07de2ed077e26124080642607d2fbb6f7b8141d4e17063a4bcaf04d3b484a"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk004",
+          "bytes": 8388608,
+          "sha256": "563b4e2d6d9fa29e75323c410e9b434227ac4ba8f142944acda3f460d759e3bc"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk005",
+          "bytes": 8388608,
+          "sha256": "832f2fbb37dfaa7344832127077dfdc4a5d779abc01f92ff2a6b3c2aaf713a31"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk006",
+          "bytes": 8388608,
+          "sha256": "2b218d36a6f0dfcd489bbf38f7ed306d32667c63120e9623893a7b2971b37a2e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk007",
+          "bytes": 8388608,
+          "sha256": "5bb39008063d28bd33623181e67a3383ddba4549f64303f4c82a765c53183521"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk008",
+          "bytes": 8388608,
+          "sha256": "78d8acdcd42c937e820a0bd5504e92ad5908ece1688b5845094b8a519fb50b29"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk009",
+          "bytes": 8388608,
+          "sha256": "17f9289448f1b3114b84df519e5ca9f5895b9cbd0ebfdd807c57234f3a79c89c"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk010",
+          "bytes": 8388608,
+          "sha256": "4a6f8923d11920cce063d273689492541a8b572c33e3c4f53fe7fc016f379d3e"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part022.chunk011",
+          "bytes": 2097152,
+          "sha256": "0e2e8fb75d2f07ba8b2a13da92bcf95ceb350ff4b071f0afa26531756a6cee93"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk000",
+          "bytes": 8388608,
+          "sha256": "88f9dc640b4006c5617b69c9e7e7de0fa7bf0e9911afc4e1fcd71035244b1930"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk001",
+          "bytes": 8388608,
+          "sha256": "67e1fd699224e552db47cb2f7c5f7288de1eda9f6e612a16c4f04ae62dd5404f"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk002",
+          "bytes": 8388608,
+          "sha256": "4c7d14713942c30737cc05e92781b84cd5abe296c516f34b89c75d1c68f38b62"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk003",
+          "bytes": 8388608,
+          "sha256": "063ecfa3563b6888c00e1881562ace8fcbbfd1d8bcfe247234e48f1a29c76afc"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk004",
+          "bytes": 8388608,
+          "sha256": "97c12653d1c6bb6b11a2b93453d23eafbebbd6a75926e3c182069823e6279838"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk005",
+          "bytes": 8388608,
+          "sha256": "29a3527a32e9b27187d97e02c152ad8538cd2908066ca7c638bb0a35cf663cce"
+        },
+        {
+          "path": "archives/utrecht.tar.zst.part023.chunk006",
+          "bytes": 3432891,
+          "sha256": "40573e7a4206a3efd052b95a53ead0b854fcd5c5de225b771b11c191895ce508"
+        }
+      ],
+      "files": {
+        "phase1_datasets/utrecht/data/filtered_pv_power_measurements_ac.csv": {
+          "bytes": 2985408767,
+          "sha256": "b9f699de17f0d0ca73be181f4895aa3d94da7a325331d32914ca5f425e8b47bb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/data/unfiltered_pv_power_measurements.csv": {
+          "bytes": 4802459927,
+          "sha256": "a19f1d0e2065939dcab22c6894de5fcef05e4033e3fe95534b3a07fa003c4caa",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/__init__.py": {
+          "bytes": 517,
+          "sha256": "7d8796fc2ee35504fdbb3a0080e33ce46a7612a61563f026e02afdb1bf0b70bb",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/example.py": {
+          "bytes": 3327,
+          "sha256": "d8448429df11f904df342c716b4bb3dd078d3190f058473dea3538c377606c8a",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/metadata.csv": {
+          "bytes": 22902,
+          "sha256": "c13bc26674125d93a7416fc0cc92196125eb1af3ff91292ba761a93dba1fa563",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/metadata_units.csv": {
+          "bytes": 22221,
+          "sha256": "0a1f05725bd678aa5449df2220df9f4bfd2d29b87fdeed9a3a36e5ecb80ebaa0",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/qcpv.py": {
+          "bytes": 24587,
+          "sha256": "c0fbb6d8ae2f70923df06f4c228139d03d5dd1020041aeded6851cc57214e9b3",
+          "matches_prior_audit": true
+        },
+        "phase1_datasets/utrecht/others/qcpv.zip": {
+          "bytes": 10712,
+          "sha256": "5e1841cb0783d7b4921d03825182e8a7c7f5ba7d161af2c807a7be1c6a5e3e24",
+          "matches_prior_audit": true
+        }
+      }
+    }
+  ]
+}
