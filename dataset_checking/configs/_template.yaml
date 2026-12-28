@@ -17,10 +17,9 @@ channels:                        # only these channels are read and checked
   temperature: {min: -40, max: 60}
   power: {min: 0}                # leave out min or max if there is no physical limit
   # humidity: {min: 0, max: 100, flag: humidity_flag, accepted_flags: [0]}   # the publisher's quality flag
-channels_together: true          # false: each channel has its own segments and windows
+channels_together: true          # false: each channel has its own segments
 
-windows:
-  length: 256                    # in readings
-  stride: 256                    # leave out for windows that do not overlap
-  max_gap: 0                     # longest hole, in readings, that may stay inside; 0 = every hole cuts
-  max_missing_share: 1.0         # largest share of missing readings in a window, e.g. 0.05
+segments:
+  min_length: 300                # smallest number of real readings in a segment
+  max_gap: 0                     # longest hole, in readings, that may stay inside a segment
+                                 # 0 = every hole cuts, unlimited = a hole never cuts

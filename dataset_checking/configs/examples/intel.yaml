@@ -5,4 +5,4 @@ group_column: source_file
 read_options: {sep: " ", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
 channels:
   temperature: {min: 0, max: 45}
-windows: {length: 300, max_gap: 10}
+segments: {min_length: 300, max_gap: 10}

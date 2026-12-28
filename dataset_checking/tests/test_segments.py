@@ -1,16 +1,16 @@
-"""Gaps, segments and windows."""
+"""Gaps and segments."""
 import numpy as np
 import pandas as pd
 import pytest
 
 from fyp_checker.checker import check
-from fyp_checker.settings import Limits, Settings, TimeAxis, WindowSize
+from fyp_checker.settings import Limits, Settings, TimeAxis, SegmentRule
 
 
 def make_settings(length=10, channels=None, tolerance="0s", **changes):
-    windows = {name: changes.pop(name) for name in ("stride", "max_gap", "max_missing_share") if name in changes}
+    max_gap = changes.pop("max_gap", 0)
     return Settings(file="d.csv", time=TimeAxis("time", "1min", tolerance), channels=channels or {"v": Limits(0, 1000)},
-                    windows=WindowSize(length, **windows), **changes)
+                    segments=SegmentRule(length, max_gap), **changes)
 
 
 def make_table(rows=100, **columns):
@@ -27,9 +27,7 @@ def test_a_period_is_used_only_once():
     table.loc[70:, "time"] += pd.Timedelta("50min30s")
     report = check(table, make_settings())
     assert rows_of(report.segments) == [[0, 69], [89, 119]]
-    assert report.summary["windows_kept"] == 10
-    ordered = report.windows.sort_values("start")
-    assert (ordered["start"].iloc[1:].values > ordered["end"].iloc[:-1].values).all()
+    assert report.segments.loc[1, "start"] > report.segments.loc[0, "end"]
 
 
 def test_parts_in_the_wrong_order_are_both_kept():
@@ -55,16 +53,9 @@ def test_unreadable_time_alone_is_not_a_gap():
 def test_lost_records_are_counted():
     report = check(make_table().drop(index=[50]).reset_index(drop=True), make_settings())
     assert report.summary["lost_records"] == 1
-    assert (report.summary["windows_kept"], report.summary["windows_if_no_problem"]) == (9, 10)
     month = make_table()
     month.loc[50:, "time"] += pd.Timedelta("30D")
     assert check(month, make_settings()).summary["lost_records"] == 30 * 24 * 60
-
-
-def test_total_is_not_given_when_it_means_nothing():
-    table = make_table(20)
-    table.loc[10, "v"] = np.nan
-    assert check(table, make_settings(length=9, stride=20)).summary["windows_if_no_problem"] is None
 
 
 @pytest.mark.parametrize("stored_as", ["empty cells", "lost records", "both"])
@@ -78,14 +69,23 @@ def test_small_holes_may_stay_inside(stored_as, max_gap, segments):
     assert len(report.segments) == segments
     if segments == 1:
         assert report.segments.loc[0, ["readings", "missing"]].tolist() == [96, 4]
-        assert report.windows["missing"].tolist() == [0, 0, 0, 0, 4, 0, 0, 0, 0, 0]
+        assert (report.summary["readings_in_segments"], report.summary["missing_in_segments"]) == (96, 4)
 
 
-def test_window_with_too_many_missing_readings():
+def test_unlimited_gap_never_cuts_at_a_hole():
     table = make_table()
-    table.loc[42:45, "v"] = np.nan
-    assert check(table, make_settings(max_gap=4, max_missing_share=0.4)).summary["windows_kept"] == 10
-    assert check(table, make_settings(max_gap=4, max_missing_share=0.3)).summary["windows_kept"] == 9
+    table.loc[20:79, "v"] = np.nan
+    assert len(check(table, make_settings(max_gap=59)).segments) == 2
+    assert len(check(table, make_settings(max_gap="unlimited")).segments) == 1
+    table.loc[90, "v"] = -5  # a wrong value still does
+    assert rows_of(check(table, make_settings(length=5, max_gap="unlimited")).segments) == [[0, 89], [91, 99]]
+
+
+def test_length_counts_real_readings():
+    table = make_table(12)
+    table.loc[1:10, "v"] = np.nan  # 12 minutes, but only 2 readings
+    assert len(check(table, make_settings(length=3, max_gap="unlimited")).segments) == 0
+    assert len(check(table, make_settings(length=2, max_gap="unlimited")).segments) == 1
 
 
 @pytest.mark.parametrize("value", [-5, np.inf, "err"])
@@ -107,10 +107,9 @@ def test_publisher_flags():
 def test_channels_together_or_apart():
     table = make_table(empty=np.nan)
     channels = {"v": Limits(0, 1000), "empty": Limits(0, 1)}
-    assert check(table, make_settings(channels=channels)).summary["windows_kept"] == 0
+    assert check(table, make_settings(channels=channels)).summary["segments"] == 0
     report = check(table, make_settings(channels=channels, channels_together=False))
     assert report.segments["channel"].tolist() == ["v"]
-    assert report.summary["windows_kept"] == 10
     assert report.summary["problems_by_channel"] == {"empty": {"missing": 100}}
 
 
@@ -137,8 +136,10 @@ def test_rules_hold_on_random_tables(seed):
     """A slow reading of the rules, minute by minute, on tables with every kind of hole."""
     random = np.random.default_rng(seed)
     table = random_table(random)
-    max_gap, share = int(random.integers(0, 6)), float(random.choice([0.1, 0.3, 1.0]))
-    report = check(table, make_settings(max_gap=max_gap, max_missing_share=share, stride=int(random.integers(1, 11))))
+    max_gap = random.choice([0, 1, 3, 5, 50, "unlimited"]).item()
+    max_gap = max_gap if max_gap == "unlimited" else int(max_gap)
+    longest = np.inf if max_gap == "unlimited" else max_gap
+    report = check(table, make_settings(max_gap=max_gap))
     minute = pd.Timedelta("1min")
     taken = []
     for segment in report.segments.itertuples():
@@ -147,14 +148,9 @@ def test_rules_hold_on_random_tables(seed):
         assert not (part["v"] < 0).any()
         readings = part.loc[part["v"].notna(), "time"]
         assert readings.iloc[[0, -1]].tolist() == [segment.start, segment.end]
-        assert (readings.diff().iloc[1:] <= (max_gap + 1) * minute).all()
-        assert segment.readings == len(readings)
+        assert (readings.diff().iloc[1:] / minute <= longest + 1).all()
+        assert segment.readings == len(readings) >= 10
         assert segment.missing == round((segment.end - segment.start) / minute) + 1 - len(readings)
         taken.append((segment.start, segment.end))
     taken.sort()
     assert all(end < start for (_, end), (start, _) in zip(taken, taken[1:]))
-    for window in report.windows.itertuples():
-        segment = report.segments.loc[window.segment]
-        assert segment.start_row <= window.start_row <= window.end_row <= segment.end_row
-        present = table.loc[window.start_row:window.end_row, "v"].notna().sum()
-        assert window.missing == 10 - present and window.missing <= share * 10 + 1e-9
