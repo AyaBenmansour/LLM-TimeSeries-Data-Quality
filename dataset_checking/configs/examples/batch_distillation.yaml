@@ -5,4 +5,4 @@ time: {column: Time, interval: 1s, format: "%H:%M:%S"}
 group_column: source_file
 channels:
   T702: {min: -5, max: 250}
-windows: {length: 300, max_gap: 10}
+segments: {min_length: 300, max_gap: 10}

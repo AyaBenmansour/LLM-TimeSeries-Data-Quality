@@ -7,4 +7,4 @@ These settings show how to read files with a special layout. They are not needed
 python -m fyp_checker intel --configs configs/examples --data ../phase1_datasets
 ```
 
-The window length of 300 is only an example. `max_gap: 10` is our rule for drift, bias and scaling.
+The numbers under `segments` are only examples. The team has not decided yet how to treat existing gaps.

@@ -4,12 +4,12 @@ import pytest
 
 from fyp_checker.checker import check
 from fyp_checker.reader import read_table
-from fyp_checker.settings import Limits, Settings, TimeAxis, WindowSize
+from fyp_checker.settings import Limits, Settings, TimeAxis, SegmentRule
 
 
 def make_settings(length=4, **changes):
     options = dict(file="data.csv", time=TimeAxis("time", "1h"), channels={"power": Limits(0, 100)},
-                   windows=WindowSize(length))
+                   segments=SegmentRule(length))
     return Settings(**{**options, **changes})
 
 
@@ -23,27 +23,27 @@ def problems_of(report):
     return report.summary["problems"]
 
 
-def window_rows(report):
-    return list(zip(report.windows["start_row"], report.windows["end_row"]))
+def segment_rows(report):
+    return list(zip(report.segments["start_row"], report.segments["end_row"]))
 
 
 def test_clean_data_has_no_problem():
     report = check(make_table(), make_settings())
     assert problems_of(report) == {}
-    assert window_rows(report) == [(0, 3), (4, 7), (8, 11)]
+    assert segment_rows(report) == [(0, 11)]
 
 
 @pytest.mark.parametrize("value, problem", [
     (-1, "impossible_value"), (101, "impossible_value"), (np.nan, "missing"), (-9999, "missing"),
     (np.inf, "infinite"), ("abc", "not_a_number"), ("?", "missing"),
 ])
-def test_bad_value_is_reported_and_never_in_a_window(value, problem):
+def test_bad_value_is_reported_and_never_in_a_segment(value, problem):
     table = make_table().astype({"power": object})
     table.loc[5, "power"] = value
     report = check(table, make_settings(missing_codes=[-9999, "?"]))
     assert problems_of(report) == {problem: 1}
     assert report.problems.loc[0, ["start_row", "end_row"]].tolist() == [5, 5]
-    assert window_rows(report) == [(0, 3), (6, 9)]
+    assert segment_rows(report) == [(0, 4), (6, 11)]
 
 
 def test_limits_are_accepted_values():
@@ -52,10 +52,10 @@ def test_limits_are_accepted_values():
     assert problems_of(check(table, make_settings())) == {}
 
 
-def test_no_window_crosses_a_gap():
+def test_no_segment_crosses_a_gap():
     report = check(make_table().drop(index=[5]).reset_index(drop=True), make_settings())
     assert problems_of(report) == {"gap": 1}
-    assert window_rows(report) == [(0, 3), (5, 8)]
+    assert segment_rows(report) == [(0, 4), (5, 10)]
 
 
 def test_duplicate_timestamps_are_excluded():
@@ -63,7 +63,7 @@ def test_duplicate_timestamps_are_excluded():
     table.loc[5, "time"] = table.loc[4, "time"]
     report = check(table, make_settings())
     assert problems_of(report)["duplicate_timestamp"] == 2
-    assert window_rows(report) == [(0, 3), (6, 9)]
+    assert segment_rows(report) == [(0, 3), (6, 11)]
 
 
 def test_invalid_timestamp_is_excluded():
@@ -71,15 +71,15 @@ def test_invalid_timestamp_is_excluded():
     table.loc[5, "time"] = pd.NaT
     report = check(table, make_settings())
     assert problems_of(report) == {"invalid_timestamp": 1}
-    assert window_rows(report) == [(0, 3), (6, 9)]
+    assert segment_rows(report) == [(0, 4), (6, 11)]
 
 
-def test_no_window_crosses_a_step_back_in_time():
+def test_no_segment_crosses_a_step_back_in_time():
     table = make_table()
     table["time"] = [*table["time"][6:], *table["time"][:6]]
     report = check(table, make_settings())
     assert problems_of(report) == {"out_of_order": 1}
-    assert window_rows(report) == [(0, 3), (6, 9)]
+    assert segment_rows(report) == [(0, 5), (6, 11)]
 
 
 def test_tolerance_accepts_small_irregularities():
@@ -95,20 +95,14 @@ def test_groups_are_checked_separately():
     table = table.sort_values("time", kind="stable", ignore_index=True)
     report = check(table, make_settings(group_column="node"))
     assert problems_of(report) == {}
-    assert report.windows["group"].tolist() == ["a", "b"]
+    assert report.segments["group"].tolist() == ["a", "b"]
 
 
 def test_a_problem_in_one_channel_excludes_the_row():
     table = make_table(wind=1.0)
     table.loc[5, "wind"] = -3
     report = check(table, make_settings(channels={"power": Limits(0, 100), "wind": Limits(min=0)}))
-    assert window_rows(report) == [(0, 3), (6, 9)]
-
-
-def test_overlapping_windows():
-    report = check(make_table(8), make_settings(windows=WindowSize(4, stride=2)))
-    assert window_rows(report) == [(0, 3), (2, 5), (4, 7)]
-    assert report.summary["windows_if_no_problem"] == 3
+    assert segment_rows(report) == [(0, 4), (6, 11)]
 
 
 @pytest.mark.parametrize("suffix", [".csv", ".parquet", ".nc"])

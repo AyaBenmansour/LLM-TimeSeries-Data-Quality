@@ -73,7 +73,7 @@ def sha256(path: Path) -> str:
 
 def save(report: Report, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    for name in ("problems", "segments", "windows"):
+    for name in ("problems", "segments"):
         getattr(report, name).to_csv(folder / f"{name}.csv", index=False)
     text = json.dumps(report.summary, indent=2, ensure_ascii=False, default=str)
     (folder / "summary.json").write_text(text, encoding="utf-8")
@@ -81,10 +81,9 @@ def save(report: Report, folder: Path) -> None:
 
 def print_summary(report: Report, folder: Path) -> None:
     summary = report.summary
-    possible = summary["windows_if_no_problem"]
     print(f"  rows usable   {summary['usable_rows']:,} of {summary['rows']:,}")
-    print(f"  segments      {summary['segments']:,}")
-    print(f"  windows kept  {summary['windows_kept']:,}" + ("" if possible is None else f" of {possible:,}"))
+    print(f"  segments      {summary['segments']:,}, with {summary['readings_in_segments']:,} readings "
+          f"and {summary['missing_in_segments']:,} missing")
     for channel, problems in summary["problems_by_channel"].items():
         for problem, count in problems.items():
             print(f"  {problem:<21}{count:>9,}  {channel}")

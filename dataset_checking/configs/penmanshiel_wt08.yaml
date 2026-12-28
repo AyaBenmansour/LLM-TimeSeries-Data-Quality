@@ -15,5 +15,5 @@ channels:
   Rotor speed (RPM): {min: 0, max: 20.5}
   Generator RPM (RPM): {min: 0, max: 2160}
 
-windows:
-  length: 128
+segments:
+  min_length: 128

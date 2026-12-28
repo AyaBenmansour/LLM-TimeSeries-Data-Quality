@@ -30,22 +30,24 @@ It reads `.csv`, `.txt`, `.tsv`, `.dat`, `.data` (also `.gz`), `.parquet` and `.
 | Impossible values | `impossible_value` (outside the `min` / `max` of the channel) |
 | Publisher's flags | `rejected_by_flag` (the flag is not one of `accepted_flags`) |
 
-## Segments and windows
+## Segments
 
 A **segment** is a long piece without problems. Our defects are injected into segments.
-A **window** is a part of a segment with a fixed length. Pieces shorter than one window are left out.
+A piece with fewer than `min_length` real readings is left out.
+
+The checker does not cut windows. Windows are cut later, after the injection, so changing their length never
+changes the segments.
 
 | What is found | Effect |
 | --- | --- |
-| Missing value or lost record | A hole. It cuts the segment if it is longer than `max_gap` readings (default 0: every hole cuts) |
+| Missing value or lost record | A hole. It cuts if it is longer than `max_gap` readings. `0`: every hole cuts (default). `unlimited`: a hole never cuts |
 | Any other problem | Always cuts, and the row is left out |
 | Time that goes back | Cuts. A period that an earlier segment covers is not used again |
 
-A lost record and an empty cell count the same, so a window always covers the same duration.
-Holes stay holes: they are listed and never filled.
+A lost record and an empty cell count the same. Holes stay holes: they are listed and never filled.
 
-By default, a problem in one channel excludes the row for all channels, because windows show them together.
-With `channels_together: false`, each channel has its own segments and windows.
+By default, a problem in one channel excludes the row for all channels.
+With `channels_together: false`, each channel has its own segments.
 
 ## Results, in `results/<dataset>/`
 
@@ -53,13 +55,11 @@ With `channels_together: false`, each channel has its own segments and windows.
 | --- | --- |
 | `problems.csv` | Every problem: channel, time, rows, and the number of records lost in a gap |
 | `segments.csv` | Every segment, with its number of readings and of missing readings |
-| `windows.csv` | Every window, with its segment and its number of missing readings |
 | `summary.json` | The counts, the warnings, the settings, the SHA-256 of the data and the library versions |
 
 - A new run replaces the results of the same dataset. Rename the folder to keep them.
 - Row numbers start at 0 and do not count the header or blank lines. With `group_column: source_file` they start
   again in each file; when several files make one series, they count on from file to file.
-- "Windows kept X of Y": Y is the number of windows if the series had no problem at all, lost records included.
 - The program ends with an error code if a dataset could not be checked. The other datasets are still checked.
 
 ## Limits
