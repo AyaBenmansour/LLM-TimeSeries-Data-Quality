@@ -4,6 +4,20 @@ This independent branch contains **only the five locally available Phase 1 sourc
 
 The original files, including the publisher's ZIP archives and the benchmark's raw/interpolated/non-interpolated data, are preserved byte-for-byte. The Utrecht folder also includes the original metadata and quality-control companion code. The snapshot is not a new cleaned reference or a complete copy of every publisher's downloadable record.
 
+## Browse the archived datasets
+
+Each dataset has a separate folder with its compressed parts and a README that lists the exact original file tree.
+
+| Dataset | Original files | Compressed parts |
+| --- | ---: | ---: |
+| [batch_distillation_plant](archives/batch_distillation_plant/) | 6 | 10 |
+| [eye2sky](archives/eye2sky/) | 1 | 5 |
+| [intel](archives/intel/) | 270 | 4 |
+| [sensorscope](archives/sensorscope/) | 164 | 2 |
+| [utrecht](archives/utrecht/) | 8 | 283 |
+
+The individual CSV, TXT and original ZIP files are recovered by restoration, not shown as extracted GitHub files.
+
 ## Retrieve and restore
 
 Clone only this branch into a separate folder:

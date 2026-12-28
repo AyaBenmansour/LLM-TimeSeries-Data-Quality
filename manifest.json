@@ -9,52 +9,52 @@
       "sha256": "8821fbeece84df3a491eeb42907b7ae1c62cff3eda67a86eca9c3b5208b141d9",
       "parts": [
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk000",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk000",
           "bytes": 8388608,
           "sha256": "91f3c4f7af38789155cc4fdb1c1e48530aebf6d070e078f19468840bc06d133c"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk001",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk001",
           "bytes": 8388608,
           "sha256": "f1861f52fb5e6ea0581a8d64980690ed657e7da3c9f05fd86fdd1471f19b6072"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk002",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk002",
           "bytes": 8388608,
           "sha256": "8539c88b64a3f5cc0b2b0940418d329962d930fb5a79e8b93d98881e54c781ee"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk003",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk003",
           "bytes": 8388608,
           "sha256": "40aee1c0fd9882362c79f80d3fe1d6e5781e830157040a7041aaeef2d2139e89"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk004",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk004",
           "bytes": 8388608,
           "sha256": "0c5fd8875422a73d722ce17e524b63b57ecdccc0f6d765fd5676f463d100bd2e"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk005",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk005",
           "bytes": 8388608,
           "sha256": "3e4d76fba82bc3b778045f1d9af6c0f229d688e06f63a699b2e61ad0d3d8616a"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk006",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk006",
           "bytes": 8388608,
           "sha256": "03e2a76071fce511ed53179624e37663ac16b5591a0aa435352954f8ae78017e"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk007",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk007",
           "bytes": 8388608,
           "sha256": "decb7e52078b71c90ff717531ae23f93cb2b7092ab935afda50d1840180f054f"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk008",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk008",
           "bytes": 8388608,
           "sha256": "cd9f5bcfdb6916fa8ca1955f6b96d501b28cc4df9d2964c067d284aa1fddfedf"
         },
         {
-          "path": "archives/batch_distillation_plant.tar.zst.part000.chunk009",
+          "path": "archives/batch_distillation_plant/batch_distillation_plant.tar.zst.part000.chunk009",
           "bytes": 973284,
           "sha256": "ea726fa273cf14722cfc79934ff93bc8ac7b4f5bbec7859c11e5fc423623445e"
         }
@@ -99,27 +99,27 @@
       "sha256": "f1d00ad3a171dc079d8689442cac970a9f9e34eb2f4c359eb76ab76aef4cc5ea",
       "parts": [
         {
-          "path": "archives/eye2sky.tar.zst.part000.chunk000",
+          "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk000",
           "bytes": 8388608,
           "sha256": "ee1300a4991e6aa660cf163ccc510c449167798e8f51a1126dddf6c17ba36530"
         },
         {
-          "path": "archives/eye2sky.tar.zst.part000.chunk001",
+          "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk001",
           "bytes": 8388608,
           "sha256": "abf2e71ed3bbdbbdc7e50e490883774396b759fe3be7228b28f0a2c93c8a2f31"
         },
         {
-          "path": "archives/eye2sky.tar.zst.part000.chunk002",
+          "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk002",
           "bytes": 8388608,
           "sha256": "3cccddf15db91fd96605f20c2a255e690e7fe8061f4aa14481a69b82a3097a30"
         },
         {
-          "path": "archives/eye2sky.tar.zst.part000.chunk003",
+          "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk003",
           "bytes": 8388608,
           "sha256": "1347d99bfc2d11dbc94185315e595380e3b11ce7175bcb1d3013f4bef06d46e7"
         },
         {
-          "path": "archives/eye2sky.tar.zst.part000.chunk004",
+          "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk004",
           "bytes": 3781189,
           "sha256": "a562a5bf7804b86881ebabca781fa55707f3a812d099de1d9009ef39ef0777b2"
         }
@@ -139,22 +139,22 @@
       "sha256": "5091c0e3eb6320c4d1dba8a6c4b827f9e1f3b75a9dcba13eb8762fa52a58c408",
       "parts": [
         {
-          "path": "archives/intel.tar.zst.part000.chunk000",
+          "path": "archives/intel/intel.tar.zst.part000.chunk000",
           "bytes": 8388608,
           "sha256": "c38a72a231e3d2fba6dd3168f1bbebb6a24ed9c96a53731a85694062c58dbf39"
         },
         {
-          "path": "archives/intel.tar.zst.part000.chunk001",
+          "path": "archives/intel/intel.tar.zst.part000.chunk001",
           "bytes": 8388608,
           "sha256": "042b053407950e1ae77ebcad1eab09aebdaf5b491c3a7bcf87ed4e960ca10f8d"
         },
         {
-          "path": "archives/intel.tar.zst.part000.chunk002",
+          "path": "archives/intel/intel.tar.zst.part000.chunk002",
           "bytes": 8388608,
           "sha256": "d8d19cc3cb99f981cedf89d51d20fa0898a4bb62d252c397674ce5ef4ce5492a"
         },
         {
-          "path": "archives/intel.tar.zst.part000.chunk003",
+          "path": "archives/intel/intel.tar.zst.part000.chunk003",
           "bytes": 260048,
           "sha256": "73ac526a3e2b72e5bcfa432bf8b9074376535ebed12060abce5dce90c05fa83b"
         }
@@ -1519,12 +1519,12 @@
       "sha256": "420354d57a567649d0c930fec3b2fe8be85c75d542c069a272d24aba4f60f8be",
       "parts": [
         {
-          "path": "archives/sensorscope.tar.zst.part000.chunk000",
+          "path": "archives/sensorscope/sensorscope.tar.zst.part000.chunk000",
           "bytes": 8388608,
           "sha256": "36cf78af7860a2ac8a08a3d170eba1336b4931ca1b560212cab62d7eb8896916"
         },
         {
-          "path": "archives/sensorscope.tar.zst.part000.chunk001",
+          "path": "archives/sensorscope/sensorscope.tar.zst.part000.chunk001",
           "bytes": 7014016,
           "sha256": "64f390f4eed24acb438ea653b86e04196bc6791c44ee9fc02aebd39ae93cebd1"
         }
@@ -2359,1417 +2359,1417 @@
       "sha256": "8656532951b6aa3b78df59d53c2d92a0953bc481ca2fd805eb44956b8cf2871f",
       "parts": [
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk000",
           "bytes": 8388608,
           "sha256": "d8d8a8974b8d8f47fa13b7b9a976ea69d211c9b3e4728a913f1c1988dce0ecd2"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk001",
           "bytes": 8388608,
           "sha256": "6bf2b677af9aef40ee63c2e194b673037338cbe258fcc30d70ed77f8196fb1e1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk002",
           "bytes": 8388608,
           "sha256": "c31cdf16e4c5e680ecf217b889148b41a0352644648e47df98d6f41e63c3f3d4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk003",
           "bytes": 8388608,
           "sha256": "518cc56be5ea184f148b9474896b83bb480bded7eaa2636248585c932ae370c5"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk004",
           "bytes": 8388608,
           "sha256": "dee8c736b304aff641a5028d012191ecda8ea52fcdf177e273ad3bb4b58ba18d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk005",
           "bytes": 8388608,
           "sha256": "0abce6a82462326b0b349688100a3202ddc558010a5369817849a54099646fbb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk006",
           "bytes": 8388608,
           "sha256": "c3aadf1b93fe27aba839448fca11c4db89eee0e5cbd753cdbaa312d0ce036af1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk007",
           "bytes": 8388608,
           "sha256": "4ec5b2e655c99f46174cb0c4d906a1aa483bcaa7b6c5602fb5f7e600a0c2bc0e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk008",
           "bytes": 8388608,
           "sha256": "b94cca1531c47b86a430ed8a7375d69cc9f4fc430feb6bdd868454ea14a5337f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk009",
           "bytes": 8388608,
           "sha256": "fa8ca2dfc174a552605550e2c6398b8a69e877a9094c92d2ce8fdf266f7450c9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk010",
           "bytes": 8388608,
           "sha256": "eefe612199e95f3552adca3e32b793caa80504a031d73caafffa93e829dd9eb1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part000.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part000.chunk011",
           "bytes": 2097152,
           "sha256": "852b5253e0f134af457e407d5f8c399d6acb7d539ab3bdf80214e8cb5b0f3df2"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk000",
           "bytes": 8388608,
           "sha256": "38b75def37a9a0bdbb846aaeb21d7d8862892868c59900a413a7ad314b2b5c53"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk001",
           "bytes": 8388608,
           "sha256": "e26a754e1150d725f9adac185d1e5007acd94c65dbabd1c61d38c2b4a6983781"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk002",
           "bytes": 8388608,
           "sha256": "e886c87267cd275e5309d4866abcb168c2c5ffaf5995ba073bb9710a9d0068dd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk003",
           "bytes": 8388608,
           "sha256": "bf1872e8bb05ba989c8513f450ddd49d6022a4e69d83bc5fe41438839d15909e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk004",
           "bytes": 8388608,
           "sha256": "2916a2db2ddef67877f8fff5060d36bcda9adaf736086dd0815e1dbde37640dc"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk005",
           "bytes": 8388608,
           "sha256": "265a1bddc0a5992b8f3741b4364e020394e7843ca526bc4437a525310b652ceb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk006",
           "bytes": 8388608,
           "sha256": "d597e2d9dc43fdfda5acfbb8fbf06a3d4685356fc849f1e3bbaf0bc0aaeaac61"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk007",
           "bytes": 8388608,
           "sha256": "339bb3b2f799418c954d152e1c682730825aea3c46abc8982ff2fde570e67660"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk008",
           "bytes": 8388608,
           "sha256": "38280dcb648a7e816cd85f01311f8ffc11607a42668f453b26fbf57894aeeffb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk009",
           "bytes": 8388608,
           "sha256": "4b564d3607f1c786b742a34e8cad364779c2c93bc2602617d3f4adc90d8cea7b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk010",
           "bytes": 8388608,
           "sha256": "77ae3b532a7389d9b7dd5e831792185153a01693e80c120a3a4ab681519a73dc"
         },
         {
-          "path": "archives/utrecht.tar.zst.part001.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part001.chunk011",
           "bytes": 2097152,
           "sha256": "bd7fe0037952d16e8d4bb895c3c74132a19397a121cd4448d40132b60dea88d3"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk000",
           "bytes": 8388608,
           "sha256": "bb753191fb67fb5f772aaec5148c4cf8a02e97fba9935affdff20169f5fc5505"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk001",
           "bytes": 8388608,
           "sha256": "086254d81d46fe45d7267f8f02b4106d3a5ecfb9913196cc8988474f66507071"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk002",
           "bytes": 8388608,
           "sha256": "ff298b07adedfa5c72b58a72680d61b45c45af1b8bc7b9e3bee5308ae9ac8f85"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk003",
           "bytes": 8388608,
           "sha256": "370a8cc2a6e4b6f2dfc62c632534a0dff3995fd0c0a6fba021833fe7b8bb94c9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk004",
           "bytes": 8388608,
           "sha256": "9532c5acd7e3e08f5c9caa4d949604ca4da6404fa35fbdeb9a34ab386dc97faf"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk005",
           "bytes": 8388608,
           "sha256": "292147ffe48859bb93ec1b6e2bbd3218f372a369d782f680c3f9e5e7382e0dd9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk006",
           "bytes": 8388608,
           "sha256": "af0e40e5f14ea852b31046bfb4183f0eba5b2d51b69a941bd1d958f5dff3b60b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk007",
           "bytes": 8388608,
           "sha256": "b9fcb6cde604b383780f32fe1e19e22a2c018e4d18ccb7c79a284031e614adea"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk008",
           "bytes": 8388608,
           "sha256": "a261df2e1e8cbfa89aafd38bb7734e1fea364091dbf1299c4877f0cb557d4e74"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk009",
           "bytes": 8388608,
           "sha256": "0194e0d9a3595d83326c473b9ca02a05476804ca7f564f0a712a1c056de0bb01"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk010",
           "bytes": 8388608,
           "sha256": "374b959e7c01ee73354508e6c18f192c110bf7c6ff3b1f844ef625bfb4abcb06"
         },
         {
-          "path": "archives/utrecht.tar.zst.part002.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part002.chunk011",
           "bytes": 2097152,
           "sha256": "04b3f16b9088874f97ac0f5babda76b3c380497632f38c89f8e6bf88e733e48a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk000",
           "bytes": 8388608,
           "sha256": "acfb8cf667621983d25760f66e1573c60ecce02e63f34d05b38a392380fc3738"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk001",
           "bytes": 8388608,
           "sha256": "c2763f922b03fe3da8c55d82f8922974c08a3bd74eeed7f58778b899911899b4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk002",
           "bytes": 8388608,
           "sha256": "b0464f72080757b61333b23cf5a84c5c910e7f04a66e22002751df3ef2661edc"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk003",
           "bytes": 8388608,
           "sha256": "d216768c6e26cdf15f5fc76be85309141487b8049a04b143c35a30c99acb8750"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk004",
           "bytes": 8388608,
           "sha256": "5abbcf496d00139034265ad4b71bf2cb3f52c013a06084bcb4c21dce8c47b8ad"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk005",
           "bytes": 8388608,
           "sha256": "373d8961e127c793c5aee6ab0da07fba8c466c4c4479719efef517e9adf2faca"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk006",
           "bytes": 8388608,
           "sha256": "2a4489aaf1cba5d70209ade2eccc76f4a45da859bc85ffcc0f345a9981faec96"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk007",
           "bytes": 8388608,
           "sha256": "14f1435ca7846fc537383fbccb4df54073b9085cc44c9307f612c0cde67de808"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk008",
           "bytes": 8388608,
           "sha256": "b5155e87b402dbca877ef1af94d3f479632223729a929bff4bb85c4c36eff919"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk009",
           "bytes": 8388608,
           "sha256": "ae33aabac76ca46254d253f64b642c9700370b20fd43c52d50f5f4e7935862cd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk010",
           "bytes": 8388608,
           "sha256": "8484d4070851b9fb60b143a8363488aee030ea2f5e92dbaa383aeeb0ce1a9a4e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part003.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part003.chunk011",
           "bytes": 2097152,
           "sha256": "92feb6c23919def339534836b90d70b8af7e18a23649f957b3a3e1529d6e0e74"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk000",
           "bytes": 8388608,
           "sha256": "1debfbe12d5cec554f298bcb247dbb1db904bb148828ca4a39815eece0cd5261"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk001",
           "bytes": 8388608,
           "sha256": "d089d0d57918e6c0e8662d65b8e04caee6732e2bfee42783f2373a27ee51103c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk002",
           "bytes": 8388608,
           "sha256": "4331a8bea55cf8d7337c121d8f36480f6b24b0cff334ac81513f9fc471301ff8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk003",
           "bytes": 8388608,
           "sha256": "32594bacffac2a945bf8bca02494d55a8412e53e946a13ddc84776fe3e13439a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk004",
           "bytes": 8388608,
           "sha256": "793df487472a927d43d163792aa1e143fa668b8b7bcb8f4890047caac73ae55f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk005",
           "bytes": 8388608,
           "sha256": "dde5d3c41db144645b86616150cc1fa68b0a998fb560614487d1535468e4ab07"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk006",
           "bytes": 8388608,
           "sha256": "709b661fa6290fe39469bd48e19019928f29a9b21e236575b41ad5e9ed3104fb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk007",
           "bytes": 8388608,
           "sha256": "6dbca6e12fc3c1332e0869fa00243f6e797ef700952865d9785a4eabb15f6aa0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk008",
           "bytes": 8388608,
           "sha256": "b1a52c9c63bc43d354a81d9b7de5b802be28329f70037a428f917f576a977825"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk009",
           "bytes": 8388608,
           "sha256": "97980a88a525f468c3e033389d1aff9ea44401468d6469eea80212ac6c9b6c77"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk010",
           "bytes": 8388608,
           "sha256": "aba9413f41396f2648274834582224f025c06726432039791d446bcf2b1c2fb4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part004.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part004.chunk011",
           "bytes": 2097152,
           "sha256": "c92c5aa423669cb3985893073a1e52d84504b8acf69920939996a7447d3b527d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk000",
           "bytes": 8388608,
           "sha256": "f79f80ad886a693f741cd9ebceae3540e6eccccfb2d262d9b3315d710ea3d0be"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk001",
           "bytes": 8388608,
           "sha256": "070ed04856b87b47eb90019501c5a9aa8275e4b197a0ab6d738d4bac1008fc56"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk002",
           "bytes": 8388608,
           "sha256": "8c553787e2a5022a7545779013c5087128f524d4211b16cc42bc77f9ca8bfaa1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk003",
           "bytes": 8388608,
           "sha256": "c0fe53f85293f4f60c102aa92ebcdb1ccfae36d0ff123d6571cc1030a87e2079"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk004",
           "bytes": 8388608,
           "sha256": "116d49701803498945309842233d354ff201b9cff7e052e0f5fc1b0e4430f8fe"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk005",
           "bytes": 8388608,
           "sha256": "6f512cae4f13e6cc0c9f732ca1d01e75ff0145d78e6e873c805aafc4f0c7e275"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk006",
           "bytes": 8388608,
           "sha256": "1165e32bfc68ed6ddc4e619f1880a0afff5c550c87ad0c0256dc6e49c9dbc4e2"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk007",
           "bytes": 8388608,
           "sha256": "581e945c57dfc6b6ebf9b76ac1d6c741f181c3bb168049497c81d2b041405779"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk008",
           "bytes": 8388608,
           "sha256": "f4d86c6119aaf46f76e1d597102c36825b7e3d665836aece734a6f50c7cbc64e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk009",
           "bytes": 8388608,
           "sha256": "81d722e02142dd232afd2723f3b5d04909070c6a61d41ef506bbd8a7ee01f0b7"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk010",
           "bytes": 8388608,
           "sha256": "d1a1515c3cdb071ef5a5c1a241d052330220530b5155cf779bd020403a8f519a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part005.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part005.chunk011",
           "bytes": 2097152,
           "sha256": "8f1507cbf07d368279a7164ca23d44214a356d645a0edf88a9237d2b919d0517"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk000",
           "bytes": 8388608,
           "sha256": "6d69ef61dc8e2bba27baede42d877927dd4d8013b1fa0e4f516c00e16a74186c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk001",
           "bytes": 8388608,
           "sha256": "2e47233fc574370b0d167eabeb1b30cb230267b7049bec381d739d3d03f54725"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk002",
           "bytes": 8388608,
           "sha256": "3303a867c7971a946b701b843fe811964803f5f87dfa6001fdc7e87cb2506544"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk003",
           "bytes": 8388608,
           "sha256": "11e66573e7fe6bfec7ed8167bc9d3e149241893c69f7c825626fe76c747c464a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk004",
           "bytes": 8388608,
           "sha256": "f8a1d32d32be62d4415e498c854af114b72bcd5e6307985d9d8a752d3a893349"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk005",
           "bytes": 8388608,
           "sha256": "cfa70bee75656083c79483445200db67096fd90758f84bb95960853e913a33fe"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk006",
           "bytes": 8388608,
           "sha256": "34f6ee4b8255906cdc53050634ed6bae9f5e509575eb85aba8090e25b36daac9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk007",
           "bytes": 8388608,
           "sha256": "e1dc58551c5ae6d1315fb787c01f6880a1d73aea9297be51618073cc784163f3"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk008",
           "bytes": 8388608,
           "sha256": "5fbae6c1ce6349ffc73ea406b7dbbb137207fb06887902867161f5109cf5da29"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk009",
           "bytes": 8388608,
           "sha256": "cb3b05261ebad3ecc46d4b9200013f8ac4dda9173fc6d45fb780b283d4165819"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk010",
           "bytes": 8388608,
           "sha256": "74cec49be55cbb1780d7b3869cc023b4a8ef5ff6b2ca3921e372abc6ed8ff94f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part006.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part006.chunk011",
           "bytes": 2097152,
           "sha256": "3365be61c18e2a70eb1436833cdc99421b2f7df2aaaba4b8d3ef399254bf863f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk000",
           "bytes": 8388608,
           "sha256": "13b9096e832da8a2a37a9262fd4df3653500291941061d570448f458d9420b88"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk001",
           "bytes": 8388608,
           "sha256": "016f78e3d8e8f1e48589a3457f13e35e52b6a5be8dde73eca02b213268b793dd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk002",
           "bytes": 8388608,
           "sha256": "442a974ca3d814e4b5a3a1de27c5087579801fbe9dc2ff25313d55eac0919e2f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk003",
           "bytes": 8388608,
           "sha256": "7b085ea2ab42e24c352d7ab21654ff32e8202f5eb6e9b28ecb0bb6be39839423"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk004",
           "bytes": 8388608,
           "sha256": "674037d026b41f284cdc2a919987d17aa16254f780a34b40f3d0b2f27e298265"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk005",
           "bytes": 8388608,
           "sha256": "5730f8ed64fe8397a6125f1db669e811b45b8e3a5dc13eff4c7cf82154fbb49c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk006",
           "bytes": 8388608,
           "sha256": "67b8afc281414a517f9c9a809662df4c58d6a85bb9e03ccaa2557aa4c3303085"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk007",
           "bytes": 8388608,
           "sha256": "ab029b735b7c392befa2915bcdc171070f3a605868672744414bf7ca1aef3e27"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk008",
           "bytes": 8388608,
           "sha256": "e301341200cc4b5c25379726b492be2e0dad1228d93f9adf20ed57224ea38e85"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk009",
           "bytes": 8388608,
           "sha256": "28f2ebca8b4b0b88728ce06054ddfe048c1d800551567740c0a2f64b8136db49"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk010",
           "bytes": 8388608,
           "sha256": "db90810fcbf78e551083fd48e899f391efdfd7f4b298de03c50c147c18a623d5"
         },
         {
-          "path": "archives/utrecht.tar.zst.part007.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part007.chunk011",
           "bytes": 2097152,
           "sha256": "3a98e7d952585fc144c68e756b0a03f0c3331810d5ef20a038921631e7deec41"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk000",
           "bytes": 8388608,
           "sha256": "d76e6a85cd7a26d0f628f0158628d11f561d16bdb8eeab185fd1470c38edc713"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk001",
           "bytes": 8388608,
           "sha256": "cabf8e0c34614233e59a3cc77cf1e796f687939fa6c5c162e91efc644fdd3f06"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk002",
           "bytes": 8388608,
           "sha256": "05ea261f04008d7c8260a32d81a4ebcd16fa4c4d547f0a3f80400e397064371e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk003",
           "bytes": 8388608,
           "sha256": "58a55b44caca675256a534cf8239c3e4a2a7cd039438f88f1c5c8fd734bc6d7b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk004",
           "bytes": 8388608,
           "sha256": "9f96d04e521bc16ece015991b650809fcca1216e5bf8f3ab0403b4ced1df4a7e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk005",
           "bytes": 8388608,
           "sha256": "3fda6cca55d87b766df958119d19d0b316005dcc4aef353c300a0ed0f848a7f6"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk006",
           "bytes": 8388608,
           "sha256": "313d0f9bbf791218885631d1ef0c759774fb60d62aa3325ad0cbe59be2e4d373"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk007",
           "bytes": 8388608,
           "sha256": "13c755add535370ad82479c4508b98714da7c6435b6c97b249bfefcfa6027070"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk008",
           "bytes": 8388608,
           "sha256": "58d6f2997ff054d59f6a9efc9465ae0ecdc08855377ac31a4bdec594ed335c35"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk009",
           "bytes": 8388608,
           "sha256": "a5a6dcbe9db3017f5fadd8d36995ba2b19a68e4caca102aef0eab148240c2541"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk010",
           "bytes": 8388608,
           "sha256": "63be106ad42bd64a1189d249e4d625f07701867b77ab54f392a4bc46842d1647"
         },
         {
-          "path": "archives/utrecht.tar.zst.part008.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part008.chunk011",
           "bytes": 2097152,
           "sha256": "7dab9ef1a096f57ea7390f3a8ab977b3a720e273e200ef493ba0c9e63e2c385a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk000",
           "bytes": 8388608,
           "sha256": "9830f4b82b1281daa8fed1884f4f08176ca43f3dd464b023fdb8a1375777b220"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk001",
           "bytes": 8388608,
           "sha256": "5dd38515446f289fd14e2cd8a8cfb0100d7afefab6eb283bc6612d808225c6af"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk002",
           "bytes": 8388608,
           "sha256": "70fa783bb6caf7de857aa2bb721d29831140d10b4059ccf30e604460b7bc179f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk003",
           "bytes": 8388608,
           "sha256": "75579963af160fe3769145ca4994131c3e13e243626aee396458b62a058625b4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk004",
           "bytes": 8388608,
           "sha256": "627481c2e915764ea60b686009f61523f6200b712130de28a2b448b560ea0a95"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk005",
           "bytes": 8388608,
           "sha256": "cd79b8ef32219b2d1c9aa5deb10da190782c05011517acb1e4ecee01250f944d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk006",
           "bytes": 8388608,
           "sha256": "3a538cc12e9c5039086679b74e0ce7a34161bd01aaab861b0fc1c0da3d55e872"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk007",
           "bytes": 8388608,
           "sha256": "4848eb70c440df3a3344758533f9d097d6c2f277868fcfad7278f50a1835fcb0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk008",
           "bytes": 8388608,
           "sha256": "1724d2bbf4c5c4b30de2338795c52c685ee2f6e9da1b4343f53b9c933ce29a6f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk009",
           "bytes": 8388608,
           "sha256": "c6144a6b60e06ee6db28c0b59c7c4d1a0ba880b32c100d117ec5cb854e51a986"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk010",
           "bytes": 8388608,
           "sha256": "dcaca2b2f3dcc222de9cf10b5b95619595516cdd29dcf711f5f792ec32d61a54"
         },
         {
-          "path": "archives/utrecht.tar.zst.part009.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part009.chunk011",
           "bytes": 2097152,
           "sha256": "c6116d68674d3106d88b749672ab591508b8fb7faca5421d392d029fe4861253"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk000",
           "bytes": 8388608,
           "sha256": "d0fbc795a019ba31c0ef34ad04d41b72a1c896fa0b2e99d31f00e63aff5c51e7"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk001",
           "bytes": 8388608,
           "sha256": "0249891c502cc45b4208b026d1be1bfa0d8c78837cf550ec5d9ce2a4745976c4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk002",
           "bytes": 8388608,
           "sha256": "e0cd06a16821fc15043f95150a38688d401922fbf52ce505e89e1dec2e36ffbb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk003",
           "bytes": 8388608,
           "sha256": "9d40d74cdeea0c3af1516f9d4549d34b3d0fb89d9b9db297b2a620274667809d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk004",
           "bytes": 8388608,
           "sha256": "0ab358e846a6230e255c8f9bbe2073b83d2bf45d417c3fa21ac7eca00fd24c8e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk005",
           "bytes": 8388608,
           "sha256": "e832a0934ab7427abafffdcf7fea03f8bf34cf6fcb67474debd62c398f5d58b1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk006",
           "bytes": 8388608,
           "sha256": "2020978b759dd1a44dbac91ddcdd06f7dc779d7ad078f12085c93c5b725a12e0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk007",
           "bytes": 8388608,
           "sha256": "6fa51a4c32ffe4962b2c65637706176737263405324e94e2b8c68d1a6f214dcb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk008",
           "bytes": 8388608,
           "sha256": "37edab0561ef7a59c0d8f4f31778b821615a9f721a3c8b54c2db7527f56f5990"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk009",
           "bytes": 8388608,
           "sha256": "e4fa16c55f791d87aa7c1567058729bf303bd988b6868a7650318365251c0147"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk010",
           "bytes": 8388608,
           "sha256": "12c7d80c29fb0faad77ace21cd0c4d207df54022bf7f4f3332c960928db671bb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part010.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part010.chunk011",
           "bytes": 2097152,
           "sha256": "4f497c8e338ff44a835b57e8e103d6354344e3b9a89d5be30c3d7bad0f2cbee8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk000",
           "bytes": 8388608,
           "sha256": "0db27ee4eb20e69604a7a85385fa4bd0ac9e56a240f377590a64587b33c7bbaa"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk001",
           "bytes": 8388608,
           "sha256": "3f8e6dbbe011c396ed7b4abaf4046158320e61e310958ce39661d763a506de1e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk002",
           "bytes": 8388608,
           "sha256": "92fe4d2749ea2ff4ee07b0cf4fe490e8d3a2e1fc4b73e8ee52d3845b5cffde54"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk003",
           "bytes": 8388608,
           "sha256": "412ba6a7c8cf74f8c03090afeb1bc3bcd5842b9e33de40b9a308769f1b66230f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk004",
           "bytes": 8388608,
           "sha256": "6f55d7390314ccdbec68afa544b571e1fabf7edbc964faadda30b4783d3fd885"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk005",
           "bytes": 8388608,
           "sha256": "102f6f26bf43b0d0ef50f3c3cf7bd94ed152fb7c3674c83902d643b46a4c3129"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk006",
           "bytes": 8388608,
           "sha256": "186d5880ad57a1267cd76efa4f8da10d7aec39acd3fc9918b2781b0446c761a8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk007",
           "bytes": 8388608,
           "sha256": "936c360d79826bf022cb614542105e7d54bc2dde2a102daa01aa5dbf4cb2d017"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk008",
           "bytes": 8388608,
           "sha256": "7984e221f6e61d3a123e9352d660a61ff943556062a12891b41f21b1f8883751"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk009",
           "bytes": 8388608,
           "sha256": "a62c3118d38aa853aaeb8b1adfa22892ee45d13c9307a74074a7139a7d452da0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk010",
           "bytes": 8388608,
           "sha256": "0da1de17d228c8e75e0e66a2adcb5ef7651eb434aaf400af6dacad21fe5894df"
         },
         {
-          "path": "archives/utrecht.tar.zst.part011.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part011.chunk011",
           "bytes": 2097152,
           "sha256": "6c9103ea1a066b6bda609b77148defda96ae1b9ba80095f50c07439748e6f50b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk000",
           "bytes": 8388608,
           "sha256": "b792709bf9b4a7675247025e6144c6f50404dfa2d7e289abc6e25734b1f9424b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk001",
           "bytes": 8388608,
           "sha256": "b0479859de4d6f87f5a67f19bf340ee13ab22852e2fc45cfaea158169550d1ca"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk002",
           "bytes": 8388608,
           "sha256": "2ce3375c5f55bdbff65f7433ef5204e48461a17f4b627cebaf3f4e5c6f9d78d1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk003",
           "bytes": 8388608,
           "sha256": "a3db8efe7dc295f82b9e4fd4e7b39665c37414f7590625104bd7e2773676048a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk004",
           "bytes": 8388608,
           "sha256": "fe89261d21360f40e4f5ff97ac81b6c8118f3608a65dd034dc684546a989c8ce"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk005",
           "bytes": 8388608,
           "sha256": "97192e2357a2264e452b5f14d2b161dd3ca81be4896226f45af30b37d240db78"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk006",
           "bytes": 8388608,
           "sha256": "c4192d461dc929bc9867377ac84b340ec7ac62b41f3477a7300743050eef61b4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk007",
           "bytes": 8388608,
           "sha256": "2c80565e317fd06e04e02027174630108b6c3a9e019b6203e2074cf3a4be8f7f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk008",
           "bytes": 8388608,
           "sha256": "74d5851a18120bc35e59c1d106734412d499e2a04b80d2f179bec4e92dff9ff0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk009",
           "bytes": 8388608,
           "sha256": "67499804e31fee03a2b7a4db0e0bf39b57792044df13197078674fe0f45eaad4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk010",
           "bytes": 8388608,
           "sha256": "adf1a847baff66d87e251511984e3933d48c2b778b7d67ea5874a8e259d554bb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part012.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part012.chunk011",
           "bytes": 2097152,
           "sha256": "05c5e95909decdea60729f66de135c50be29012e1ff784d51177b7a5d7e22dc8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk000",
           "bytes": 8388608,
           "sha256": "a9a0d6c3db472c52d201eb570dcbe5dda0ebd0cb62656c7b7799fb53cbc1bb38"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk001",
           "bytes": 8388608,
           "sha256": "8e9a6987b2306495f70e0d8edd5645070b3316f4c95a6fd1d31d6c01f59b9a40"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk002",
           "bytes": 8388608,
           "sha256": "64baca430a3946b510c1e3ba5732e079d95b994de20ba9333a93a576412be6c0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk003",
           "bytes": 8388608,
           "sha256": "583acbaa8059e4a589f2b0e15396f45ce8825602d11e404d3aa777747d1129cd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk004",
           "bytes": 8388608,
           "sha256": "5ef335a8ec83be9998d6fed5151e94b3dfcf6e25bfa9d880c3e76b97254a2b8c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk005",
           "bytes": 8388608,
           "sha256": "459292a6713478e9abb14229038d903e097794b53fd897736c6fc2e1d504ad49"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk006",
           "bytes": 8388608,
           "sha256": "4eb2ba20ffbeda7caa1c96f97d470fc791b97bfa7b24860526fbbc91b29da251"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk007",
           "bytes": 8388608,
           "sha256": "3f0c5f3b561ffbac85a9decf3183c683432c9256416e3a138381e55e70a5abe4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk008",
           "bytes": 8388608,
           "sha256": "130cafcee256e0e7c83c62944ef842f4c9a694fb9adda581765c30f3954a02a8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk009",
           "bytes": 8388608,
           "sha256": "3043f65f91669d48c8fddc531043a8b1c00af2547faca3426d18129116755c82"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk010",
           "bytes": 8388608,
           "sha256": "6d6983f490461ccf99456ca654bb7feb2d4f96a694c2c284f9c6b6d6e2bb7e2b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part013.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part013.chunk011",
           "bytes": 2097152,
           "sha256": "7de5341386a8c900fc8a9b29bc289598ba5ffd2134df96e6f3d1c53bffb2ad72"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk000",
           "bytes": 8388608,
           "sha256": "66feb74d025ba9eb6cff70418e3b131f21e50eb9945edaab572c8b857140cb35"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk001",
           "bytes": 8388608,
           "sha256": "8393bb409d19a3cae06f58c11f3ab91bb7fee7eb9e4d216f1e35636b0907bb1c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk002",
           "bytes": 8388608,
           "sha256": "359a727f1e9bbb93bf81feadd6a742a4178cecea79b48a0ed6ddc8df7a0478f7"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk003",
           "bytes": 8388608,
           "sha256": "45839dfbf54406173dde7b41911e719e990e2a643790671371b323bb53626820"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk004",
           "bytes": 8388608,
           "sha256": "d758d35d839bda8b5e6a7e24f48496f7640b75aa81f7b8879c0ff4ec98b7ddfb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk005",
           "bytes": 8388608,
           "sha256": "ff3bc5264869fd99690343fb9c2b483d3cd44353e4a03a9dbb7846c99d40862d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk006",
           "bytes": 8388608,
           "sha256": "2dbc8dde6f31f4178ab2e48cc6d19a54bb8a607dd977fe176f434f5a2515a65c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk007",
           "bytes": 8388608,
           "sha256": "5baac3e3af5e5384a8939422ac0a1488251a790a17f3d52ec975855885f9601c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk008",
           "bytes": 8388608,
           "sha256": "82b1f0d20b021891e78800cb95365141b9cbea01ef04dd418097fadac6adae55"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk009",
           "bytes": 8388608,
           "sha256": "ff9cdfe3d91c22852269693aecefcba1a350eeaa7765bae315e8718d9af814b3"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk010",
           "bytes": 8388608,
           "sha256": "f2d598156024c7175e4f1cda774c4ae16b0e57779562ca1e15ba888935b01384"
         },
         {
-          "path": "archives/utrecht.tar.zst.part014.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part014.chunk011",
           "bytes": 2097152,
           "sha256": "963b077cedb1b9641e149d9559fc73f9489cf4b897918f33c120ce9675ba8944"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk000",
           "bytes": 8388608,
           "sha256": "d5583d8e3d4654ba97f155f7e5532144759c8f47f79da5fe54fc4de0f6f321cf"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk001",
           "bytes": 8388608,
           "sha256": "e49b6be8d7e9e201bdb8c57ed76e9175b1f5c73d6b4072638ff0bcb9c33d83ed"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk002",
           "bytes": 8388608,
           "sha256": "a31aa695f778ef24391342fd7e41a74deb8506ce49648188ea03c6d4fa3b4f65"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk003",
           "bytes": 8388608,
           "sha256": "5a6d48937b9b7467217f4822f95dab50fdc73c5838b8bfea4a12118d6e60fe17"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk004",
           "bytes": 8388608,
           "sha256": "e31e894d032b03cfedf5d40706098e124e5084cc77b74741ce2d15fba79608ae"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk005",
           "bytes": 8388608,
           "sha256": "e18aa4630a9291a28e1b85b19372fd8ea5c2dc76eaa62f65cd95a4d2b531f491"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk006",
           "bytes": 8388608,
           "sha256": "4a1dde234260e4da02fad933297e968d0cd4c456417656f65614b0dc5a7cb361"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk007",
           "bytes": 8388608,
           "sha256": "b372d36e046a4f40f674632cbea1ac37513a455845ffd056a4e0195bb3c95525"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk008",
           "bytes": 8388608,
           "sha256": "d4b66566575bbe9cbafa630574600b634377e470032ff7f5272afe6a22c662f8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk009",
           "bytes": 8388608,
           "sha256": "8cc66ad81503b00df095211dab43e2d6995ed6f25724d6c55a37000c39cb5f82"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk010",
           "bytes": 8388608,
           "sha256": "4e802e828edb7617899ea4aa7714c58788a3830e4ef1908839c372a45b9fba05"
         },
         {
-          "path": "archives/utrecht.tar.zst.part015.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part015.chunk011",
           "bytes": 2097152,
           "sha256": "d0a81def3095184c707eb3b5de428c17c673cc2cb66e0cf67249f9ffc601aacd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk000",
           "bytes": 8388608,
           "sha256": "1f8ba16d2939418a1785e486f8d8ec08885b0c366beeb43420e67653a5a7b14c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk001",
           "bytes": 8388608,
           "sha256": "275c69212a9e8d1d61bef0b5f4e6072e73a3eb39622ea32ce5c1cfd63a0f9858"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk002",
           "bytes": 8388608,
           "sha256": "9ed851fabe72f3f7f8ff606fb9f30c5b36dfbd3c26f19895dd67becaf74ee985"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk003",
           "bytes": 8388608,
           "sha256": "51ef6bf58927df9823a1f259e78ef07af6002e913b32a51709811993dfc99182"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk004",
           "bytes": 8388608,
           "sha256": "e005086a05b4e6bf3b43935e16f7c3d4cfe4249f524bb748faafd92b5c860619"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk005",
           "bytes": 8388608,
           "sha256": "58f789b41ef682d8306f5adc62182be4012bcd6ee455909f6d4a6f8c58e0d623"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk006",
           "bytes": 8388608,
           "sha256": "4fdcb45b6be3833d538eed6a681448c8373d28b1814ae3acba474ab6874edaf9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk007",
           "bytes": 8388608,
           "sha256": "055adf70d417fa954cf7b899d270838f541a345604f31fdb6c81e994f08d8e94"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk008",
           "bytes": 8388608,
           "sha256": "23d2d79dd993063f6fc013df12c974ed321ff5e858d85c0fc37cf687107dfc39"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk009",
           "bytes": 8388608,
           "sha256": "a1d114d88b3ffb6edaa679c5d9eb81adbaec3caca4baa296263853cf60d576e9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk010",
           "bytes": 8388608,
           "sha256": "83a859af0dfe6370b7451f37c0a93a08008642215a82600be368ba037d7b4357"
         },
         {
-          "path": "archives/utrecht.tar.zst.part016.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part016.chunk011",
           "bytes": 2097152,
           "sha256": "dc136e08956bce9fd0231497542cde57aac114e0be2400a660648a283911c19c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk000",
           "bytes": 8388608,
           "sha256": "41363af3615f0cdf23e62e46f552892615c03fd6b9b403fec24fcc6d35984383"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk001",
           "bytes": 8388608,
           "sha256": "16ea67174dc385008d7398c6092ef022a7e075186cbff7cdd7e7793b4ea79175"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk002",
           "bytes": 8388608,
           "sha256": "c2ff9329e6f28a2ef7858a1108ca12583bf9e4456c4b853b65ba1acd07698dcd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk003",
           "bytes": 8388608,
           "sha256": "a36d63c851982e0ce5f4f4a919d1609ab5a0c8209fc25f04f6942f96c6d53e51"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk004",
           "bytes": 8388608,
           "sha256": "8fa2d6a2aff3e51b03e088f0130dafa5ec11d7cab433b6a85d24041eda6d4b71"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk005",
           "bytes": 8388608,
           "sha256": "647d9619797a5cd8dbe82cf8e434352c1bfa8648f5bb45d7c69c1cbff5652c13"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk006",
           "bytes": 8388608,
           "sha256": "355fdc039fc4998415168cd3394e5b7c2c14020e830f61c3c772de22dbb5eefa"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk007",
           "bytes": 8388608,
           "sha256": "75d4ccac7f2348f8d4ed9d49bcb1b9b9748254deecab8066ae83d58e2a8ac75d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk008",
           "bytes": 8388608,
           "sha256": "088bd9c76a62eceebc2028eef912e26de0271cea6900dff7fc88cc006a26d27c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk009",
           "bytes": 8388608,
           "sha256": "76b0de2a67246f332410fc5de035acacd2976fe191af68508fec18a9e48256c0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk010",
           "bytes": 8388608,
           "sha256": "8fba51c136a3207221063fbff59072c49c2326930a15e4a475e8b072f020f159"
         },
         {
-          "path": "archives/utrecht.tar.zst.part017.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part017.chunk011",
           "bytes": 2097152,
           "sha256": "5edf08b403088cb218b7773b5c9bd9c9236dfed00e89658b1c35115b5032d0a5"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk000",
           "bytes": 8388608,
           "sha256": "ca08c94f026cbb95f6d145f5452498ee35b231d6b09d71ca01e7f3b507126a6e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk001",
           "bytes": 8388608,
           "sha256": "1e8434862e3261302e8f1991206138730daf6493d8fca66e603599ff8742fb7c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk002",
           "bytes": 8388608,
           "sha256": "b10c19943390fee872b56f15c90e41ed2a6c8ff9fcf7b2e873913a32027e9eb8"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk003",
           "bytes": 8388608,
           "sha256": "b5dcacadc26f05816e57566e4d36b8c21479381de82c546aa03c31ad50fe2053"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk004",
           "bytes": 8388608,
           "sha256": "4513592a25da6096c226894f99d32bf3ccf91e7e8c786082362e2d0aecf8f07b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk005",
           "bytes": 8388608,
           "sha256": "fd33f5f8160b0e3fa0745c1a4cb87d166ee22d6606b4c56e7898af0946a49b36"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk006",
           "bytes": 8388608,
           "sha256": "c31a4892d726f4fe4578126b39398616f0c1fe9c48d0ddcce02edbd7d51326ed"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk007",
           "bytes": 8388608,
           "sha256": "99942fc1739bae46e569507a41619698518ed8069011b8c44b5f20b398962a85"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk008",
           "bytes": 8388608,
           "sha256": "592482078aa9a403aaa4b12d8b3a13f8aa60ff0cf2c830942db4649fade53dbd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk009",
           "bytes": 8388608,
           "sha256": "cdd368ca778777dac562f73f9c3e2a7cbbe8302de225ff2bede6de50216a497b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk010",
           "bytes": 8388608,
           "sha256": "a4a982eb1fce3ac53cf31ce5a021fb6ddd388e54c150f26ea84b72ec3415d8fb"
         },
         {
-          "path": "archives/utrecht.tar.zst.part018.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part018.chunk011",
           "bytes": 2097152,
           "sha256": "bcef4a2d7894cd52f34adddb8efd46eacddfc0765a1f7132e458f9cb4c6f8efe"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk000",
           "bytes": 8388608,
           "sha256": "c6d32286d25fc2be83a2bb53862a79a418729fe01336a1af9e68f8ae8c10c2d0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk001",
           "bytes": 8388608,
           "sha256": "f1c8bc456ddd3b520dd01892c7da69589e20e12394066caf4e686546dae8397a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk002",
           "bytes": 8388608,
           "sha256": "f751e9ed9405d835a29d1e0ce6f9bc1047ca987ae2e96710420acc4138187358"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk003",
           "bytes": 8388608,
           "sha256": "ec80c32e8953940efecaac767201ac458c3447192b324f76fc9819b5cdfb77f9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk004",
           "bytes": 8388608,
           "sha256": "7370b382008ecae0877de99855ead1fb18c98ea313d79be431e822acc1be9143"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk005",
           "bytes": 8388608,
           "sha256": "3da8632d982f99d012c55fe4daf05640827d922b76d233b23b452255365fd50b"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk006",
           "bytes": 8388608,
           "sha256": "4cb505bf253dbede8646fa3391ca0eadb7d6fe5b356ebd4a71dc9ea44b715235"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk007",
           "bytes": 8388608,
           "sha256": "48523bc34e1bc07fcc3664fd12e4635bfc14493a61f82ce37129fd199db8b18c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk008",
           "bytes": 8388608,
           "sha256": "994081f9ee9ebca286d59b90e4b09091d5b7af724039159fbbbddee8996d8ba2"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk009",
           "bytes": 8388608,
           "sha256": "22c051cb61d99fa888e833d202aa6fa4451d8c593dbf4dca7d2a62e4177afb59"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk010",
           "bytes": 8388608,
           "sha256": "af80be59229a53f8f1449a3f32ae41c3d1aa8ee7aceff9f835bd61be67578f9e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part019.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part019.chunk011",
           "bytes": 2097152,
           "sha256": "a001f826d2093d1b7ef647602d102ed8b2cd06ab352afba2775996dbd159a72e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk000",
           "bytes": 8388608,
           "sha256": "ef88452d5cd7488c1db76d49c5c9c581408b0c09fdff607ce5dc5fe755d66f0c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk001",
           "bytes": 8388608,
           "sha256": "dffbd9f6bd05b219d24e6202558554a86c9a845efdeb6e9219c808ec48b97850"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk002",
           "bytes": 8388608,
           "sha256": "0e1edc7d65c379824fdc240dfdf951549e336adaede15b37dc2ed7c4240d2053"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk003",
           "bytes": 8388608,
           "sha256": "b8b7a3e00f3dffb8227fef810760f0e64044f292fc8dc6ccfb21f48c51ad69c9"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk004",
           "bytes": 8388608,
           "sha256": "445ca88301cbf77f6527679b2127636229d7260284818302f5102199fa05bf24"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk005",
           "bytes": 8388608,
           "sha256": "1154d0161a40991d8b3a76ff99fdb0bef9f06d7e852f934442fa46f0e5610b5f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk006",
           "bytes": 8388608,
           "sha256": "a943b81d55b739b4dd3fda4a32fef74333e7c1873f37f072bfcf53e2c856d0f4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk007",
           "bytes": 8388608,
           "sha256": "32e6ff1aaaca51d48ca8089400dbd7a223e5fbb4867332cbaf0da62e45baa2bd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk008",
           "bytes": 8388608,
           "sha256": "ebe710271fdaba0dd2dbbdeb094668af2809f5ad6b05bdec0b55a03899397ce3"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk009",
           "bytes": 8388608,
           "sha256": "9e7953f8bca93d3d55e31d41ea2c2e839b23800093bd9f6d81f6442533ccc2f4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk010",
           "bytes": 8388608,
           "sha256": "05fffa301436b57e8d431cb370ebdd63c286fe33b78439883b558b7d61773838"
         },
         {
-          "path": "archives/utrecht.tar.zst.part020.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part020.chunk011",
           "bytes": 2097152,
           "sha256": "2ca4a9b2f49cf727fb25899c8808a6ae0afaabb1670633c83fe31ebd80c1345f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk000",
           "bytes": 8388608,
           "sha256": "4bf024f75004b00d01b73abc15af756ea0b06ee38540db5c34e5284c19077fa6"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk001",
           "bytes": 8388608,
           "sha256": "f877592aad1cace89b242c83d969fd0568d93331e4a8088f5f1ca882897d2858"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk002",
           "bytes": 8388608,
           "sha256": "dd766dca460569a082dd3a3fb3ed3aeb4c1b186867d9d2f33e6d14d848ee7ae4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk003",
           "bytes": 8388608,
           "sha256": "eaefa044bad65a35d8b941638a7c1402aab9c22c8b0c869bf9a1819c21580a53"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk004",
           "bytes": 8388608,
           "sha256": "edcb8793f17a51cd99a1672fe615830d8818d8cccbb2fd8e2d141162b107a4d4"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk005",
           "bytes": 8388608,
           "sha256": "4bad023f75f1590bbfd7f40a29d714395cc5fae261b6b0bf1b67c29acd7c68ad"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk006",
           "bytes": 8388608,
           "sha256": "b0abf70a5539b19ddeffff3b4d3059679ca0a60d3452e20e61b7cddf162bb631"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk007",
           "bytes": 8388608,
           "sha256": "002cd7b045528751df92e334aff90e66a4054424ef52756084670ce391959e54"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk008",
           "bytes": 8388608,
           "sha256": "3d89689bc2892b30fae2f69c043652b6c77ccb6a6f172627a1ffd20807fb75ca"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk009",
           "bytes": 8388608,
           "sha256": "eeb5d980cf5eacff339ebee13aaddebabaa4a9b00a1a2d90dce74775b564700e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk010",
           "bytes": 8388608,
           "sha256": "f61fab1b84ba2bf7154383918445151c631716071aa50a1c79421687da5d00fd"
         },
         {
-          "path": "archives/utrecht.tar.zst.part021.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part021.chunk011",
           "bytes": 2097152,
           "sha256": "269c3ce70ff12bb8bb7e589bc2185771382452cb2cdd74e30f117c261a3799a0"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk000",
           "bytes": 8388608,
           "sha256": "faee5560538878de085899d88213035537648396f2f04ed02f94285b604f639d"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk001",
           "bytes": 8388608,
           "sha256": "d04914e34454c3773aa3232825922e6cec01a4dd6c6530e7cd9d8caf26a45cb1"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk002",
           "bytes": 8388608,
           "sha256": "7400ae0cd3f46056f7d1f09b4958e1d1a0836f40fccd58f0af15fe035eec2a33"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk003",
           "bytes": 8388608,
           "sha256": "34e07de2ed077e26124080642607d2fbb6f7b8141d4e17063a4bcaf04d3b484a"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk004",
           "bytes": 8388608,
           "sha256": "563b4e2d6d9fa29e75323c410e9b434227ac4ba8f142944acda3f460d759e3bc"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk005",
           "bytes": 8388608,
           "sha256": "832f2fbb37dfaa7344832127077dfdc4a5d779abc01f92ff2a6b3c2aaf713a31"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk006",
           "bytes": 8388608,
           "sha256": "2b218d36a6f0dfcd489bbf38f7ed306d32667c63120e9623893a7b2971b37a2e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk007",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk007",
           "bytes": 8388608,
           "sha256": "5bb39008063d28bd33623181e67a3383ddba4549f64303f4c82a765c53183521"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk008",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk008",
           "bytes": 8388608,
           "sha256": "78d8acdcd42c937e820a0bd5504e92ad5908ece1688b5845094b8a519fb50b29"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk009",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk009",
           "bytes": 8388608,
           "sha256": "17f9289448f1b3114b84df519e5ca9f5895b9cbd0ebfdd807c57234f3a79c89c"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk010",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk010",
           "bytes": 8388608,
           "sha256": "4a6f8923d11920cce063d273689492541a8b572c33e3c4f53fe7fc016f379d3e"
         },
         {
-          "path": "archives/utrecht.tar.zst.part022.chunk011",
+          "path": "archives/utrecht/utrecht.tar.zst.part022.chunk011",
           "bytes": 2097152,
           "sha256": "0e2e8fb75d2f07ba8b2a13da92bcf95ceb350ff4b071f0afa26531756a6cee93"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk000",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk000",
           "bytes": 8388608,
           "sha256": "88f9dc640b4006c5617b69c9e7e7de0fa7bf0e9911afc4e1fcd71035244b1930"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk001",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk001",
           "bytes": 8388608,
           "sha256": "67e1fd699224e552db47cb2f7c5f7288de1eda9f6e612a16c4f04ae62dd5404f"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk002",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk002",
           "bytes": 8388608,
           "sha256": "4c7d14713942c30737cc05e92781b84cd5abe296c516f34b89c75d1c68f38b62"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk003",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk003",
           "bytes": 8388608,
           "sha256": "063ecfa3563b6888c00e1881562ace8fcbbfd1d8bcfe247234e48f1a29c76afc"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk004",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk004",
           "bytes": 8388608,
           "sha256": "97c12653d1c6bb6b11a2b93453d23eafbebbd6a75926e3c182069823e6279838"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk005",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk005",
           "bytes": 8388608,
           "sha256": "29a3527a32e9b27187d97e02c152ad8538cd2908066ca7c638bb0a35cf663cce"
         },
         {
-          "path": "archives/utrecht.tar.zst.part023.chunk006",
+          "path": "archives/utrecht/utrecht.tar.zst.part023.chunk006",
           "bytes": 3432891,
           "sha256": "40573e7a4206a3efd052b95a53ead0b854fcd5c5de225b771b11c191895ce508"
         }
