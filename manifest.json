@@ -1,5 +1,5 @@
 {
-  "format": "tar.zst split into sequential binary parts; smaller transfer chunks",
+  "format": "tar.zst split into sequential binary parts; datasets may contain multiple independent TAR streams",
   "chunk_bytes": 8388608,
   "datasets": [
     {
@@ -94,9 +94,9 @@
     },
     {
       "name": "eye2sky",
-      "source_bytes": 38522149,
-      "compressed_bytes": 37335621,
-      "sha256": "f1d00ad3a171dc079d8689442cac970a9f9e34eb2f4c359eb76ab76aef4cc5ea",
+      "source_bytes": 75752294,
+      "compressed_bytes": 73266591,
+      "sha256": "f9858da49e243b994aa486fd532bb2894f184efd61759edb2c09d2eb8e402974",
       "parts": [
         {
           "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk000",
@@ -122,6 +122,31 @@
           "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk004",
           "bytes": 3781189,
           "sha256": "a562a5bf7804b86881ebabca781fa55707f3a812d099de1d9009ef39ef0777b2"
+        },
+        {
+          "path": "archives/eye2sky/OLWIN.tar.zst.chunk000",
+          "bytes": 8388608,
+          "sha256": "03c46bed110aff954b2908f91ae43c284c0422276138cfa82a0fcd6049ebe326"
+        },
+        {
+          "path": "archives/eye2sky/OLWIN.tar.zst.chunk001",
+          "bytes": 8388608,
+          "sha256": "245a479c5d27093a3442ecb2947b04b4321f76c4393e2f6b09cfe2212bb1495c"
+        },
+        {
+          "path": "archives/eye2sky/OLWIN.tar.zst.chunk002",
+          "bytes": 8388608,
+          "sha256": "4a5134f9ad4cb54e1ac0f7d2968d955fc6386678802c6301bb3bd9ebdfec38e7"
+        },
+        {
+          "path": "archives/eye2sky/OLWIN.tar.zst.chunk003",
+          "bytes": 8388608,
+          "sha256": "86f1f66cc96d8de02c460db3cc5ab559c01664a8c8ffca96b13ba1e051ae243d"
+        },
+        {
+          "path": "archives/eye2sky/OLWIN.tar.zst.chunk004",
+          "bytes": 2376538,
+          "sha256": "9e659eb62c28da7f0ecf75f93cf27afce5a561315fa6ac7b59e1b56a5773bb22"
         }
       ],
       "files": {
@@ -129,8 +154,93 @@
           "bytes": 38522149,
           "sha256": "03045d7c749d2f69450a3eb02a630e1d555d474102041717024034d32ce551fd",
           "matches_prior_audit": true
+        },
+        "phase1_datasets/eye2sky/data/OLWIN.zip": {
+          "bytes": 37230145,
+          "sha256": "62e4198b70d5fb8d58dbea97596b16d664418edb519f253e1efe8717f983d436",
+          "matches_prior_audit": null,
+          "publisher_md5": "cd50b2066d7b6ca7dc6a84e089493517"
         }
-      }
+      },
+      "streams": [
+        {
+          "label": "OLUOL",
+          "parts": [
+            {
+              "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk000",
+              "bytes": 8388608,
+              "sha256": "ee1300a4991e6aa660cf163ccc510c449167798e8f51a1126dddf6c17ba36530"
+            },
+            {
+              "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk001",
+              "bytes": 8388608,
+              "sha256": "abf2e71ed3bbdbbdc7e50e490883774396b759fe3be7228b28f0a2c93c8a2f31"
+            },
+            {
+              "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk002",
+              "bytes": 8388608,
+              "sha256": "3cccddf15db91fd96605f20c2a255e690e7fe8061f4aa14481a69b82a3097a30"
+            },
+            {
+              "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk003",
+              "bytes": 8388608,
+              "sha256": "1347d99bfc2d11dbc94185315e595380e3b11ce7175bcb1d3013f4bef06d46e7"
+            },
+            {
+              "path": "archives/eye2sky/eye2sky.tar.zst.part000.chunk004",
+              "bytes": 3781189,
+              "sha256": "a562a5bf7804b86881ebabca781fa55707f3a812d099de1d9009ef39ef0777b2"
+            }
+          ],
+          "sha256": "f1d00ad3a171dc079d8689442cac970a9f9e34eb2f4c359eb76ab76aef4cc5ea",
+          "files": {
+            "phase1_datasets/eye2sky/data/OLUOL.zip": {
+              "bytes": 38522149,
+              "sha256": "03045d7c749d2f69450a3eb02a630e1d555d474102041717024034d32ce551fd",
+              "matches_prior_audit": true
+            }
+          }
+        },
+        {
+          "label": "OLWIN",
+          "parts": [
+            {
+              "path": "archives/eye2sky/OLWIN.tar.zst.chunk000",
+              "bytes": 8388608,
+              "sha256": "03c46bed110aff954b2908f91ae43c284c0422276138cfa82a0fcd6049ebe326"
+            },
+            {
+              "path": "archives/eye2sky/OLWIN.tar.zst.chunk001",
+              "bytes": 8388608,
+              "sha256": "245a479c5d27093a3442ecb2947b04b4321f76c4393e2f6b09cfe2212bb1495c"
+            },
+            {
+              "path": "archives/eye2sky/OLWIN.tar.zst.chunk002",
+              "bytes": 8388608,
+              "sha256": "4a5134f9ad4cb54e1ac0f7d2968d955fc6386678802c6301bb3bd9ebdfec38e7"
+            },
+            {
+              "path": "archives/eye2sky/OLWIN.tar.zst.chunk003",
+              "bytes": 8388608,
+              "sha256": "86f1f66cc96d8de02c460db3cc5ab559c01664a8c8ffca96b13ba1e051ae243d"
+            },
+            {
+              "path": "archives/eye2sky/OLWIN.tar.zst.chunk004",
+              "bytes": 2376538,
+              "sha256": "9e659eb62c28da7f0ecf75f93cf27afce5a561315fa6ac7b59e1b56a5773bb22"
+            }
+          ],
+          "sha256": "3babb0f51ad7a1ea5c2cb2d1dd9b4f76f696a097c3f703ea07d94d0f3db260e9",
+          "files": {
+            "phase1_datasets/eye2sky/data/OLWIN.zip": {
+              "bytes": 37230145,
+              "sha256": "62e4198b70d5fb8d58dbea97596b16d664418edb519f253e1efe8717f983d436",
+              "matches_prior_audit": null,
+              "publisher_md5": "cd50b2066d7b6ca7dc6a84e089493517"
+            }
+          }
+        }
+      ]
     },
     {
       "name": "intel",

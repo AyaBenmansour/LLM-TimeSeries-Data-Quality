@@ -81,6 +81,25 @@ def process(dataset, destination, verify_only):
             raise ValueError('Archive contains an incomplete set of files')
     print(f"{dataset['name']}: {len(seen)} files verified.", flush=True)
 
+def process_dataset(dataset, destination, verify_only):
+    streams = dataset.get('streams')
+    if not streams:
+        process(dataset, destination, verify_only)
+        return
+    files = {}
+    parts = []
+    for stream in streams:
+        if set(files).intersection(stream['files']):
+            raise ValueError('Duplicate files across archive streams')
+        files.update(stream['files'])
+        parts.extend(stream['parts'])
+    if files != dataset['files'] or parts != dataset['parts']:
+        raise ValueError('Archive streams do not match dataset manifest')
+    for stream in streams:
+        print(f"Stream: {stream['label']}", flush=True)
+        process({**stream, 'name': dataset['name']}, destination, verify_only)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination', type=Path, default=Path.cwd())
@@ -89,7 +108,7 @@ def main():
     args = parser.parse_args()
     for dataset in MANIFEST['datasets']:
         if not args.dataset or dataset['name'] in args.dataset:
-            process(dataset, args.destination.resolve(), args.verify_only)
+            process_dataset(dataset, args.destination.resolve(), args.verify_only)
 
 if __name__ == '__main__':
     main()
