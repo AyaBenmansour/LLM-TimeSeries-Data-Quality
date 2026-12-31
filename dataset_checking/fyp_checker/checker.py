@@ -1,4 +1,4 @@
-"""Find the problems of a dataset, and the segments and windows that contain none of them."""
+"""Find the problems of a dataset, and the segments that contain none of them."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,13 +8,12 @@ import pandas as pd
 
 from .checks import Masks, find_bad_timestamps, find_bad_values, find_time_breaks, previous_readable
 from .runs import find_runs
-from .segments import Series, count_places, count_windows, cut_windows, find_segments
+from .segments import Series, count_places, find_segments
 from .settings import Settings
 
 PLACE_COLUMNS = ["start", "end", "start_row", "end_row"]
 PROBLEM_COLUMNS = ["group", "channel", "problem", *PLACE_COLUMNS, "rows", "lost_records"]
 SEGMENT_COLUMNS = ["segment", "group", "channel", *PLACE_COLUMNS, "readings", "missing"]
-WINDOW_COLUMNS = ["window", "segment", "group", "channel", *PLACE_COLUMNS, "missing"]
 ALL_CHANNELS = "all"
 
 
@@ -22,16 +21,19 @@ ALL_CHANNELS = "all"
 class Report:
     problems: pd.DataFrame
     segments: pd.DataFrame
-    windows: pd.DataFrame
     summary: dict
 
 
 def check(table: pd.DataFrame, settings: Settings) -> Report:
+<<<<<<< HEAD
     if settings.segments is not None:
         from .regions import check_regions
         return check_regions(table, settings)
     problems, segments, windows = [], [], []
     possible_windows = segment_count = 0
+=======
+    problems, segments = [], []
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     usable_rows = dict.fromkeys([ALL_CHANNELS, *settings.channels], 0)
     steps_back = 0
 
@@ -54,37 +56,31 @@ def check(table: pd.DataFrame, settings: Settings) -> Report:
         for channel in [ALL_CHANNELS] if settings.channels_together else settings.channels:
             chosen = values if channel == ALL_CHANNELS else {channel: values[channel]}
             series = _make_series(time, breaks, lost, bad_time, chosen)
-            possible_windows += count_windows(int(series.place[-1]) + 1, settings.windows)
-            for first, last in find_segments(series, settings.windows):
-                place = {"segment": segment_count, "group": name, "channel": channel}
+            for first, last in find_segments(series, settings.segments):
                 missing = series.missing[first:last + 1]
                 readings = len(missing) - int(missing.sum())
                 length = int(series.place[last] - series.place[first]) + 1
-                segments.append(_describe(time, first, last, **place, readings=readings, missing=length - readings))
-                windows += [_describe(time, start, end, **place, missing=absent)
-                            for start, end, absent in cut_windows(series, first, last, settings.windows)]
-                segment_count += 1
+                segments.append({"segment": len(segments), "group": name, "channel": channel,
+                                 "start": time.iloc[first], "end": time.iloc[last],
+                                 "start_row": time.index[first], "end_row": time.index[last],
+                                 "readings": readings, "missing": length - readings})
 
     problems = pd.concat(problems, ignore_index=True) if problems else pd.DataFrame(columns=PROBLEM_COLUMNS)
     segments = pd.DataFrame(segments, columns=SEGMENT_COLUMNS)
-    windows = pd.DataFrame(windows, columns=WINDOW_COLUMNS)
-    windows["window"] = range(len(windows))
-    # With a stride longer than a window, cutting the series can give more windows than an uncut one.
-    comparable = settings.windows.stride <= settings.windows.length
     summary = {
         "rows": len(table),
         "usable_rows": usable_rows.pop(ALL_CHANNELS),
         "usable_rows_by_channel": usable_rows,
         "lost_records": int(problems["lost_records"].sum()),
-        "windows_if_no_problem": possible_windows if comparable else None,
-        "windows_kept": len(windows),
         "segments": len(segments),
+        "readings_in_segments": int(segments["readings"].sum()),
+        "missing_in_segments": int(segments["missing"].sum()),
         "problems": _count(problems),
         "problems_by_channel": {str(channel): _count(part)
                                 for channel, part in problems.groupby("channel", sort=False)},
-        "warnings": _find_warnings(settings, len(table), len(windows), steps_back),
+        "warnings": _find_warnings(settings, len(table), len(segments), steps_back),
     }
-    return Report(problems, segments, windows, summary)
+    return Report(problems, segments, summary)
 
 
 def _split_groups(table: pd.DataFrame, settings: Settings):
@@ -128,11 +124,6 @@ def _make_table(time: pd.Series, first: np.ndarray, last: np.ndarray, **details)
     return table.assign(**details)[PROBLEM_COLUMNS]
 
 
-def _describe(time: pd.Series, first: int, last: int, **details) -> dict:
-    return {"start": time.iloc[first], "end": time.iloc[last],
-            "start_row": time.index[first], "end_row": time.index[last], **details}
-
-
 def _any(masks: Masks, size: int) -> np.ndarray:
     return np.logical_or.reduce([np.zeros(size, dtype=bool), *masks.values()])
 
@@ -141,12 +132,12 @@ def _count(problems: pd.DataFrame) -> dict[str, int]:
     return {str(name): int(count) for name, count in problems.groupby("problem")["rows"].sum().items()}
 
 
-def _find_warnings(settings: Settings, rows: int, windows: int, steps_back: int) -> list[str]:
+def _find_warnings(settings: Settings, rows: int, segments: int, steps_back: int) -> list[str]:
     warnings = []
     if unlimited := [name for name, limits in settings.channels.items() if limits.is_empty]:
         warnings.append(f"no min and no max, so no value is impossible: {', '.join(unlimited)}")
     if steps_back * 2 > rows:
         warnings.append("time goes back at most rows: the file seems sorted newest first, sort it before checking")
-    if windows == 0:
-        warnings.append("no window is kept: look at problems.csv, and at interval, tolerance and length")
+    if segments == 0:
+        warnings.append("no segment is found: look at problems.csv, and at interval, tolerance, min_length and max_gap")
     return warnings

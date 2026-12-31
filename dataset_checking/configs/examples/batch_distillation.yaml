@@ -3,5 +3,11 @@ file: batch_distillation_plant/data/01_*.zip
 member: "*/operating_point_00[1-3]/train_normal*.csv"
 time: {column: Time, interval: 1s, format: "%H:%M:%S"}
 group_column: source_file
+<<<<<<< HEAD
 channels: [T702]
 segments: {max_gap: null, min_observations: 1}
+=======
+channels:
+  T702: {min: -5, max: 250}
+segments: {min_length: 300, max_gap: 10}
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b

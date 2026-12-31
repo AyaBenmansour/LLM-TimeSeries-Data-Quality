@@ -17,7 +17,7 @@ SETTINGS = """
 file: data.csv
 time: {column: time, interval: 1min}
 channels: {v: {min: 0, max: 1000}}
-windows: {length: 10}
+segments: {min_length: 10}
 """
 
 
@@ -33,6 +33,10 @@ def run(tmp_path):
         table = read_table(find_files(tmp_path, settings), settings)
         return table, check(table, settings)
     return run
+
+
+def rows_of(report):
+    return report.segments[["start_row", "end_row"]].values.tolist()
 
 
 def csv(times, values, sep=",", header="time,v"):
@@ -60,7 +64,7 @@ def test_fractions_of_a_second_are_read(run):
     times[3] += ".250"
     table, report = run(csv(times, range(100)), time="{column: time, interval: 1min, tolerance: 1s}")
     assert table["time"].iloc[3] == pd.Timestamp("2020-01-01 00:03:00.250")
-    assert report.summary["windows_kept"] == 10
+    assert rows_of(report) == [[0, 99]]
 
 
 @pytest.mark.parametrize("interval", ["60", "'60'", "1:00:00", "abc"])
@@ -76,7 +80,7 @@ def test_times_stored_as_numbers(run, unit, factor):
         run(csv(numbers, range(100)))
     table, report = run(csv(numbers, range(100)), time=f"{{column: time, interval: 1min, unit: {unit}}}")
     assert table["time"].iloc[0] == pd.Timestamp("2020-01-01")
-    assert report.summary["windows_kept"] == 10
+    assert rows_of(report) == [[0, 99]]
 
 
 def test_fractional_unix_seconds_stay_regular(run):
@@ -110,7 +114,7 @@ def test_date_and_time_in_two_columns(run):
     text = "\n".join(["day time v", *(f"{time:%Y-%m-%d %H:%M:%S} {row}" for row, time in enumerate(TIMES))])
     table, report = run(text, time="{column: [day, time], interval: 1min}", read_options='{sep: " "}')
     assert table["day time"].tolist() == TIMES.tolist()
-    assert report.summary["windows_kept"] == 10
+    assert rows_of(report) == [[0, 99]]
 
 
 # Values
@@ -172,8 +176,17 @@ def test_only_one_possible_value(run):
 # Mistakes in the settings
 
 @pytest.mark.parametrize("change, message", [
+<<<<<<< HEAD
     ({"windows": "{lenght: 10}"}, "lenght"),
     ({"windows": "{length: 10, max_gap: -1}"}, "max_gap"),
+=======
+    ({"segments": "{min_lenght: 10}"}, "min_lenght"),
+    ({"segments": "null"}, "segments is missing"),
+    ({"segments": "{min_length: 10, max_gap: -1}"}, "max_gap"),
+    ({"segments": "{min_length: 10, max_gap: many}"}, "unlimited"),
+    ({"segments": "{min_length: 2.5}"}, "min_length"),
+    ({"windows": "{length: 10}"}, "does not cut windows"),
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     ({"channels": "{v: {min: 5, max: 1}}"}, "min"),
     ({"channels": "{v: {min: low}}"}, "min must be a number"),
     ({"channels": "{v: {flag: f}}"}, "accepted_flags"),
@@ -243,21 +256,21 @@ def test_command_line(tmp_path, capsys):
     configs = tmp_path / "configs"
     configs.mkdir()
     (configs / "good.yaml").write_text(SETTINGS)
-    (configs / "bad.yaml").write_text(SETTINGS.replace("length", "lenght"))
-    (configs / "short.yaml").write_text(SETTINGS.replace("length: 10", "length: 500"))
+    (configs / "bad.yaml").write_text(SETTINGS.replace("min_length", "min_lenght"))
+    (configs / "short.yaml").write_text(SETTINGS.replace("min_length: 10", "min_length: 500"))
     (tmp_path / "data.csv").write_text(csv(TIMES, range(100)))
     folders = ["--data", str(tmp_path), "--configs", str(configs), "--results", str(tmp_path / "results")]
 
     assert main(["bad", "absent", "good", *folders]) == 1  # the good one is still checked
     assert "Failed: bad, absent" in capsys.readouterr().out
     assert main(["good", "short", *folders]) == 0
-    assert "WARNING: no window is kept" in capsys.readouterr().out
+    assert "WARNING: no segment is found" in capsys.readouterr().out
 
     results = tmp_path / "results" / "good"
-    assert {path.name for path in results.iterdir()} == {"problems.csv", "segments.csv", "windows.csv", "summary.json"}
+    assert {path.name for path in results.iterdir()} == {"problems.csv", "segments.csv", "summary.json"}
     made_from = json.loads((results / "summary.json").read_text())["made_from"]
     assert len(made_from["files"]["data.csv"]) == 64
-    assert made_from["settings"]["windows"] == {"length": 10}
+    assert made_from["settings"]["segments"] == {"min_length": 10}
 
 
 # Settings files of the project

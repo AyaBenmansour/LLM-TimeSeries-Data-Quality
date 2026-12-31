@@ -11,6 +11,7 @@ import yaml
 
 TIME_UNITS = ("s", "ms", "us", "ns")
 SOURCE_FILE = "source_file"  # as group_column: every file is its own series
+UNLIMITED = "unlimited"      # as max_gap: a hole never cuts
 
 
 class SettingsError(ValueError):
@@ -83,13 +84,12 @@ class Limits:
 
 
 @dataclass(frozen=True)
-class WindowSize:
-    length: int
-    stride: int | None = None
-    max_gap: int = 0                # longest hole, in readings, that may stay inside a segment
-    max_missing_share: float = 1.0  # largest share of missing readings in a window
+class SegmentRule:
+    min_length: int     # smallest number of real readings in a segment
+    max_gap: float = 0  # longest hole, in readings, that may stay inside
 
     def __post_init__(self):
+<<<<<<< HEAD
         if self.stride is None:
             _set(self, "stride", self.length)
         for name, smallest in {"length": 1, "stride": 1, "max_gap": 0}.items():
@@ -99,6 +99,14 @@ class WindowSize:
         _set(self, "max_missing_share", _number("max_missing_share", self.max_missing_share))
         if not 0 <= self.max_missing_share <= 1:
             raise SettingsError("windows: max_missing_share must be between 0 and 1")
+=======
+        if self.max_gap == UNLIMITED:
+            _set(self, "max_gap", math.inf)
+        if not _is_whole(self.min_length, smallest=1):
+            raise SettingsError("segments: min_length must be a whole number, at least 1")
+        if self.max_gap != math.inf and not _is_whole(self.max_gap, smallest=0):
+            raise SettingsError(f"segments: max_gap must be a whole number, at least 0, or {UNLIMITED}")
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
 
 
 @dataclass(frozen=True)
@@ -124,7 +132,11 @@ class Settings:
     file: str
     time: TimeAxis
     channels: dict[str, Limits]
+<<<<<<< HEAD
     windows: WindowSize | None = None
+=======
+    segments: SegmentRule
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     member: str | None = None
     group_column: str | None = None
     channels_together: bool | None = None
@@ -186,12 +198,19 @@ def load_settings(path: Path) -> Settings:
 
 
 def _build(raw) -> Settings:
+    if isinstance(raw, dict) and "windows" in raw:
+        raise SettingsError("this checker does not cut windows, replace 'windows' by "
+                            "'segments: {min_length: 300, max_gap: 0}' with your own numbers")
     raw = dict(_section("the file", raw, Settings))
     raw["time"] = TimeAxis(**_section("time", raw["time"], TimeAxis))
+<<<<<<< HEAD
     if "windows" in raw:
         raw["windows"] = WindowSize(**_section("windows", raw["windows"], WindowSize))
     if "segments" in raw:
         raw["segments"] = SegmentPolicy(**_section("segments", raw["segments"], SegmentPolicy))
+=======
+    raw["segments"] = SegmentRule(**_section("segments", raw["segments"], SegmentRule))
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     channels = raw["channels"]
     if isinstance(channels, list):  # only names: channels without limits
         channels = dict.fromkeys(channels)
@@ -209,8 +228,13 @@ def _section(name: str, values, kind: type) -> dict:
     known = {item.name for item in fields(kind)}
     if unknown := [str(key) for key in values if key not in known]:
         raise SettingsError(f"{name}: unknown setting {', '.join(unknown)}. Known: {', '.join(sorted(known))}")
+<<<<<<< HEAD
     required = {"Settings": ["file", "time", "channels"], "TimeAxis": ["column", "interval"],
                 "WindowSize": ["length"]}.get(kind.__name__, [])
+=======
+    required = {"Settings": ["file", "time", "channels", "segments"], "TimeAxis": ["column", "interval"],
+                "SegmentRule": ["min_length"]}.get(kind.__name__, [])
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     if absent := [key for key in required if values.get(key) is None]:
         raise SettingsError(f"{name}: {', '.join(absent)} is missing")
     # An empty value ("format:" or "format: null") means the default.
@@ -243,6 +267,10 @@ def _number(name: str, value) -> float:
     if math.isnan(number):
         raise SettingsError(f"{name} must be a number, not {value!r}")
     return number
+
+
+def _is_whole(value, smallest: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= smallest
 
 
 def _codes(name: str, value) -> list:

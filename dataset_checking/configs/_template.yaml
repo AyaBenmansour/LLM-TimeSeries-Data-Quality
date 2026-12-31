@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Copy to configs/<dataset>.yaml. No evaluation windows in the checker.
 file: my_dataset/data.csv
 time: {column: timestamp, interval: 1min, tolerance: 0s}
@@ -12,3 +13,30 @@ segments:
   max_gap: null   # report gaps; no automatic size-based split until a threshold is selected
   min_observations: 1
   split_irregular: false
+=======
+# Copy this file to configs/<dataset>.yaml and fill it in. Remove the lines you do not need.
+file: my_dataset/data.csv        # inside the data folder; * reads several files, e.g. my_dataset/node_*.csv
+member: null                     # for a .zip with several files: the file to read, e.g. "*/run_*.csv"
+
+time:
+  column: timestamp              # or [date, clock] when they are in two columns
+  interval: 1min                 # normal time between two rows, always with a unit
+  tolerance: 0s                  # accepted deviation, e.g. 3s for an irregular logger
+  format: null                   # e.g. "%d/%m/%Y %H:%M"; only year-first times are read without it
+  unit: null                     # s, ms, us or ns, when the times are numbers
+
+group_column: null               # column with the station, node or run; source_file = each file is a series
+missing_codes: []                # codes that mean "missing", e.g. [-9999, "?"]
+read_options: {}                 # extra options for the pandas reader, e.g. {sep: ";", decimal: ","}
+
+channels:                        # only these channels are read and checked
+  temperature: {min: -40, max: 60}
+  power: {min: 0}                # leave out min or max if there is no physical limit
+  # humidity: {min: 0, max: 100, flag: humidity_flag, accepted_flags: [0]}   # the publisher's quality flag
+channels_together: true          # false: each channel has its own segments
+
+segments:
+  min_length: 300                # smallest number of real readings in a segment
+  max_gap: 0                     # longest hole, in readings, that may stay inside a segment
+                                 # 0 = every hole cuts, unlimited = a hole never cuts
+>>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
