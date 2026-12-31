@@ -23,7 +23,9 @@ def test_duplicates_resolved_per_channel_and_state_kept_on_reset():
     assert list(b.unusable) == [1,0]
     assert r.summary["problems"]["duplicate_conflict"] == 2
     assert r.summary["problems"]["duplicate_redundant"] == 1
-    assert r.windows.empty
+    assert not hasattr(r, "windows")
+    assert r.summary["readings_in_segments"] == 13
+    assert r.summary["missing_in_segments"] == 0
 
 
 def test_small_gaps_invalids_and_irregular_steps_do_not_cut():

@@ -3,7 +3,6 @@
 file: intel/data/raw/Node*.txt
 time: {column: epoch, interval: 30s, unit: s, numeric_scale: 30}
 group_column: source_file
-<<<<<<< HEAD
 date_column: date
 date_start: "2004-02-29"
 date_end: "2004-03-07"
@@ -11,9 +10,3 @@ exclude_dates: ["2004-03-02"]
 read_options: {sep: "\\s+", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
 channels: [temperature, humidity, light, voltage]
 segments: {max_gap: null, min_observations: 1}
-=======
-read_options: {sep: " ", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
-channels:
-  temperature: {min: 0, max: 45}
-segments: {min_length: 300, max_gap: 10}
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b

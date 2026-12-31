@@ -82,14 +82,8 @@ def save(report: Report, folder: Path) -> None:
 def print_summary(report: Report, folder: Path) -> None:
     summary = report.summary
     print(f"  rows usable   {summary['usable_rows']:,} of {summary['rows']:,}")
-<<<<<<< HEAD
-    print(f"  segments      {summary['segments']:,}")
-    if summary.get("mode") != "regions":
-        print(f"  windows kept  {summary['windows_kept']:,}" + ("" if possible is None else f" of {possible:,}"))
-=======
     print(f"  segments      {summary['segments']:,}, with {summary['readings_in_segments']:,} readings "
           f"and {summary['missing_in_segments']:,} missing")
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     for channel, problems in summary["problems_by_channel"].items():
         for problem, count in problems.items():
             print(f"  {problem:<21}{count:>9,}  {channel}")

@@ -9,7 +9,7 @@ import pandas as pd
 from .checks import Masks, find_bad_timestamps, find_bad_values, find_time_breaks, previous_readable
 from .runs import find_runs
 from .segments import Series, count_places, find_segments
-from .settings import Settings
+from .settings import Settings, SegmentPolicy
 
 PLACE_COLUMNS = ["start", "end", "start_row", "end_row"]
 PROBLEM_COLUMNS = ["group", "channel", "problem", *PLACE_COLUMNS, "rows", "lost_records"]
@@ -25,15 +25,10 @@ class Report:
 
 
 def check(table: pd.DataFrame, settings: Settings) -> Report:
-<<<<<<< HEAD
-    if settings.segments is not None:
+    if isinstance(settings.segments, SegmentPolicy):
         from .regions import check_regions
         return check_regions(table, settings)
-    problems, segments, windows = [], [], []
-    possible_windows = segment_count = 0
-=======
     problems, segments = [], []
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     usable_rows = dict.fromkeys([ALL_CHANNELS, *settings.channels], 0)
     steps_back = 0
 
@@ -122,6 +117,11 @@ def _make_table(time: pd.Series, first: np.ndarray, last: np.ndarray, **details)
     table = pd.DataFrame({"start": time.iloc[first].array, "end": time.iloc[last].array,
                           "start_row": time.index[first], "end_row": time.index[last]})
     return table.assign(**details)[PROBLEM_COLUMNS]
+
+
+def _describe(time: pd.Series, first: int, last: int, **details) -> dict:
+    return {"start": time.iloc[first], "end": time.iloc[last],
+            "start_row": time.index[first], "end_row": time.index[last], **details}
 
 
 def _any(masks: Masks, size: int) -> np.ndarray:

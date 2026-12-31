@@ -7,7 +7,7 @@ import pandas as pd
 from .checks import _is_one_of, _to_number, find_bad_values
 from .runs import find_runs
 from .clock import clock_periods, nominal_gaps, same_observations
-from .checker import (ALL_CHANNELS, PROBLEM_COLUMNS, SEGMENT_COLUMNS, WINDOW_COLUMNS,
+from .checker import (ALL_CHANNELS, PROBLEM_COLUMNS, SEGMENT_COLUMNS,
                       Report, _count, _describe, _make_table, _split_groups)
 
 
@@ -111,10 +111,13 @@ def check_regions(table, settings):
     problems = pd.concat(problems, ignore_index=True) if problems else pd.DataFrame(columns=PROBLEM_COLUMNS)
     segments = pd.DataFrame(segments, columns=[*SEGMENT_COLUMNS, "period", "unusable", "nominal_slots"])
     summary = dict(rows=len(table), usable_rows=usable.pop(ALL_CHANNELS), usable_rows_by_channel=usable,
-                   lost_records=int(problems.lost_records.sum()), windows_if_no_problem=None,
-                   windows_kept=0, segments=len(segments), problems=_count(problems),
+                   lost_records=int(problems.lost_records.sum()),
+                   segments=len(segments), readings_in_segments=int(segments["readings"].sum()),
+                   missing_in_segments=int(segments["missing"].sum()), problems=_count(problems),
                    problems_by_channel={str(c): _count(p) for c,p in problems.groupby("channel",sort=False)},
                    mode="regions", warnings=["Screening is not proof of defect-free data. Ambiguous codes and unsourced ranges are reported, not classified."])
     if settings.time.numeric_scale != 1:
         summary["warnings"].append("Scaled numeric clock is a relative sequence coordinate, not a verified wall-clock timestamp.")
-    return Report(problems, segments, pd.DataFrame(columns=WINDOW_COLUMNS), summary)
+    if segments.empty:
+        summary["warnings"].append("no segment is found: review problems.csv and the region settings")
+    return Report(problems, segments, summary)

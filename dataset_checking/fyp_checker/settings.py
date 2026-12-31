@@ -11,7 +11,7 @@ import yaml
 
 TIME_UNITS = ("s", "ms", "us", "ns")
 SOURCE_FILE = "source_file"  # as group_column: every file is its own series
-UNLIMITED = "unlimited"      # as max_gap: a hole never cuts
+UNLIMITED = "unlimited"
 
 
 class SettingsError(ValueError):
@@ -89,24 +89,12 @@ class SegmentRule:
     max_gap: float = 0  # longest hole, in readings, that may stay inside
 
     def __post_init__(self):
-<<<<<<< HEAD
-        if self.stride is None:
-            _set(self, "stride", self.length)
-        for name, smallest in {"length": 1, "stride": 1, "max_gap": 0}.items():
-            value = getattr(self, name)
-            if not isinstance(value, int) or isinstance(value, bool) or value < smallest:
-                raise SettingsError(f"windows: {name} must be a whole number, at least {smallest}")
-        _set(self, "max_missing_share", _number("max_missing_share", self.max_missing_share))
-        if not 0 <= self.max_missing_share <= 1:
-            raise SettingsError("windows: max_missing_share must be between 0 and 1")
-=======
         if self.max_gap == UNLIMITED:
             _set(self, "max_gap", math.inf)
         if not _is_whole(self.min_length, smallest=1):
             raise SettingsError("segments: min_length must be a whole number, at least 1")
         if self.max_gap != math.inf and not _is_whole(self.max_gap, smallest=0):
             raise SettingsError(f"segments: max_gap must be a whole number, at least 0, or {UNLIMITED}")
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
 
 
 @dataclass(frozen=True)
@@ -117,6 +105,8 @@ class SegmentPolicy:
     split_irregular: bool = False
 
     def __post_init__(self):
+        if self.max_gap == UNLIMITED:
+            _set(self, "max_gap", None)
         for name, minimum in (("max_gap", 0), ("min_observations", 1)):
             value = getattr(self, name)
             if name == "max_gap" and value is None:
@@ -132,15 +122,10 @@ class Settings:
     file: str
     time: TimeAxis
     channels: dict[str, Limits]
-<<<<<<< HEAD
-    windows: WindowSize | None = None
-=======
-    segments: SegmentRule
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     member: str | None = None
     group_column: str | None = None
     channels_together: bool | None = None
-    segments: SegmentPolicy | None = None
+    segments: SegmentPolicy | SegmentRule | None = None
     date_column: str | None = None
     date_start: str | None = None
     date_end: str | None = None
@@ -151,12 +136,10 @@ class Settings:
     def __post_init__(self):
         if not self.channels:
             raise SettingsError("channels: list at least one channel")
-        if self.windows is None and self.segments is None:
+        if self.segments is None:
             _set(self, "segments", SegmentPolicy())
-        if self.windows is not None and self.segments is not None:
-            raise SettingsError("choose segments, or legacy windows preview, not both")
         if self.channels_together is None:
-            _set(self, "channels_together", self.windows is not None)
+            _set(self, "channels_together", isinstance(self.segments, SegmentRule))
         if (self.date_start or self.date_end or self.exclude_dates) and not self.date_column:
             raise SettingsError("date filters require date_column")
         if not isinstance(self.channels_together, bool):
@@ -199,18 +182,18 @@ def load_settings(path: Path) -> Settings:
 
 def _build(raw) -> Settings:
     if isinstance(raw, dict) and "windows" in raw:
-        raise SettingsError("this checker does not cut windows, replace 'windows' by "
-                            "'segments: {min_length: 300, max_gap: 0}' with your own numbers")
+        raise SettingsError("this checker does not cut windows; use segments with min_observations or min_length")
+    if isinstance(raw, dict) and "segments" in raw and raw["segments"] is None:
+        raise SettingsError("segments is missing")
     raw = dict(_section("the file", raw, Settings))
     raw["time"] = TimeAxis(**_section("time", raw["time"], TimeAxis))
-<<<<<<< HEAD
-    if "windows" in raw:
-        raw["windows"] = WindowSize(**_section("windows", raw["windows"], WindowSize))
     if "segments" in raw:
-        raw["segments"] = SegmentPolicy(**_section("segments", raw["segments"], SegmentPolicy))
-=======
-    raw["segments"] = SegmentRule(**_section("segments", raw["segments"], SegmentRule))
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
+        values = raw["segments"]
+        if isinstance(values, dict) and "min_length" in values:
+            kind = SegmentRule
+        else:
+            kind = SegmentPolicy
+        raw["segments"] = kind(**_section("segments", values, kind))
     channels = raw["channels"]
     if isinstance(channels, list):  # only names: channels without limits
         channels = dict.fromkeys(channels)
@@ -228,13 +211,8 @@ def _section(name: str, values, kind: type) -> dict:
     known = {item.name for item in fields(kind)}
     if unknown := [str(key) for key in values if key not in known]:
         raise SettingsError(f"{name}: unknown setting {', '.join(unknown)}. Known: {', '.join(sorted(known))}")
-<<<<<<< HEAD
     required = {"Settings": ["file", "time", "channels"], "TimeAxis": ["column", "interval"],
-                "WindowSize": ["length"]}.get(kind.__name__, [])
-=======
-    required = {"Settings": ["file", "time", "channels", "segments"], "TimeAxis": ["column", "interval"],
                 "SegmentRule": ["min_length"]}.get(kind.__name__, [])
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
     if absent := [key for key in required if values.get(key) is None]:
         raise SettingsError(f"{name}: {', '.join(absent)} is missing")
     # An empty value ("format:" or "format: null") means the default.

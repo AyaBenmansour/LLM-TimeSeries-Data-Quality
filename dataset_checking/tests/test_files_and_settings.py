@@ -176,17 +176,15 @@ def test_only_one_possible_value(run):
 # Mistakes in the settings
 
 @pytest.mark.parametrize("change, message", [
-<<<<<<< HEAD
-    ({"windows": "{lenght: 10}"}, "lenght"),
-    ({"windows": "{length: 10, max_gap: -1}"}, "max_gap"),
-=======
     ({"segments": "{min_lenght: 10}"}, "min_lenght"),
     ({"segments": "null"}, "segments is missing"),
     ({"segments": "{min_length: 10, max_gap: -1}"}, "max_gap"),
     ({"segments": "{min_length: 10, max_gap: many}"}, "unlimited"),
     ({"segments": "{min_length: 2.5}"}, "min_length"),
     ({"windows": "{length: 10}"}, "does not cut windows"),
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
+    ({"segments": "{min_observations: 0}"}, "min_observations"),
+    ({"segments": "{min_observations: 10, max_gap: -1}"}, "max_gap"),
+    ({"segments": "{min_length: 10, min_observations: 10}"}, "min_observations"),
     ({"channels": "{v: {min: 5, max: 1}}"}, "min"),
     ({"channels": "{v: {min: low}}"}, "min must be a number"),
     ({"channels": "{v: {flag: f}}"}, "accepted_flags"),

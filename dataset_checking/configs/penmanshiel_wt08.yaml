@@ -15,9 +15,4 @@ channels:
   - Rotor speed (RPM)
   - Generator RPM (RPM)
 
-<<<<<<< HEAD
 segments: {max_gap: null, min_observations: 1}
-=======
-segments:
-  min_length: 128
->>>>>>> 339ce64416ce749f449c274f65fca893fea4297b
