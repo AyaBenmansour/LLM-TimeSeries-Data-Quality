@@ -1,0 +1,697 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm,headheight=14pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,longtable,textcomp}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Time-Series Data-Quality Defects: Injection Review and Revised Protocol}}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Time-series data-quality defects: injection review and revised protocol}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.1ex plus -.75ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex plus -.7ex minus -.2ex}{0.9ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.7ex plus -.4ex minus -.2ex}{0.5ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\blocktitle}[1]{\subsubsection*{#1}}
+\newcommand{\callout}[2]{\par\medskip\noindent\textbf{#1.}\enspace #2\par}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.235\textheight}
+{\LARGE\bfseries Time-Series Data-Quality Defects:\\[0.4em] Injection Review and Revised Protocol\par}
+\vspace{1.8em}
+{\large Consolidated discussion and implementation decisions\par}
+\vspace{1.1em}
+31 December 2026
+\end{center}
+\end{titlepage}
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\section{Purpose and scope}
+A consolidated reference for Aya and her binome. It records the discussion of the injector, including why particular constraints change, how the revised mechanisms should work, and what is still open. It is not a new pilot or an amended taxonomy.\par
+\blocktitle{How to read this document}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.7700\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Status} & \textbf{Meaning}\\ \midrule
+AGREED & Direction explicitly approved by Aya during the discussion; still distinguish implementation from approval.\\
+CURRENT & Behavior found in the code, preset or saved training pilot; not necessarily endorsed for final experiments.\\
+PROPOSED & Concrete recommendation for review, including numerical choices that have not been validated.\\
+OPEN & Decision to make with the binome or to resolve by targeted data analysis.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\callout{Scope}{Keep this as the implementation reference after today's review. The earlier taxonomy PDF remains unchanged; several old constraints are explicitly superseded as discussion decisions, not yet code changes.}
+\section{Common injection and evaluation rules}
+\subsection{Preserve realism before injecting}
+\emph{Shared rules for the checker, segment preparation and the injector}\par\nopagebreak[4]
+\blocktitle{AGREED \textperiodcentered{} Data are not automatically clean or faulty}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.7000\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Category} & \textbf{Interpretation}\\ \midrule
+Normal & Valid, ordinary observed behavior.\\
+Genuine anomaly /\allowbreak{} event & Unusual but valid behavior, or an operational event such as a planned shutdown.\\
+Defect & Incorrect/\allowbreak{}compromised data; natural labels require supporting evidence.\\
+Unknown & Evidence is insufficient to attribute a cause or validity.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Keep original files unchanged; preserve genuine extremes, cloud changes, nights, stable regimes and operational events.
+\item Treat statistical suspicion as an eligibility diagnostic, not a proven natural defect; use publisher, log or literature evidence to assign native causes.
+\item A naturally absent measurement is not automatically a defect. Expected absence is an event; unexplained gaps have unknown mechanism, not MCAR by default.
+\end{itemize}
+\blocktitle{AGREED \textperiodcentered{} Short and long injection supports}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Do not inject short defects onto interpolated/\allowbreak{}reconstructed values; a short injection should create a meaningful new perturbation on an original measurement.
+\item Long bias, drift and scaling can traverse native missingness, reconstructed values and other naturally occurring defects. Modify finite reconstructed values if within the long episode, but do not score them as verified original truth; preserve native absences.
+\item Do not split at every small gap or flag. Retain per-channel information. Only separate unresolved clock periods or large gaps under justified preparation rules. Do not join separated periods as continuous observations.
+\end{itemize}
+The pilot's 65\% recorded-share rule meant at least 65\% of slots were original recorded observations, not that the segment was known defect-free. Treat it as a pilot eligibility setting rather than a universal cutoff.\par
+\callout{Implementation boundary}{Current prepared preset already allows native gaps for bias, drift and scaling. Defect-specific restrictions and linked scenarios must still be enforced consistently; long support is not a blanket permission to modify every type of unreliable record.}
+\subsection{Reference statistics \& time scales}
+\emph{Choose suitable places to inject without pretending to know every native defect}\par\nopagebreak[4]
+\blocktitle{CURRENT \textperiodcentered{} Reference construction}
+\begin{equation}
+S=\frac{Q_3-Q_1}{1.349},\qquad L_G=Q_1-1.5\,\mathrm{IQR},\quad U_G=Q_3+1.5\,\mathrm{IQR}
+\end{equation}
+S is a robust scale in the channel's units; global Tukey fences mark statistical unusualness. Local fences [LL, UL] use neighbors around the injection, excluding the target/\allowbreak{}support. The pilot selected up to six nonoverlapping training reference blocks per target, separate from injection blocks. They need not be adjacent.\par
+\blocktitle{AGREED \textperiodcentered{} Calibrate with data and context}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Do not reuse pilot reference blocks as a final universal estimate. Use representative training-only regimes and per-channel statistics, preserving sources and provenance.
+\item Eight neighbors per side and a seven-reading rolling smoother were code defaults, not scientific decisions. Select time scales using acquisition cadence and the physical dynamics of the channel.
+\item Maintain separate hardware limits (documented), physical impossibility, ordinary operating range and statistical fences. Do not derive hardware limits from observed minima, maxima or quantiles.
+\item Solar GHI/\allowbreak{}DNI can naturally change rapidly with clouds; Intel light is quantized. Frequent look-alikes are a property to calibrate against, not a reason to infer mass corruption or categorically exclude the channel.
+\end{itemize}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2800\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Nominal cadence in used data} & \textbf{10 readings (approx.)}\\ \midrule
+Batch & 1 s & 10 s\\
+Intel & 30 s (selected epochs) & 5 min\\
+Eye2Sky /\allowbreak{} Utrecht & 60 s & 10 min\\
+SensorScope & 120 s & 20 min\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\callout{Why it matters}{An equal sample count can correspond to very different elapsed times. For irregular data use actual positive elapsed gaps. The example cadences are nominal; use timestamps/\allowbreak{}acquisition rules for actual duration.}
+\subsection{Context: real and simulated}
+\emph{AGREED \textperiodcentered{} Meaningful artificial context is allowed for any defect that needs it}\par\nopagebreak[4]
+Some defects cannot be distinguished from physical events using the target alone. A pre-existing bias or whole-series gain error may be invisible without a reference. This is an identifiability problem, not a reason to force an unrealistic injection.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3500\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6500\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Scenario} & \textbf{Examples of meaningful context}\\ \midrule
+Value /\allowbreak{} trend faults & Comparable observed sensor, calibrated independent reference, operating mode or control setpoint; e.g. reference temperature varying normally during a stuck reading.\\
+Noise /\allowbreak{} burst /\allowbreak{} flatlines & Weather regime, expected variability, cloud transitions, operating-state evidence, resolution or plausible hardware range.\\
+Missingness & Observed driver, plausible schedule, logger availability or maintenance record; an unexpected gap is not always a lost reading.\\
+Timestamp faults & Sampling schedule, independent time reference, plausible synchronization or reboot record; correction may or may not interrupt acquisition.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{How to create synthetic context}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Define a coherent physical or operational scenario first. Generate only the information a real system could expose; align units, time and coverage to the target.
+\item Use genuine companions where suitable; artificial companions or logs are permitted when needed. Avoid a perfect clean target copy disguised as a neighboring sensor.
+\item Do not write ``the sensor is faulty'', reveal onset/\allowbreak{}type/\allowbreak{}parameters explicitly, or fabricate a real publisher statement. Mark synthetic provenance privately; distinguish simulated scenario metadata from verified real metadata.
+\item If an explicit clean reference is used, label the experiment oracle-assisted, rather than claiming ordinary LLM input. Include realistic context for genuine events and untouched controls too.
+\end{itemize}
+\callout{Evaluation proposal}{Compare matched examples with and without context; use the same evidence access for clean/\allowbreak{}modified copies. Start with at most two real companion channels if available. User-specified targets/\allowbreak{}drivers are appropriate; automatic selection is not required.}
+\subsection{Severity: simple, separate, categorical}
+\emph{AGREED \textperiodcentered{} No overall or combined severity score}\par\nopagebreak[4]
+\blocktitle{The injection knob is not the LLM's answer}
+\begin{equation}
+\theta(s)=\theta_{\min}+s(\theta_{\max}-\theta_{\min}),\quad 0\le s\le1
+\end{equation}
+The code has independent severity\_\allowbreak{}magnitude and severity\_\allowbreak{}duration inputs; both default to the same severity. The earlier pilot used 0.2, 0.5 and 0.8. Keep those cases; no need to exhaustively test every combination or regenerate merely to fill five categories.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6900\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Dimension} & \textbf{LLM output}\\ \midrule
+Magnitude & Very low /\allowbreak{} Low /\allowbreak{} Moderate /\allowbreak{} High /\allowbreak{} Very high\\
+Extent & Same five ordinal categories; elapsed duration, affected share or other applicable extent\\
+Special status & Not applicable = axis does not apply; Undetermined = insufficient evidence. Neither is a severity category.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{How ground truth is made}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Select defect/\allowbreak{}channel-specific ranges for the actual measurable parameter; divide into five ordered bands, initially equal-width in the chosen scale. Internal boundaries go to the higher band; final band includes upper endpoint.
+\item Record both requested and realized physical effects. Assign ground truth from the realized effect using the predefined rubric; keep labels and injected parameters private. Provide the LLM a consistent definition/\allowbreak{}rubric without revealing answers.
+\item Evaluate each applicable axis separately: categorical accuracy and mean absolute ordinal error. Report undetermined predictions and coverage rather than dropping them silently.
+\end{itemize}
+\callout{Rejected combination}{The suggested max(magnitude, extent) rule is a valid worst-axis indicator, but not a justified overall impact measure. It is unnecessary for the core benchmark; no combined LLM label, weighting formula or full factorial severity study.}
+\subsection{Severity: concrete worked example}
+\emph{Illustrative bias ranges only; not approved hardware or sensor limits}\par\nopagebreak[4]
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3500\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3500\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Category} & \textbf{Additive error |b|} & \textbf{Duration}\\ \midrule
+Very low & 0.5--1.0 \textdegree{}C & 1--3 h\\
+Low & 1.0--1.5 \textdegree{}C & 3--5 h\\
+Moderate & 1.5--2.0 \textdegree{}C & 5--7 h\\
+High & 2.0--2.5 \textdegree{}C & 7--9 h\\
+Very high & 2.5--3.0 \textdegree{}C & 9--11 h\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Inject and evaluate}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Choose +2.3 \textdegree{}C and 4 h independently. The ground truth is High magnitude and Low extent.
+\item Suppose the LLM predicts Moderate magnitude and Low extent. Magnitude ordinal error = 1; extent error = 0. The combined summary across these two applicable predictions is 1/\allowbreak{}2 correct and mean ordinal error 0.5, but report each axis separately across the benchmark.
+\end{itemize}
+\blocktitle{Applicable axes by family}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Family} & \textbf{Magnitude measure} & \textbf{Extent measure}\\ \midrule
+Spike /\allowbreak{} glitch & Perturbation, exceedance & N/\allowbreak{}A: one point\\
+Burst /\allowbreak{} bias /\allowbreak{} drift & Peak or offset /\allowbreak{} calibrated rate & Elapsed duration\\
+Scaling /\allowbreak{} noise & Gain /\allowbreak{} variability ratio & Elapsed duration\\
+Stuck /\allowbreak{} outlier flatline & Stuck: N/\allowbreak{}A by default; outlier deviation & Hold duration\\
+Saturation & Clipping effect /\allowbreak{} coefficient & Clipped share or duration\\
+Missingness /\allowbreak{} duplicates & N/\allowbreak{}A by default & Affected fraction; gap extent\\
+Clock shift /\allowbreak{} jitter /\allowbreak{} drift & Offset /\allowbreak{} jitter SD /\allowbreak{} rate & Elapsed support\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\callout{Keep it simple}{The five-category rubric is the chosen assessment design. Numerical channel-specific boundaries still need calibration; the illustrative table is not a claim of universal physical severity.}
+\section{Point-wise and burst defects}
+\subsection{Spike and glitch}
+\emph{Taxonomy \S{}\S{}4.1--4.2 \textperiodcentered{} Point-wise outliers}\par\nopagebreak[4]
+\blocktitle{Spike \textperiodcentered{} retain the original equation}
+\begin{equation}
+y_i=x_i+\eta K(s)S,\qquad K(s)=3+4.5s,\quad\eta\in\{-1,+1\}
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Select one original recorded point inside the global fences. Inject upward/\allowbreak{}downward; require the corrupted point outside the global fence and a nonzero change after storage precision.
+\item A genuine existing extreme stays in the data; do not create a new spike on an obvious native look-alike for canonical examples.
+\end{itemize}
+\blocktitle{Glitch \textperiodcentered{} approved eligibility fix}
+\begin{equation}
+y_i=x_i+\eta (3+3s)S_{\mathrm{loc}}
+\end{equation}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5000\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Before injection} & \textbf{After injection}\\ \midrule
+Original point inside both global and local fences. & Corrupted point outside local fences but inside global fences.\\
+Usable local scale based on neighbors, no known existing target defect. & Exactly one original point changes; local exceedance and physical-unit error stored.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+Current point generator checks the original global interval for spike; the glitch generator does not explicitly require both original intervals. Add that test. A proposal outside the global fence is a spike-like result, not a successful glitch.\par
+\callout{Why}{We need the injection to create the abnormality rather than merely modify an already-abnormal point. Dataset-specific neighborhood time scales matter; do not select points based on later LLM windows.}
+\subsection{Burst: precise amplitude equation}
+\emph{Taxonomy \S{}4.3 \textperiodcentered{} Global and contextual bursts share the same error model}\par\nopagebreak[4]
+\begin{equation}
+y_i=x_i+\eta A\,g_i,\qquad A=K(s_m)S_B,\quad K(s_m)=3+3s_m
+\end{equation}
+A is a positive peak error magnitude. The sign \(\eta\) is selected separately. g is the normalized shape of the added error, not a replacement signal. Magnitude severity controls K; extent is independent.\par
+\blocktitle{Two scale options in the taxonomy}
+\begin{equation}
+\begin{gathered}S_B=S\quad\text{or}\quad S_B=\max(S,v^*\Delta t),\\[2pt]v^*=Q_{0.99}\!\left(\frac{|x_i-x_{i-1}|}{t_i-t_{i-1}}\right)\end{gathered}
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Global burst uses global scale and rate reference. Contextual burst uses local scale and rate from unaffected neighbors; a zero local IQR is skipped.
+\item Value-only mode is the preset default. Rate-aware mode currently uses the reference median gap for amplitude; the actual positive onset gap is already used in the acceptance check.
+\item PROPOSED: use actual onset gap in the rate-aware amplitude term, especially for irregular acquisition. For regular sampling it is effectively the nominal gap. The formula alone cannot guarantee fast onset, because the first shape coefficient and native change also matter.
+\end{itemize}
+\blocktitle{Example (illustrative)}
+If S = 0.5 \textdegree{}C, v* = 0.8 \textdegree{}C/\allowbreak{}min, \(\Delta\)t = 1 min and sm = 0.5, then SB = 0.8 \textdegree{}C; K = 4.5 and A = 3.6 \textdegree{}C. With normalized triangle [0.5, 1, 0.5], the positive error is [1.8, 3.6, 1.8] \textdegree{}C. Add it to the original measurements, then validate the result.\par
+\callout{Do not artificially enlarge it}{Use defensible calibration and retry with recorded reasons. Severity is an input parameter, not permission to increase every failed candidate until it is an obvious anomaly.}
+\subsection{Burst: the five actual shapes}
+\emph{All shapes refer to added error; normalize on the actual discrete grid}\par\nopagebreak[4]
+\begin{equation}
+u_j=\frac{j+1}{n+1},\quad j=0,\ldots,n-1,\qquad g_j=\frac{\tilde g_j}{\max_k|\tilde g_k|}
+\end{equation}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3500\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Shape} & \textbf{Raw profile} & \textbf{Normalized example n=3}\\ \midrule
+Triangle & 1 - |2u - 1| & 0.5, 1, 0.5\\
+Half-sine & sin(\(\pi\)u) & 0.707, 1, 0.707\\
+Fast rise /\allowbreak{} slow fall & exp(-3j/\allowbreak{}n) & 1, 0.368, 0.135\\
+Slow rise /\allowbreak{} fast fall & (j+1)/\allowbreak{}n & 0.333, 0.667, 1\\
+Alternating & (-1)\textasciicircum{}j & 1, -1, 1\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Why normalization?}
+For a four-point triangle, raw values [0.4, 0.8, 0.8, 0.4] become [0.5, 1, 1, 0.5]. This guarantees that the maximum absolute added error is A before storage rounding, not that the first point necessarily crosses a threshold.\par
+\blocktitle{Shape ambiguity and length}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item The five shapes and the normalization match the taxonomy and code; decay is configurable (default 3). Two-point triangles/\allowbreak{}half-sines become constant offsets and are rejected as ambiguous.
+\item Rectangle error is temporary bias-like. An unstructured random shape is noise-like. They are not core burst labels, but ambiguity/\allowbreak{}stress testing remains possible.
+\item An alternating disturbance can resemble oscillatory noise. Do not force classes to differ only in number of samples.
+\end{itemize}
+\callout{AGREED}{Remove the arbitrary requirement burst < 20 readings and noise \(\ge\) 20 readings as a class-separation rule. The preset has a configurable burst guard; set it to null in the revised experiment. A minimum needed to estimate noise reliably is a separate statistical issue.}
+\subsection{Burst: injection location and acceptance}
+\emph{The original rapid change must not do all the work for the synthetic defect}\par\nopagebreak[4]
+\begin{equation}
+\begin{gathered}v_{\rm native}=\frac{|x_i-x_{i-1}|}{t_i-t_{i-1}},\\[2pt]v_{\rm injected}=\frac{|y_i-x_{i-1}|}{t_i-t_{i-1}}\end{gathered}
+\end{equation}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.4200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5800\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Constraint} & \textbf{Decision}\\ \midrule
+At least two consecutive meaningful changes & Retain. Changes must survive sensor precision/\allowbreak{}tolerance.\\
+Fast onset, healthy predecessor, positive gap & Retain actual-gap onset test vinjected > v*. Also measure native onset and added contribution.\\
+Coherent nonconstant error & Retain for canonical bursts, with the five normalized profiles.\\
+Global subtype & At least one corrupted value outside global fences.\\
+Contextual subtype & All corrupted values inside global fences, at least one outside local fences.\\
+Recovery /\allowbreak{} persistence & Default returns to clean signal; optional constant residual becomes a linked bias phase.\\
+Integrity & Only intended channels/\allowbreak{}support change; record shape, onset, length, achieved rates and retry reasons.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{PROPOSED \textperiodcentered{} Canonical location selection}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Choose a recorded support with suitable context and moderate native onset rather than an already extreme rapid change. Compare native and corrupted onset; expect the added error to contribute materially. Do not treat every genuine rapid change as a defect or exclude it from data.
+\item Calibrate the meaning of ``moderate'' from training dynamics per channel, not a universal percentile threshold invented today. Keep ambiguous/\allowbreak{}genuine transitions for later tests.
+\end{itemize}
+\callout{Open}{Meaningful physical burst lengths and rate/\allowbreak{}scale calibration remain dataset-specific. Seven samples in Batch take seconds; seven in SensorScope take minutes. No universal sample-based boundary.}
+\section{Long-term value defects and noise}
+\subsection{Bias: amplitude and three realistic scenarios}
+\emph{Taxonomy \S{}4.4 \textperiodcentered{} Constant additive error}\par\nopagebreak[4]
+\begin{equation}
+y(t)=x(t)+b,\qquad b=\eta K(s_m)S,\quad K(s_m)=0.25+2.75s_m
+\end{equation}
+The default signed offset is deterministic given severity, scale and direction; only direction is random by default. A fixed offset leaves the underlying signal shape intact. Example: sm=0.5 gives K=1.625; S=0.8 \textdegree{}C gives |b|=1.3 \textdegree{}C.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3600\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Scenario} & \textbf{What the model sees} & \textbf{Injection rule}\\ \midrule
+Persistent onset & A step during recording, never recovered in observed region. & Choose onset with enough remaining physical duration; hold offset through region end.\\
+Temporary /\allowbreak{} recovery & Step, persistence, then correction. & Independent elapsed duration. Recovery may occur immediately or after an interruption.\\
+Pre-existing & Bias is already present at first record; no visible step. & Apply from initial observation; independent reference/\allowbreak{}context especially important.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{AGREED \textperiodcentered{} Duration and realism}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Do not derive the physical duration from the LLM window or an arbitrary 300-reading reference. The prior pilot temporary bias returned abruptly; that is one possible scenario, not a default for all datasets.
+\item Keep a minimum elapsed duration for persistent defects so onset is not artificially near recording end. Select plausible duration/\allowbreak{}magnitude ranges using sensor context or justified approximations.
+\item Long supports may include reconstructed values and existing missingness; never fill absent values merely to make the injected episode look continuous.
+\end{itemize}
+\callout{Implementation status}{Constant offset and generic temporary/\allowbreak{}unresolved/\allowbreak{}whole-channel scheduling exist. Dataset-specific scenario selection, minimum physical duration and linked outage/\allowbreak{}recovery logic still need work.}
+\subsection{Drift: replace length-normalized amplitude with rate}
+\emph{Taxonomy \S{}4.5 \textperiodcentered{} The approved generalization is implemented as an opt-in}\par\nopagebreak[4]
+\blocktitle{Original equation}
+\begin{equation}
+e_{\rm old}(u)=\eta K(s_m)S\left(\frac{u}{L}\right)^p,\quad y=x+e,\quad u=t-t_0
+\end{equation}
+The final offset at u=L is \(\eta\)KS. The same final error is forced across different ramp durations, so the implied rate KS/\allowbreak{}L can be unrealistic (especially for short-duration high-scale channels). The pilot fixed p=1, hence the very straight additive error.\par
+\blocktitle{Approved generalized equation}
+\begin{equation}
+e_{\rm new}(u)=\eta r L\left(\frac{u}{L}\right)^p,\quad 0\le u\le L,\quad p\ge1
+\end{equation}
+\begin{equation}
+r(s_m)=r_{\min}+s_m(r_{\max}-r_{\min}),\quad |e(L)|=rL,\quad\max|e\prime(u)|=pr
+\end{equation}
+r is average growth rate (e.g. \textdegree{}C/\allowbreak{}h), L is actual growing time in hours, p controls shape. For p=1 the rate is constant. For p=2 the rate grows linearly and reaches twice the average. Final offset means the added error at ramp endpoint, not the final measured value.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.5400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2300\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{6 h ramp, r=0.5 \textdegree{}C/\allowbreak{}h} & \textbf{p=1} & \textbf{p=2}\\ \midrule
+Error at 3 h & 1.5 \textdegree{}C & 0.75 \textdegree{}C\\
+Final offset at 6 h & 3 \textdegree{}C & 3 \textdegree{}C\\
+Endpoint instantaneous rate & 0.5 \textdegree{}C/\allowbreak{}h & 1 \textdegree{}C/\allowbreak{}h\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\callout{Current opt-in}{average\_\allowbreak{}rate, rate\_\allowbreak{}time\_\allowbreak{}unit, exponent and optional max\_\allowbreak{}instantaneous\_\allowbreak{}rate are implemented. The robust-scale mode remains default until approximate or documented per-channel rates are selected. Numerical examples are illustrative.}
+\subsection{Long-term behavior: drift end and repair}
+\emph{Separate growing duration from total active defect duration}\par\nopagebreak[4]
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Scenario} & \textbf{Error profile} & \textbf{Ground truth}\\ \midrule
+Unresolved & Continues growing until observation-region end. & Drift, with actual ramp duration.\\
+Drift \(\to\) bias & Growing phase reaches an offset; error subsequently stays constant. & Drift phase plus linked bias phase.\\
+Recovery & Error returns to zero; may be abrupt or gradual depending on scenario. & Drift and recovery, with any linked gap.\\
+Pre-existing & Error already nonzero at recording start. & Underlying onset outside record; observed extent only.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Illustrative linked episode}
+A temperature sensor develops drift for six hours, reaching +3 \textdegree{}C, then remains miscalibrated by that amount for another six hours. The first six hours are drift; the next six hours are bias. Both belong to the same simulated failure episode. This is plausible as a modeling scenario, not a verified event in our data.\par
+\blocktitle{Recovery without or with interrupted acquisition}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Automatic resynchronization/\allowbreak{}recalibration or correction between samples may cause no gap. Manual repair may stop acquisition if the logger or sensor is taken offline; it does not always do so.
+\item If a repair gap is simulated, choose elapsed downtime according to the acquisition context. Keep the gap linked to the repair/\allowbreak{}defect instead of calling it independent MCAR.
+\item In Batch, a short within-run interval differs from outdoor monitoring over days. Avoid claiming all sensors are repairable within an arbitrary observation block.
+\end{itemize}
+\callout{AGREED}{Apply rate constraints for linear and nonlinear drift. Use documented rates if possible; otherwise approximate explicitly, with source, units, uncertainty and rationale. Keep duration independent of windowing. The exact duration/\allowbreak{}rate ranges and pre-existing onset design remain open.}
+\subsection{Scaling: do we preserve the mean?}
+\emph{Taxonomy \S{}4.6 \textperiodcentered{} This question remains open for the binome}\par\nopagebreak[4]
+\blocktitle{Current mean-centered equation}
+\begin{equation}
+y_i=\mu+k(x_i-\mu),\quad k_\uparrow(s_m)=1.25+1.75s_m,\quad k_\downarrow(s_m)=0.75-0.5s_m
+\end{equation}
+Here \(\mu\) is the original segment mean. The gain changes deviations around the same mean: larger peaks and deeper valleys for k>1, smaller fluctuations for k<1. It preserves the mean over the affected support (before rounding). The current implementation allows segment\_\allowbreak{}mean or an explicit numeric baseline.\par
+\blocktitle{Alternative physical gain error}
+\begin{equation}
+y_i=kx_i\quad\text{or}\quad y_i=c+k(x_i-c)\text{ for a documented baseline }c
+\end{equation}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3300\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Original} & \textbf{Centered gain 2, \(\mu\)=10} & \textbf{Raw gain 2}\\ \midrule
+8, 10, 12 & 6, 10, 14 & 16, 20, 24\\
+Mean 10 & Mean 10 & Mean 20\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+The raw gain changes the overall level even without an independent additive bias. It is not necessarily a bias fault: the level change is a consequence of multiplicative gain. A mean-centered distortion avoids that consequence but may not match the physical calibration mechanism.\par
+\blocktitle{Proposed treatment}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Retain the current taxonomy equation until the team decides; discuss named centered amplitude distortion versus physical gain error. Both need sufficiently moving original signal and realistic long support scenarios.
+\item A gain present from the start may require a comparable channel or reference. Do not force artificial means or introduce independent bias unless intended.
+\end{itemize}
+\callout{OPEN}{Which scaling definition is core? Justify the baseline from sensor physics and how the LLM should discriminate gain, bias and genuine operating changes.}
+\subsection{Noise: formula, achieved ratio and calibration}
+\emph{Taxonomy \S{}4.7 \textperiodcentered{} Make noise meaningful without artificially amplifying it}\par\nopagebreak[4]
+\begin{equation}
+\epsilon_i\sim\mathcal N(0,\sigma_{\rm inj}^2),\quad y_i=x_i+\epsilon_i,\quad q=1.5+1.5s_m
+\end{equation}
+\begin{equation}
+z_i=x_i-\operatorname{smooth}(x)_i,\qquad \sigma_{\rm inj}=S_{\rm res}\sqrt{q^2-1}
+\end{equation}
+The smoother estimates the slower signal baseline; residuals are the difference. For independent additive noise, variances add. q is the target total residual variability ratio, not the added-noise multiplier: q=2 implies \(\sigma\)inj\(\approx\)1.73 Sres in the simplified reference formulation.\par
+\blocktitle{CURRENT \textperiodcentered{} Prepared-pilot special case}
+\begin{equation}
+\begin{gathered}d=\operatorname{std}(z),\\[2pt]B=\max(d,f),\\[2pt]\sigma_{\rm inj}=\sqrt{(qB)^2-d^2},\\[2pt]\hat q=\operatorname{std}(z+\epsilon)/B\end{gathered}
+\end{equation}
+f is the resolution/\allowbreak{}storage-step floor: the smallest distinguishable reported step, not a physical measurement limit. When floor dominates, the achieved ratio compares to B, not the original near-zero variation. The code uses the same clean baseline on both sides. No ratio tolerance is enabled by default.\par
+\blocktitle{PROPOSED \textperiodcentered{} Fix calibration and visualization}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Use dataset/\allowbreak{}channel-specific smoothing timescales; a seven-reading window is not equivalent across Batch and SensorScope. Calibrate residual variability by training operating regimes (e.g. cloudy vs clear sky).
+\item Track requested and achieved ratio, absolute noise, rounding and retry frequency; use a justified tolerance if necessary. Inspect a zoomed trace and error residual plot, not only a long full-series overlay.
+\item Preserve subtle noise cases; do not impose the artificial burst/\allowbreak{}noise duration boundary. A minimum sample count may be required to estimate variability, not to define a fault class.
+\end{itemize}
+\callout{OPEN}{Set per-channel noise magnitudes and meaningful physical lengths. A pure-noise replacement variant is optional, not required for core additive noise.}
+\section{Flat-line and saturation defects}
+\subsection{Flatlines: stuck vs outlier flatline}
+\emph{Taxonomy \S{}\S{}4.8--4.9 \textperiodcentered{} Flatness alone is not a fault}\par\nopagebreak[4]
+\blocktitle{Stuck at a plausible value}
+\begin{equation}
+y_i=x_{i_0-1}\quad\text{throughout the hold interval}
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Repeat the last good reading immediately before onset. Current hold value must be within P5--P95; require original signal to depart from it by at least the configured movement threshold (default 0.5 S).
+\item AGREED: do not inject on an existing genuine plateau or existing stuck-like region. Choose a region where the true signal moves enough to create a meaningful new defect. Preserve real flatlines as untouched data and useful negative examples.
+\item Length severity is the primary dimension for stuck; a fixed amplitude parameter is not meaningful. Choose elapsed hold duration by dataset, not Wref.
+\end{itemize}
+\blocktitle{Outlier flatline (taxonomy: hard-over)}
+\begin{equation}
+v=x_{i_0}+\eta [3+4.5s_m]S,\qquad y_i=v
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item A jump to one extreme level which remains held, unlike an isolated spike. Magnitude and elapsed hold duration vary independently.
+\item Current code permits a global extreme or contextual extreme (outside local, inside global). Contextual outlier flatline is an explicit variant; avoid claiming a statistically rare value is physically impossible.
+\item Use genuine documented failure codes or plausible limits when available. Verify that the held value is not already a plateau; require a materialized change after rounding.
+\end{itemize}
+\callout{Why}{Natural zero solar output at night, constant controls or coarse sensor quantization can create flat traces without a fault. Companion/\allowbreak{}context can establish whether the physical signal should be changing. Do not erase those events just to simplify detection.}
+\subsection{Saturation: physical vs artificial clipping}
+\emph{Taxonomy \S{}4.10 \textperiodcentered{} Keep the transfer function, not an invented hardware limit}\par\nopagebreak[4]
+\begin{equation}
+y_i=\min(U_{\rm cap},\max(L_{\rm cap},x_i))
+\end{equation}
+\begin{equation}
+y_i=U_{\rm cap}+\alpha(x_i-U_{\rm cap})\quad (x_i>U_{\rm cap},\ 0\le\alpha<1)
+\end{equation}
+\blocktitle{CURRENT \textperiodcentered{} Two cap sources}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Hardware cap: requires explicitly provided independent per-channel lower/\allowbreak{}upper limit metadata. Artificial quantile cap: current preset uses upper Q(0.95-0.25s) or lower Q(0.05+0.25s), one-sided by default; soft coefficient 0 is hard clipping.
+\item Validation checks that at least three consecutive original values cross the same cap, and all in-range values follow the original. Actual effect mask covers only changed values.
+\end{itemize}
+\blocktitle{AGREED \textperiodcentered{} Quantile \(\ne\) hardware}
+Never report a training quantile, raw maximum or minimum as the device's actual limit. A deliberately simulated narrower measurement range is an artificial scenario, named and justified separately.\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.4300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5700\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Evidence in local context} & \textbf{Interpretation}\\ \midrule
+SensorScope design -20 to 60 \textdegree{}C & Nominal station design range; verify deployed sensor configuration. It does not justify checker's earlier -25 to 30 \textdegree{}C range.\\
+Intel light: discrete resolution /\allowbreak{} reported code range & Relevant to quantization; do not assume a physical environmental limit from reported maxima.\\
+Solar irradiance /\allowbreak{} PV & Fast cloud transitions and inverter clipping may be legitimate. Clear-sky curve is not a hard physical maximum.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\callout{OPEN}{Which channels have reliable true limits and enough cap crossing? Use supported hardware scenarios and/\allowbreak{}or explicitly artificial clipping; do not force saturation on every dataset. No new numeric hardware cap is approved.}
+\section{Missing values}
+\subsection{Missingness: rate, eligibility and MCAR}
+\emph{Taxonomy \S{}4.11 \textperiodcentered{} Keep the current engine; no complete redesign}\par\nopagebreak[4]
+\begin{equation}
+K=\lfloor rN_{\rm eligible}+0.5\rfloor,\qquad r(s_m)=0.02+0.28s_m
+\end{equation}
+An eligible target is finite, original/\allowbreak{}scorable, and not previously erased. Native NaNs, absent records and reconstructed values are not newly injected losses. For pointwise MAR eligibility also requires observed drivers; block/\allowbreak{}Markov onsets require driver evidence, but outage can continue through driver absence.\par
+\blocktitle{Example: distinguish the denominators}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.6600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3400\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{300 scheduled slots} & \textbf{Count}\\ \midrule
+Already missing & 40\\
+Reconstructed, not eligible & 10\\
+Eligible recorded originals & 250\\
+Artificial loss at r=16\% & 40 new losses\\
+Final missing after injection & 80/\allowbreak{}300 = 26.7\% (explicit NaNs)\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+If this is pointwise MAR and only 200 of the 250 originals have observed drivers, the current denominator becomes 200, so the 16\% request removes 32; report both 32/\allowbreak{}200 and 32/\allowbreak{}250.\par
+\blocktitle{MCAR and point selection}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Pointwise exact count: select K eligible positions uniformly without replacement; adjacent selected records are allowed.
+\item Isolated: no neighboring synthetic losses and no adjacency to native NaNs within support. Proposed: check neighboring expected slots and support boundaries too.
+\item Block: random onset independent of values, then mask eligible target records through span. Native missingness is preserved; overlapping spans or final truncation can change newly missing count.
+\end{itemize}
+\callout{AGREED}{Unknown native missing causes stay unknown. Expected absence (maintenance, before installation, normal planned shutdown) is not automatically a defect. Explicit NaN vs removed record are distinct representations, with original source identity stored privately.}
+\subsection{MAR: exact algorithm and driver selection}
+\emph{Conditional dependence on observed information, not automatic discovery of a real cause}\par\nopagebreak[4]
+\blocktitle{Inputs and score}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Choose target, observed cause\_\allowbreak{}channel(s), optional positive weights normalized to sum one, cause\_\allowbreak{}sides high/\allowbreak{}low per driver, slope \(\alpha\), missingness rate and pattern. The target itself is not a MAR driver.
+\item Align observed driver at or before target time (no future lookahead; default max age two median driver intervals). Exclude missing or reconstructed drivers; protect evidence from other injections.
+\end{itemize}
+\begin{equation}
+z_{ij}=\frac{w_{ij}-\bar w_j}{\operatorname{sd}(w_j)},\quad a_i=\alpha\sum_j\lambda_j\eta_j z_{ij}
+\end{equation}
+Standardize each driver separately on eligible aligned observations. Direction \(\eta\)j = +1 for high values favoring missingness, -1 for low. Default \(\alpha\) = 2; it is specified, not learned automatically. Constant/\allowbreak{}cancelling scores are rejected; high correlation is diagnostic, not a prohibition.\par
+\blocktitle{Two rate-control modes}
+\begin{equation}
+P_i=\log\!\left(\frac{u_i}{1-u_i}\right)-a_i,\quad u_i\sim U(0,1)
+\end{equation}
+Exact mode selects the K smallest priorities; larger scores favor selection. There is no intercept calibration. A shared intercept would not change ordering.\par
+\begin{equation}
+p_i=\max\{\sigma(\beta+a_i),\,f\},\quad \frac{1}{N}\sum_i p_i=r
+\end{equation}
+Expected mode solves \(\beta\) by bisection (default MAR floor f=min(0.01,r/\allowbreak{}2)), then draws each point using its probability. Realized count varies. Optional rejected-sample rate tolerance changes accepted distribution; report retries. Never reshape a dependent mask afterward.\par
+\callout{Driver review}{Saved pilot selected PY23 for Batch, RH for Eye2Sky and humidity for SensorScope; these prove only synthetic association. Choose observed, plausible drivers deliberately and report matched coverage. User-provided or meaningful simulated context is allowed.}
+\subsection{MNAR and temporal patterns}
+\emph{Soft value-dependent missingness; TSGap-inspired local implementation}\par\nopagebreak[4]
+\begin{equation}
+\begin{gathered}z_i=(x_i-\bar x)/\operatorname{sd}(x),\\[2pt]a_i=\alpha z_i\ \text{(upper)},\ -\alpha z_i\ \text{(lower)},\ \alpha|z_i|\ \text{(extreme)}\end{gathered}
+\end{equation}
+Use original target values before masking, then the same exact-count or expected-rate selection as MAR. Default slope \(\alpha\)=2, upper tail in the pilot. Current mean/\allowbreak{}std differs from the taxonomy's quantile-centered robust-scale form. A center shift alone does not alter exact priority ranks; scale affects dependency strength.\par
+\callout{AGREED}{No mandatory deterministic hardware-limit MNAR. Keep soft default. Legacy threshold mode is explicitly selectable for reproduction; a quantile is an artificial threshold, not a real sensor limit.}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6900\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Pattern} & \textbf{Current behavior /\allowbreak{} recommendation}\\ \midrule
+Pointwise /\allowbreak{} isolated & All mechanisms; exact budgets, pointwise also expected mode. Core. Taxonomy isolated 1--10\%, current shared 2--30\%; use pattern-specific ranges if justified.\\
+Block /\allowbreak{} recurring random & All mechanisms; score-dependent starts for MAR/\allowbreak{}MNAR; spans may continue regardless of driver. Core.\\
+Markov /\allowbreak{} Gilbert--Elliott & Markov dependent onset and persistence; G--E value-independent good/\allowbreak{}bad states. Expected count, optional.\\
+Decay /\allowbreak{} monotone & Time-weighted /\allowbreak{} terminal tail; value-independent time pattern is not strict MCAR if time is a covariate.\\
+Periodic /\allowbreak{} terminal & Generic scheduler supports periodic and unresolved; mechanism-conditioned variants incomplete. Taxonomy duty cycle /\allowbreak{} tail 5--30\%; defer unless meaningful.\\
+Whole /\allowbreak{} multi-channel & Generic support exists; true synchronized joint blackout requires common physical interval and shared cause. Independent masks are not blackout.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+The code integrates TSGap-inspired pattern ideas in NumPy; it is not a runtime TSGap dependency. Pattern and mechanism must be reported separately. Dependence in block or Markov is on onset, not necessarily every missing point.\par
+\subsection{Missingness: approved duration and rate fixes}
+\emph{Two final decisions from today; avoid another injection-library redesign}\par\nopagebreak[4]
+\blocktitle{CURRENT \textperiodcentered{} Coupled parameters}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{severity} & \textbf{New missing rate} & \textbf{Nominal block length}\\ \midrule
+0.2 & 7.6\% & 6 records\\
+0.5 & 16.0\% & 11 records\\
+0.8 & 24.4\% & 16 records\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{AGREED \textperiodcentered{} Separate rate and block length}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item The rate is the new-loss budget; block duration defines an outage span. Set independently. Increasing rate may require more blocks rather than longer individual outages.
+\item Current block\_\allowbreak{}length maps through magnitude severity in the transform. Setting only severity\_\allowbreak{}duration does not decouple it; expose explicit duration or range controls. block\_\allowbreak{}density is the fraction of new-loss budget assigned to blocks; the remainder is pointwise.
+\item Exact-count patterns respect the new-loss count when feasible; stochastic Markov/\allowbreak{}Gilbert--Elliott preserve their state evolution and expected rate. Do not trim or add isolated points afterward to force exact counts.
+\end{itemize}
+\blocktitle{AGREED \textperiodcentered{} Physical time}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Twenty missing expected slots correspond to approximately 20 s in Batch and 40 min in SensorScope. Define meaningful gap durations from actual sampling/\allowbreak{}acquisition schedule. Irregular streams require physical-time support or a documented expected grid.
+\item Store requested/\allowbreak{}achieved count, eligible and triggerable denominators, artificial and combined gap lengths, starts, elapsed outage duration and final observed fraction. A masked span can cross native gaps, merge or end early.
+\item Exclude an infeasible request rather than quietly changing mechanism, budget or duration. Do not ban entire high-missing datasets automatically; assess feasible training supports.
+\end{itemize}
+\callout{Recommendation}{Core: pointwise, isolated, block. Keep stochastic patterns for optional experiments. Do not spend more time searching libraries or discovering drivers automatically. Mechanism identifiability and missingness localization should be evaluated separately.}
+\section{Timestamp defects}
+\subsection{Timestamp defects: symptom is not cause}
+\emph{Taxonomy \S{}4.12 \textperiodcentered{} Preserve original identity, true time and acquisition order}\par\nopagebreak[4]
+\blocktitle{What the checker can actually observe}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3700\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6300\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Observed fact} & \textbf{Possible explanations (not automatic labels)}\\ \midrule
+Explicit NaN & Missing value /\allowbreak{} invalid recording field /\allowbreak{} intentionally unavailable measurement.\\
+Absent expected timestamp & Missed acquisition, forward clock shift, planned inactivity or acquisition convention.\\
+Repeated timestamp & Retransmission, duplicated row, backward clock shift or multiple measurements recorded at same time.\\
+Chronological reversal & Wrong file order, clock reset/\allowbreak{}correction, renewed counter period or ambiguity.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item AGREED: detect observable facts, not inferred causes. For natural data, require external evidence before assigning clock shift or loss mechanism. A gap in timestamps need not mean any observation was lost.
+\item For prepared copies: remove an exact repeated record only when redundancy established; preserve conflicting identities and mark moment ambiguous. Sort only when demonstrably file-order issue; separate unresolved clock periods without deleting their data.
+\item For injected cases: store known generating defect separately from consequences. A clock shift inducing repeats/\allowbreak{}gaps does not automatically become three independent injected defects.
+\end{itemize}
+\blocktitle{Integrity}
+Timestamp transformations should preserve values and record IDs; true timestamps and acquisition order remain private ground truth. Duplicates add rows. Sorting corrupted output may hide chronological reversals, so preserve explicit acquisition order and evaluate reversal in that order.\par
+\callout{AGREED}{Do not universally reject duplicates or reversals induced by plausible clock steps; permit and label them by scenario. Keep strict ordering and no collisions for variants specifically defined as order-preserving, such as bounded jitter.}
+\subsection{Fixed clock shift: onset and constraints}
+\emph{Taxonomy \S{}4.12 \textperiodcentered{} Constant timestamp displacement, unchanged values}\par\nopagebreak[4]
+\begin{equation}
+t_i^\prime=t_i+\eta\Delta,\quad\Delta=(\operatorname{round}(1+9s_m)+0.5)\Delta_{\rm step}
+\end{equation}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3800\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6200\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Constraint} & \textbf{Decision}\\ \midrule
+Mandatory half-step & REMOVE. Real clocks can shift by integer or fractional multiples. Existing fractional\_\allowbreak{}offset can be 0; pilot still favors half-step.\\
+Cap \(\le\)10\% of shortest window & REMOVE. Not implemented and not realistic. Choose offsets independently of LLM windows.\\
+Median gap for irregular sampling; P95 floor & Median or explicit time offset retained. P95 minimum not implemented; proposal not to impose it universally.\\
+Reject collisions/\allowbreak{}reversals & RELAX for explicit scenarios. Forward shift may create apparent missing times; backward may repeat/\allowbreak{}reverse times.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Three realistic onset scenarios}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Pre-existing clock offset from recording start; independent timing evidence may be needed.
+\item Clock step during collection that persists. E.g. reset, clock synchronization or logging convention change; both signs can occur.
+\item Temporary shift followed by correction. Automatic or manual correction can occur without outage or with a linked interruption. Do not assume every manual correction stops recording.
+\end{itemize}
+\callout{Current vs pending}{Fixed shift supports signed and absolute offsets, but prepared pilot uses positive, unresolved shift with default no-collision/\allowbreak{}no-reorder. Update scenario selection and policy, not merely turn off every validator. Record the true order and actual offset after encoding.}
+\subsection{Timestamp jitter and progressive offset}
+\emph{Retain bounded-jitter integrity; calibrate elapsed-time clock rates}\par\nopagebreak[4]
+\blocktitle{Jitter}
+\begin{equation}
+t_i^\prime=t_i+d_i,\quad d_i\sim\mathcal N(0,[(0.05+0.4s_m)\Delta_{\rm step}]^2)
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Taxonomy regular bound: |di|\(\le\)0.5 step. Irregular: clip to 0.45 times local minimum adjacent gap. Code uses a default 0.45 local bound for both, clip/\allowbreak{}redraw, encoded change/\allowbreak{}bound checks. Retain no collisions/\allowbreak{}reversals for this variant.
+\item Irregular IQR-gap increase \(\ge\)1.5\(\times\) not implemented. PROPOSED: do not universally enforce; zero or already large baseline IQR makes ratio misleading. Report actual displacement and gap variability, accounting for precision.
+\end{itemize}
+\blocktitle{Clock drift}
+\begin{equation}
+t_i^\prime=t_i+\eta\rho(s_m)(t_i-t_0),\qquad \rho(s_m)=10^{-4+2s_m}
+\end{equation}
+This is drift of recorded time, not measured values. At s=0.5, \(\rho\)=0.001 (1000 ppm), so 1000 s produces 1 s offset. Rate is a signed fractional clock error; code supports fractional or ppm units. Choose plausible rates and a meaningful elapsed duration, independent of windows.\par
+\blocktitle{Time stretching (optional)}
+\begin{equation}
+t_i^\prime=t_0+f(t_i-t_0),\quad f=1.5+3.5s_m
+\end{equation}
+Same measurements reassigned in time, appearing slower for f>1. Generator is feature-gated and was not exercised in pilot. Faster variants may be considered with justification. Do not imply new acquisitions or deletion merely from relabeling.\par
+\callout{Pending}{Dedicated duration and rate calibration for drift; validate actual nonzero change after encoding. Smaller rates may require long supports; retain intentionally subtle cases rather than universal observability thresholds.}
+\subsection{Timestamp duplicates, near copies and DST}
+\emph{Retain record identity; distinguish true copies from conflicts}\par\nopagebreak[4]
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3300\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6700\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Variant} & \textbf{Status and action}\\ \midrule
+Exact duplicate & Implemented. Add copied record at same time; fraction r=0.01+0.09s. Prepared pilot enabled. Keep original identity/\allowbreak{}provenance.\\
+Near duplicate & Implemented but not pilot. Offset magnitude default 0.01--0.09\(\times\) local gap. Taxonomy <0.1 step; enforce after encoding. Configure copy fraction rather than null default copying all selected rows.\\
+Conflicting duplicate & AGREED add. Same recorded time, different values. Occurs naturally; generator not implemented. Preserve both identities, specify plausible corruption and mitigation truth.\\
+Repeated blocks & Optional extension; no dedicated generator required now.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Daylight-saving /\allowbreak{} invalid time}
+\begin{equation}
+t_i^\prime=t_i+h,\qquad h\in\{-1,+1\}\ \textrm{hour}
+\end{equation}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Taxonomy optional single event, no severity knob. Code has a feature-gated fixed-hour offset with valid time-zone metadata; does not verify actual transition and did not appear in the saved pilot.
+\item PROPOSED: use DST label only when data's actual civil-time convention and corresponding transition are applicable (UTC data alone do not prove a DST error). Preserve actual documented offset, not arbitrary severity scaling.
+\item Malformed/\allowbreak{}impossible date strings are not implemented; defer unless raw encoding and evaluation preserve them. Do not treat ordinary parse errors as a numeric shift.
+\end{itemize}
+\callout{Why exactness matters}{For exact/\allowbreak{}near/\allowbreak{}conflicting duplicates, evaluate added records and mitigation using original record identities. A near copy that rounds to the same timestamp is no longer a nonzero-offset near copy. Distinguish accidental chronological overlap from intentionally duplicated records.}
+\section{Implementation plan and unresolved decisions}
+\subsection{Revised pilot and implementation plan}
+\emph{Do not regenerate everything until the targeted revisions are ready}\par\nopagebreak[4]
+\blocktitle{Verified existing pilot (training only)}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.6100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3900\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Mechanism /\allowbreak{} result} & \textbf{Saved count}\\ \midrule
+All accepted /\allowbreak{} planned & 849 /\allowbreak{} 873; 24 unavailable\\
+MCAR & 36 accepted\\
+MAR & 54 accepted\\
+MNAR & 36 accepted\\
+Exact missing-count checks & 126 /\allowbreak{} 126 match requested count\\
+Current injector unit tests (earlier review) & 309 /\allowbreak{} 309 passed\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+The earlier pilot has 42 cases per pointwise/\allowbreak{}isolated/\allowbreak{}block pattern overall. This proves exact count for those saved examples, not natural realism or correct LLM classification. No missingness cases in Intel or Utrecht in that pilot; not a permanent ban.\par
+\blocktitle{Priority checklist}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item 1. Implement approved eligibility/\allowbreak{}validator fixes: glitch source range, remove burst/\allowbreak{}noise artificial guard, restrictions by defect type, timestamp consequence policy and provenance.
+\item 2. Decouple missingness rate and elapsed block duration. Integrate boundary checks and realized severity metadata. Keep existing mechanism engine.
+\item 3. Calibrate channel-specific reference, local/\allowbreak{}smoothing timescales, drift rates, magnitude and physical durations; select realistic recovery and context scenarios.
+\item 4. Add conflicting duplicates and targeted timestamp/\allowbreak{}recovery cases. Validate exact or expected rates correctly; run regressions for allowed and forbidden scenarios.
+\item 5. Run compact training-only revised pilot with paired untouched/\allowbreak{}corrupted traces, zoom, residual or offset trace, missingness mask and driver/\allowbreak{}context. Keep independent splits, no synthetic overlap first, native gaps/\allowbreak{}events retained. Separate short and long episode rates for later corpus generation.
+\end{itemize}
+\callout{Next research phase}{Evaluate detection/\allowbreak{}localization/\allowbreak{}classification and mitigation on paired data. Use blind windowing after injection; 300 is an initial LLM window baseline, not an injection duration constraint. Preserve held-out test groups and event controls.}
+\clearpage
+\subsection{Open choices and evidence register}
+\emph{A short decision agenda, not another full redesign}\par\nopagebreak[4]
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3500\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6500\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Remaining choice} & \textbf{Concrete next action}\\ \midrule
+Dataset-specific numerical ranges & Train-only calibration; document rates, cadence, resolution, regime and real or estimated provenance. No fabricated physical limits.\\
+Scaling definition & Agree centered amplitude distortion vs physical gain (both named if supported).\\
+Context generation & Choose meaningful simulated scenarios and matched without-context controls; do not expose labels or clean target.\\
+Clock /\allowbreak{} recovery variations & Decide core subset and justified durations; defer optional DST, repeated blocks and unsupported scenarios.\\
+Noise and burst dynamics & Determine timescales and useful diagnostics; preserve ambiguity rather than force arbitrary separations.\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+\blocktitle{Local evidence consulted}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\raggedright
+\item Taxonomy\_\allowbreak{}and\_\allowbreak{}Injection\_\allowbreak{}Protocol.pdf: \S{}\S{}2.3, 3.2--3.6, 4.1--4.12; especially printed pp. 9--16. Original source remains unchanged.
+\item dataset\_\allowbreak{}preparation/\allowbreak{}TEAM\_\allowbreak{}DECISIONS.md; reports/\allowbreak{}INJECTION\_\allowbreak{}FIXES\_\allowbreak{}REVIEW.md and reports/\allowbreak{}TIMESTAMP\_\allowbreak{}CONSTRAINT\_\allowbreak{}REVIEW.md (relative to dataset\_\allowbreak{}preparation).
+\item defect\_\allowbreak{}injection/\allowbreak{}src/\allowbreak{}tsdq: values.py, value\_\allowbreak{}checks.py, missingness.py, availability.py, composition.py, config.py, scheduler.py; presets/\allowbreak{}pdf\_\allowbreak{}v1.yaml and prepared\_\allowbreak{}datasets.yaml.
+\item defect\_\allowbreak{}injection/\allowbreak{}docs/\allowbreak{}missingness.md, value\_\allowbreak{}defects.md; scripts/\allowbreak{}run\_\allowbreak{}phase1\_\allowbreak{}pilot.py; results/\allowbreak{}phase1\_\allowbreak{}pilot\_\allowbreak{}verified/\allowbreak{}cases.csv, missingness\_\allowbreak{}rate\_\allowbreak{}verification.csv and ground-truth target metadata.
+\item dataset\_\allowbreak{}preparation/\allowbreak{}dataset\_\allowbreak{}context: local metadata summaries and evidence register. These require validation before treating a nominal specification as a deployed hardware constraint.
+\end{itemize}
+\callout{Final status}{This document records discussion through 31 December 2026. Approved directions are recorded in team notes. It does not change the injector, original taxonomy or earlier pilot. All examples of numeric physical limits/\allowbreak{}ranges are illustrative unless independently supported.}
+\end{document}
