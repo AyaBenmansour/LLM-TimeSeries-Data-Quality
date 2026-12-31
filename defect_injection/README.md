@@ -1,8 +1,13 @@
 # tsdq — Controlled Defect Injection
 
+> **Current Phase 1 pilot:** from the repository root, run `python defect_injection/scripts/run_phase1_pilot.py` after the raw rebuild. See the [verified pilot report](../dataset_preparation/reports/PHASE1_REBUILD_AND_PILOT.md) and [rebuild commands](../dataset_preparation/pipeline/README.md). The earlier prepared-segment example remains a diagnostic interface for the legacy snapshot.
+
+
 Part of the [LLM-Based Time-Series Data Quality Assessment](../README.md) project. All commands below are run from inside this folder (`cd defect_injection`).
 
 The `tsdq` Python package injects nine families of defects into long or wide sensor tables. It fits healthy statistics per channel, generates episodes on the original time axes, and records every accepted change against a stable acquisition ID. The supplied regular and asynchronous datasets are small synthetic examples.
+
+For MCAR/MAR/MNAR and seven missingness patterns, see the [merged missingness guide](docs/missingness.md).
 
 The illustrated gallery compares clean and corrupted measurements for all nine families and every subtype (36 cases, including all five Burst shapes, pattern-based missingness and timestamp defects on regular and irregular clocks). The shaded band marks the scheduled episode; markers show only readings whose final value, timestamp or presence actually changed. Each case prints its severity, scheduled-versus-changed counts, validation checks and actual parameters. [View the plots](examples/defect_gallery/gallery.pdf) · [Browse the cases and data](examples/defect_gallery/README.md)
 

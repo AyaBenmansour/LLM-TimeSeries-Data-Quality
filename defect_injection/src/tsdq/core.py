@@ -41,7 +41,8 @@ class Context:
     tolerance: float
     grid: "Grid | None" = None           # storage of the sensor; None keeps full precision
     native_gaps: bool = False            # long defects may pass over values that were already missing
-    cause: np.ndarray | None = None      # MAR only: the causing channel at the times of idx
+    cause: np.ndarray | None = None      # MAR: aligned observed drivers, shape (len(idx), drivers)
+    eligible: np.ndarray | None = None   # artificial missingness may only modify these local positions
 
 
 @dataclass

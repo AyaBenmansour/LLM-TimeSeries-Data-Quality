@@ -57,6 +57,7 @@ validation:
   tolerance: 0
   use_sensor_resolution: true
   store_like_sensor: false  # true: injected values use the sensor's own decimals or levels
+  max_long_support_fraction: null  # optional corpus-scale ceiling across bias/drift/scaling
   native_gaps_allowed: []   # any of bias, drift, scaling: may pass over values already missing
 composition: {order: [value, missing, timestamp], allow_overlap: []}
 evaluation:
@@ -160,6 +161,11 @@ defects:
         max: 3
       direction: random
       exponent: 1
+      # Optional rate-based mode: value units per rate_time_unit.
+      # Null keeps the existing robust-scale amplitude calculation.
+      average_rate: null
+      rate_time_unit: h
+      max_instantaneous_rate: null
       end_mode: reset
       recovery_samples: 5
       tail_samples: to_end
@@ -239,28 +245,41 @@ defects:
     params: &missing
       representation: nan
       target_fraction: {min: 0.02, max: 0.30}
-      pattern: block  # or isolated
+      rate_mode: auto          # exact_count for pointwise/decay/isolated/block/monotone; expected_rate for state models
+      rate_tolerance: null     # optional absolute realized-rate tolerance for expected_rate only
+      pattern: block  # pointwise, isolated, block, monotone, decay, markov, gilbert_elliott
       block_length: {min: 2, max: 20}
+      block_length_range: null  # optionally sample a fresh integer length in [min, max]
+      block_density: 1.0       # fraction of the artificial budget placed in blocks
+      decay_rate: 5.0
+      decay_center: 0.6
+      persist: 0.8
+      bad_loss: 0.8
+      good_loss: 0.02
       max_fraction: 0.5
   mar:
     duration_unit: reference_fraction
     duration: 1
     params:
       <<: *missing
-      cause_channel: null  # required: sensor whose value causes the gaps
+      cause_channel: null  # legacy single driver; alternatively set cause_channels
+      cause_channels: null
+      cause_weights: null
+      cause_sides: null    # optional per-driver high/low, otherwise cause_side
       cause_side: high     # or low, for example a low battery voltage
       slope: 2             # 0.5, 1 or 2 in the protocol
-      min_cause_levels: 5
-      max_cause_correlation: 0.5  # above it, the gaps also follow the value itself, as in MNAR
+      base_rate: 0.01      # expected-rate pointwise/decay probability floor, capped at half target_fraction
+      min_cause_levels: 2
+      max_cause_correlation: 0.5  # diagnostic only; correlation does not invalidate MAR
   mnar:
     duration_unit: reference_fraction
     duration: 1
     params:
       <<: *missing
-      rule: limit          # every value beyond the limit is lost. soft: logistic in the value
-      side: upper
-      limit_source: quantile  # or hardware (metadata upper_limit / lower_limit)
-      slope: 2             # soft rule only
+      rule: soft           # probability depends on the value, not an assumed sensor limit
+      side: upper          # upper, lower, extreme (both tails)
+      limit_source: quantile  # legacy explicit rule: limit only; never used by soft MNAR
+      slope: 2
   fixed_shift:
     duration:
       min: 5

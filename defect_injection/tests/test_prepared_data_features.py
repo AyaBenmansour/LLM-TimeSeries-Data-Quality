@@ -74,7 +74,7 @@ def test_mcar_starts_ignore_the_value_and_mar_starts_follow_the_cause():
 
 @pytest.mark.parametrize("side", ["upper", "lower"])
 def test_mnar_limit_removes_exactly_the_values_beyond_it(side):
-    r, label, d = mechanism("mnar", {"side": side})
+    r, label, d = mechanism("mnar", {"rule": "limit", "side": side})
     limit = d["parameters"]["limit"]
     lo, hi = d["scheduled_support"]["start_index"], d["scheduled_support"]["end_index"] + 1
     x = r.clean.value.to_numpy()[lo:hi]
@@ -84,7 +84,7 @@ def test_mnar_limit_removes_exactly_the_values_beyond_it(side):
 
 
 def test_mnar_can_use_the_real_sensor_limit():
-    _, _, d = mechanism("mnar", {"limit_source": "hardware"}, target={"upper_limit": 23.})
+    _, _, d = mechanism("mnar", {"rule": "limit", "limit_source": "hardware"}, target={"upper_limit": 23.})
     assert d["parameters"]["limit"] == 23.
 
 
@@ -94,13 +94,17 @@ def test_dropped_records_disappear_from_the_stream():
     assert r.masks.dropped.all()
 
 
-def test_mar_refuses_a_cause_that_follows_the_target_or_never_changes():
+def test_mar_records_high_correlation_but_refuses_constant_driver():
     item = {"family": "missing_values", "subtype": "mar", "duration": 300, "duration_unit": "samples",
             "params": {"cause_channel": "cause"}, "schedule": {"channels": ["target"], "max_attempts": 5}}
     x = table()
     same = x.assign(value=np.tile(x.value[x.sensor_id == "target"].to_numpy(), 2))
     flat = x.assign(value=x.value.where(x.sensor_id == "target", 3.))
-    assert DefectInjector(seed=1).inject(same, [item]).failures[0].reason == "cause_does_not_follow_target"
+    r = DefectInjector(seed=1).inject(same, [item])
+    assert not r.failures
+    d = r.episodes[0]["channel_details"]["target"]["achieved"]
+    assert d["high_correlation_drivers"] == ["cause"]
+    assert d["driver_correlations"]["cause"] == pytest.approx(1.)
     assert DefectInjector(seed=1).inject(flat, [item]).failures[0].reason == "cause_varies"
     with pytest.raises(ValueError, match="cause_channel"):
         DefectInjector(seed=1).inject(x, [{**item, "params": {}}])

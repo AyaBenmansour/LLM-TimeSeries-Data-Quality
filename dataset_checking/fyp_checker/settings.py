@@ -24,6 +24,7 @@ class TimeAxis:
     tolerance: pd.Timedelta = pd.Timedelta(0)
     format: str | None = None
     unit: str | None = None  # for times stored as numbers
+    numeric_scale: float = 1.0  # e.g. sequence counter * nominal seconds
 
     def __post_init__(self):
         if not self.column or not all(isinstance(column, str) for column in self.columns):
@@ -36,6 +37,8 @@ class TimeAxis:
             raise SettingsError(f"time: unit must be one of {', '.join(TIME_UNITS)}")
         if self.unit is not None and self.format is not None:
             raise SettingsError("time: give either unit or format, not both")
+        if not isinstance(self.numeric_scale, Real) or isinstance(self.numeric_scale, bool) or not math.isfinite(self.numeric_scale) or self.numeric_scale <= 0 or (self.numeric_scale != 1 and self.unit is None):
+            raise SettingsError("time: numeric_scale must be positive and requires unit")
         if self.format == "mixed":
             raise SettingsError("time: format 'mixed' guesses the order of day and month, write the real format")
 
@@ -57,6 +60,9 @@ class Limits:
     max: float | None = None
     flag: str | None = None
     accepted_flags: list | None = None
+    missing_codes: list = field(default_factory=list)
+    ambiguous_codes: list = field(default_factory=list)
+    constraint_source: str | None = None
 
     def __post_init__(self):
         _set(self, "min", -math.inf if self.min is None else _number("min", self.min))
@@ -64,6 +70,10 @@ class Limits:
         if self.min > self.max:
             raise SettingsError(f"channels: min ({self.min}) must not be above max ({self.max})")
         _set(self, "accepted_flags", _codes("accepted_flags", self.accepted_flags))
+        for name in ("missing_codes", "ambiguous_codes"):
+            _set(self, name, _codes(name, getattr(self, name)))
+        if self.constraint_source is not None and (not isinstance(self.constraint_source, str) or not self.constraint_source.strip()):
+            raise SettingsError("channels: constraint_source must be a non-empty source description")
         if (self.flag is None) != (not self.accepted_flags):
             raise SettingsError("channels: flag and accepted_flags must be given together")
 
@@ -86,11 +96,27 @@ class WindowSize:
             value = getattr(self, name)
             if not isinstance(value, int) or isinstance(value, bool) or value < smallest:
                 raise SettingsError(f"windows: {name} must be a whole number, at least {smallest}")
-        if self.max_gap >= self.length:
-            raise SettingsError("windows: max_gap must be smaller than length")
         _set(self, "max_missing_share", _number("max_missing_share", self.max_missing_share))
         if not 0 <= self.max_missing_share <= 1:
             raise SettingsError("windows: max_missing_share must be between 0 and 1")
+
+
+@dataclass(frozen=True)
+class SegmentPolicy:
+    """Gap threshold in nominal slots; independent of any later evaluation window."""
+    max_gap: int | None = None
+    min_observations: int = 1
+    split_irregular: bool = False
+
+    def __post_init__(self):
+        for name, minimum in (("max_gap", 0), ("min_observations", 1)):
+            value = getattr(self, name)
+            if name == "max_gap" and value is None:
+                continue
+            if type(value) is not int or value < minimum:
+                raise SettingsError(f"segments: {name} must be an integer >= {minimum}")
+        if type(self.split_irregular) is not bool:
+            raise SettingsError("segments: split_irregular must be true or false")
 
 
 @dataclass(frozen=True)
@@ -98,16 +124,29 @@ class Settings:
     file: str
     time: TimeAxis
     channels: dict[str, Limits]
-    windows: WindowSize
+    windows: WindowSize | None = None
     member: str | None = None
     group_column: str | None = None
-    channels_together: bool = True
+    channels_together: bool | None = None
+    segments: SegmentPolicy | None = None
+    date_column: str | None = None
+    date_start: str | None = None
+    date_end: str | None = None
+    exclude_dates: list = field(default_factory=list)
     missing_codes: list = field(default_factory=list)
     read_options: dict = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.channels:
             raise SettingsError("channels: list at least one channel")
+        if self.windows is None and self.segments is None:
+            _set(self, "segments", SegmentPolicy())
+        if self.windows is not None and self.segments is not None:
+            raise SettingsError("choose segments, or legacy windows preview, not both")
+        if self.channels_together is None:
+            _set(self, "channels_together", self.windows is not None)
+        if (self.date_start or self.date_end or self.exclude_dates) and not self.date_column:
+            raise SettingsError("date filters require date_column")
         if not isinstance(self.channels_together, bool):
             raise SettingsError("channels_together must be true or false")
         _set(self, "missing_codes", _codes("missing_codes", self.missing_codes))
@@ -130,7 +169,7 @@ class Settings:
     @property
     def columns(self) -> list[str]:
         """Every column to read from the file."""
-        return list(dict.fromkeys([*self.time.columns, *self.value_columns]))
+        return list(dict.fromkeys([*self.time.columns, *self.value_columns, *([self.date_column] if self.date_column else [])]))
 
 
 def load_settings(path: Path) -> Settings:
@@ -149,7 +188,10 @@ def load_settings(path: Path) -> Settings:
 def _build(raw) -> Settings:
     raw = dict(_section("the file", raw, Settings))
     raw["time"] = TimeAxis(**_section("time", raw["time"], TimeAxis))
-    raw["windows"] = WindowSize(**_section("windows", raw["windows"], WindowSize))
+    if "windows" in raw:
+        raw["windows"] = WindowSize(**_section("windows", raw["windows"], WindowSize))
+    if "segments" in raw:
+        raw["segments"] = SegmentPolicy(**_section("segments", raw["segments"], SegmentPolicy))
     channels = raw["channels"]
     if isinstance(channels, list):  # only names: channels without limits
         channels = dict.fromkeys(channels)
@@ -167,7 +209,7 @@ def _section(name: str, values, kind: type) -> dict:
     known = {item.name for item in fields(kind)}
     if unknown := [str(key) for key in values if key not in known]:
         raise SettingsError(f"{name}: unknown setting {', '.join(unknown)}. Known: {', '.join(sorted(known))}")
-    required = {"Settings": ["file", "time", "channels", "windows"], "TimeAxis": ["column", "interval"],
+    required = {"Settings": ["file", "time", "channels"], "TimeAxis": ["column", "interval"],
                 "WindowSize": ["length"]}.get(kind.__name__, [])
     if absent := [key for key in required if values.get(key) is None]:
         raise SettingsError(f"{name}: {', '.join(absent)} is missing")

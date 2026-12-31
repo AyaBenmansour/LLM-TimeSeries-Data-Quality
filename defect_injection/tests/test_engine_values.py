@@ -7,6 +7,26 @@ import pytest
 from tsdq import DefectInjector
 
 
+def test_rate_based_drift_through_public_api():
+    t = np.arange(100) * 3600
+    clean = pd.DataFrame({"timestamp": t, "value": 20 + np.sin(np.arange(100) / 3)})
+    plan = [{"family": "drift", "severity_magnitude": .5, "duration": 7,
+             "duration_unit": "samples",
+             "schedule": {"onset_index": 50},
+             "params": {"average_rate": {"min": .1, "max": .9}, "rate_time_unit": "h",
+                        "exponent": 2, "direction": "positive", "end_mode": "hold",
+                        "tail_samples": 4, "max_instantaneous_rate": 1.}}]
+    result = DefectInjector(seed=42).inject(clean, plan)
+    assert not result.failures
+    drift, bias = result.episodes
+    detail = drift["channel_details"]["sensor"]["parameters"]
+    assert detail["average_rate"] == pytest.approx(.5)
+    assert detail["max_instantaneous_rate"] == pytest.approx(1.)
+    assert detail["final_ramp_offset"] == pytest.approx(3.)
+    assert bias["parent_episode_id"] == drift["episode_id"]
+    np.testing.assert_allclose(result.corrupted.value.iloc[57:61] - clean.value.iloc[57:61], 3.)
+
+
 def test_burst_bias_phases_have_replayable_masks_through_main_api():
     n = 100
     clean = pd.DataFrame({"timestamp": np.arange(n), "value": np.sin(np.arange(n) / 3)})

@@ -70,19 +70,19 @@ The error grows until the last reading of the series, where it is largest. The s
 
 ## Missing values
 
-The mechanism works over an interval (`duration`) and removes 2 % to 30 % of it, depending on severity.
+The mechanism works over a scheduled interval (`duration`). The default target is 2% to 30% of eligible measured values, depending on severity. Pointwise and decay default to exact-count control, with `rate_mode: expected_rate` available for probabilistic sampling. Markov and Gilbert–Elliott use expected rates; optional `rate_tolerance` constrains realized rates without modifying the sampled pattern. See [the updated missingness specification](missingness.md) for all patterns, rate control, eligibility and examples.
 
 | Subtype | Where gaps start | Main settings |
 |---|---|---|
-| `mcar` | Anywhere, by chance | `pattern: block` or `isolated`, `block_length` |
-| `mar` | More often when another sensor is high (or low) | `cause_channel` (required), `cause_side`, `slope` |
-| `mnar`, `rule: limit` | Every value beyond a sensor limit is lost | `side`, `limit_source: quantile` or `hardware` |
-| `mnar`, `rule: soft` | More often when the value itself is high (or low) | `side`, `slope` |
+| `mcar` | Independent of measurements | Seven patterns; fixed or expected rate |
+| `mar` | More often when one or more observed drivers are high/low | `cause_channel` or `cause_channels`, weights, directions, slope |
+| `mnar`, `rule: soft` (default) | More often for high, low or extreme target values | `side`, `slope` |
+| `mnar`, `rule: limit` (legacy opt-in) | All eligible values beyond an explicitly selected threshold | `side`, `limit_source`; not a default hardware assumption |
 
-- MAR is refused when the cause takes fewer than 5 values in the interval, or when its correlation with the target is above 0.5. In that case the gaps would also follow the value itself, as in MNAR.
-- The causing sensor cannot receive a defect in the interval that it explains.
-- For MNAR, the limit is saved in the episode under `parameters`. It must be told to the LLM.
-- At most half of the interval may go missing.
+- MAR requires varying, measured, timely driver observations. Driver-target correlations are stored as diagnostics, not used to reject MAR; correlation does not establish MNAR.
+- Driver records used as evidence are protected against other injected defects.
+- MNAR defaults to a soft, value-dependent probability, requiring no hardware limit. The injection parameters remain private ground truth; detection of a mechanism is not necessarily identifiable from a single corrupted window.
+- At most half of eligible target observations may be newly missing by default. Existing NaNs and non-scorable values are not counted as new missing values.
 - Leaving out `subtype` keeps the old behaviour: one gap without a mechanism.
 
 ## Hard-over
@@ -99,10 +99,10 @@ The injector learns from the clean values how the sensor writes them: fixed deci
 |---|---|
 | Reference length for durations | 300 readings, provisional |
 | End of a drift | Grows until the end of the series |
-| MNAR limit, when no real one is known | The quantile that matches the target share |
+| MNAR default | Soft value-dependent sampling; no assumed physical threshold |
 | Time shift and clock drift | Last until the end of the segment. A shorter shift would put readings on top of their neighbours |
 | Negative sunlight and solar power | Kept, because a real bias can cause them. In a small trial at medium severity, 13 of 30 bias cases on each solar dataset went below zero. These cases are easier to find, so report them separately |
-| MAR causes | Pressure PY23 (batch), wind direction (SensorScope), humidity or sunlight (Eye2Sky) |
+| MAR causes | Example script's provisional drivers only; researchers specify scientifically justified drivers for each experiment |
 
 ## Tests
 

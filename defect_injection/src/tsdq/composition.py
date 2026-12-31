@@ -10,6 +10,7 @@ from .availability import transform_availability
 from .config import MECHANISMS, Request, map_severity
 from .core import Candidate, Context, Reject, check
 from .data import elapsed_seconds, fit_jitter_bounds, shift_timestamps, unit_seconds
+from .missingness import driver_names
 from .resolution import detect_grid
 from .scheduler import overlaps
 from .values import transform_value
@@ -49,6 +50,7 @@ class Channel:
         self.occupied = {name: np.zeros(len(self.x), dtype=bool) for name in ("value", "missing", "timestamp")}
         self.separation = {name: np.zeros(len(self.x), dtype=bool) for name in self.occupied}
         self.protected = np.zeros(len(self.x), dtype=bool)
+        self.long_support = np.zeros(len(self.x), dtype=bool)
         self.recorded = self.records.timestamp.copy()
         self.copies = []
 
@@ -61,7 +63,7 @@ class Prepared:
     recorded: pd.Series
     reference: object
     copy_records: pd.DataFrame | None = None
-    cause: tuple | None = None
+    cause: list[tuple] | None = None
 
 
 def _context_indices(req, phases, size):
@@ -77,25 +79,25 @@ def _context_indices(req, phases, size):
 
 
 def _cause(c: Channel, idx, req, channels):
-    """Latest clean value of the causing sensor at each target time, and the records used."""
-    name = req.params["cause_channel"]
-    if name not in channels or name == c.name:
-        raise ValueError(f"mar.cause_channel must name another existing sensor: {name!r}")
-    other = channels[name]
-    seen = np.flatnonzero(np.isfinite(other.x))
-    if not len(seen):
-        raise Reject("cause_not_observed", channel=name)
-    place = np.searchsorted(other.t[seen], c.t[idx], side="right") - 1
-    if place[0] < 0:
-        raise Reject("cause_not_observed", channel=name)
-    used = seen[place]
-    # A value older than two of its own usual intervals no longer describes this moment.
-    if len(other.t) > 1 and np.max(c.t[idx] - other.t[used]) > 2 * np.median(np.diff(other.t)):
-        raise Reject("cause_not_observed", channel=name)
-    span = np.arange(used[0], used[-1] + 1)
-    if any(mask[span].any() for mask in other.occupied.values()):
-        raise Reject("cause_already_changed", channel=name)
-    return other, span, other.x[used]
+    """Causal as-of joins: retain only observed, timely, measured driver records."""
+    values, protect = [], []
+    for name in driver_names(req.params):
+        if name not in channels or name == c.name:
+            raise ValueError(f"MAR drivers must name other existing sensors: {name!r}")
+        other = channels[name]
+        place = np.searchsorted(other.t, c.t[idx], side="right") - 1
+        used = np.maximum(place, 0)
+        age = c.t[idx] - other.t[used]
+        max_age = 2 * np.median(np.diff(other.t)) if len(other.t) > 1 else 0
+        valid = (place >= 0) & (age <= max_age) & np.isfinite(other.x[used]) & ~other.train[used]
+        if other.scorable is not None:
+            valid &= other.scorable[used]
+        span = np.unique(used[valid])
+        if any(mask[span].any() for mask in other.occupied.values()):
+            raise Reject("cause_already_changed", channel=name)
+        values.append(np.where(valid, other.x[used], np.nan))
+        protect.append((other, span))
+    return np.column_stack(values), protect
 
 
 def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prepared:
@@ -106,11 +108,18 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prep
     grid = c.grid if cfg["validation"]["store_like_sensor"] and kind == "value" else None
     if grid is not None:
         tolerance = max(tolerance, grid.step)
-    native_gaps = req.family in cfg["validation"]["native_gaps_allowed"]
+    mechanism = req.key in MECHANISMS
+    native_gaps = mechanism or req.family in cfg["validation"]["native_gaps_allowed"]
     cause = _cause(c, idx, req, channels or {}) if req.key == "mar" else None
+    eligible = None
+    sparse_copy = req.key in {"duplicate", "near_duplicate"} and req.params["fraction"] is not None
+    if mechanism or sparse_copy:
+        eligible = np.isfinite(c.x[idx]) & np.isfinite(c.values[idx]) & ~c.dropped[idx]
+        if c.scorable is not None:
+            eligible &= c.scorable[idx]
     ctx = Context(req.family, req.subtype, req.key, req.params, req.magnitude, rng,
                   c.x, c.t, idx, c.meta, ref.global_stats, ref, tolerance,
-                  grid=grid, native_gaps=native_gaps, cause=cause[2] if cause else None)
+                  grid=grid, native_gaps=native_gaps, cause=cause[0] if cause else None, eligible=eligible)
     transform = transform_value if kind == "value" else transform_availability
     candidate = transform(ctx)
     main_idx = candidate.phases[0].idx
@@ -128,6 +137,22 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prep
         bounds = req.schedule.get(name)
         if bounds:
             checks.append(check(name, coord[0] >= bounds[0] and coord[-1] < bounds[1]))
+    long_families = {"bias", "drift", "scaling"}
+    long_indices = [phase.idx for phase in candidate.phases if phase.family in long_families]
+    if not mechanism and c.scorable is not None:
+        for phase in candidate.phases:
+            if phase.family not in long_families:
+                actual = phase.idx[phase.mask] if sparse_copy and phase.mask is not None else phase.idx
+                checks.append(check("short_defect_recorded_support", c.scorable[actual].all()))
+    budget = cfg["validation"].get("max_long_support_fraction")
+    if budget is not None and long_indices:
+        combined = c.long_support.copy()
+        combined[np.concatenate(long_indices)] = True
+        denominator = int((~c.train).sum())
+        limit = int(np.floor(budget * denominator))
+        if combined.sum() > limit:
+            raise Reject("long_support_budget_exceeded", support=int(combined.sum()), limit=limit,
+                         eligible_records=denominator, fraction=budget)
     if kind != "timestamp" and not native_gaps:
         checks.append(check("observed_clean_support", np.isfinite(c.x[support]).all()))
     sharing = [set(pair) for pair in cfg["composition"]["allow_overlap"]]
@@ -137,7 +162,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prep
         guard = max(req.schedule["min_separation"], int(kind == prior == "missing"))
         if overlaps(support, occupied, guard) or c.separation[prior][support].any():
             raise Reject("overlap_or_separation", existing_stage=prior, min_separation=guard)
-    if c.dropped[support].any() or kind == "value" and (np.isfinite(c.x[support]) & ~np.isfinite(c.values[support])).any():
+    if (not mechanism and not sparse_copy and c.dropped[support].any()) or kind == "value" and (np.isfinite(c.x[support]) & ~np.isfinite(c.values[support])).any():
         raise Reject("target_already_missing")
     protected = _context_indices(req, candidate.phases, len(c.x))
     if c.protected[support].any() or any(mask[protected].any() for mask in c.occupied.values()):
@@ -200,7 +225,7 @@ def prepare(c: Channel, idx, req: Request, ref, cfg, rng, channels=None) -> Prep
             checks.append(check("encoded_jitter_within_local_gap", np.all(abs(actual) < bounds)))
             if limit is not None:
                 checks.append(check("encoded_jitter_within_displacement", np.all(abs(actual) <= limit)))
-    return Prepared(c, candidate, protected, recorded, ref.global_stats, copies, cause[:2] if cause else None)
+    return Prepared(c, candidate, protected, recorded, ref.global_stats, copies, cause[1] if cause else None)
 
 
 def observability(family, subtype, whole, at_start, meta, params, cfg):
@@ -212,13 +237,16 @@ def observability(family, subtype, whole, at_start, meta, params, cfg):
             return "M", bool(view["timing_reference_visible"]), "independent time reference"
         return "U+", bool(view["timing_reference_visible"] or
                           view["metadata_visible"] and meta.get("expected_reporting")), "timing reference or reporting rule"
-    if family == "missing_values" and subtype == "mar":
-        return "M", True, "causing sensor shown"
-    if family == "missing_values" and subtype == "mnar":
-        return "U+", bool(view["metadata_visible"]), "sensor limit told"
     if family == "missing_values" and params.get("representation") == "drop_records":
-        return "U+", bool(view["timing_reference_visible"] or
-                          view["metadata_visible"] and meta.get("expected_reporting")), "expected observation process"
+        if not (view["timing_reference_visible"] or view["metadata_visible"] and meta.get("expected_reporting")):
+            return "U+", False, "expected observation process required to locate missing records"
+    if family == "missing_values" and subtype == "mar":
+        return "M", True, "observed driver channels provide dependency evidence, not proof of mechanism"
+    if family == "missing_values" and subtype == "mnar":
+        known_limit = params.get("rule") == "limit" and params.get("limit_source") == "hardware"
+        return "U+", bool(known_limit and view["metadata_visible"]), "independent evidence about unobserved values or a documented mechanism required"
+    if family == "missing_values" and params.get("representation") == "drop_records":
+        return "U+", True, "expected observation process"
     if family in {"bias", "scaling", "drift"}:
         return "U/M", bool(not at_start or view["reference_visible"]), "visible onset or independent measurement"
     if subtype == "saturation":
@@ -263,12 +291,14 @@ def commit(group: list[Prepared], req, labels, mask_rows, *, index, opportunity,
                 c.values[idx[changed]] = np.nan
                 c.dropped[idx[changed]] = phase.missing == "drop_records"
             c.occupied[kind][idx] = True
+            if phase.family in {"bias", "drift", "scaling"}:
+                c.long_support[idx] = True
             separation = req.schedule["min_separation"]
             if separation:
                 c.separation[kind][max(0, idx[0]-separation):idx[-1]+separation+1] = True
             c.protected[item.protected] = True
-            if item.cause:  # the sensor that explains the gaps must stay as recorded
-                item.cause[0].protected[item.cause[1]] = True
+            for driver, indices in item.cause or []:  # explanations must stay as recorded
+                driver.protected[indices] = True
             affected = idx[changed]
             ids = copies.record_id.tolist() if phase.copies is not None else c.records.record_id.iloc[affected].tolist()
             label["channels"].append(c.name)
@@ -280,7 +310,7 @@ def commit(group: list[Prepared], req, labels, mask_rows, *, index, opportunity,
             start, end = int(affected[0]), int(affected[-1])
             params = phase.params if j else {**candidate.params, **phase.params}
             code, visible, condition = observability(phase.family, phase.subtype, len(affected) == len(c.x),
-                                                    start == 0, c.meta, req.params, cfg)
+                                                    start == 0, c.meta, params, cfg)
             label["channel_details"][c.name] = {
                 "onset": c.records.timestamp.iloc[start], "end": c.records.timestamp.iloc[end],
                 "start_index": start, "end_index": end, "elapsed_seconds": c.t[end]-c.t[start],

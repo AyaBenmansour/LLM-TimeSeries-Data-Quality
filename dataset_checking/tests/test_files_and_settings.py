@@ -173,8 +173,7 @@ def test_only_one_possible_value(run):
 
 @pytest.mark.parametrize("change, message", [
     ({"windows": "{lenght: 10}"}, "lenght"),
-    ({"windows": "null"}, "windows is missing"),
-    ({"windows": "{length: 10, max_gap: 10}"}, "max_gap"),
+    ({"windows": "{length: 10, max_gap: -1}"}, "max_gap"),
     ({"channels": "{v: {min: 5, max: 1}}"}, "min"),
     ({"channels": "{v: {min: low}}"}, "min must be a number"),
     ({"channels": "{v: {flag: f}}"}, "accepted_flags"),
@@ -294,4 +293,4 @@ def test_examples_read_files_with_the_same_layout(tmp_path):
     assert main(["intel", "sensorscope", "batch_distillation", *folders]) == 0
     counts = {name: len(pd.read_csv(tmp_path / "results" / name / "segments.csv"))
               for name in ("intel", "sensorscope", "batch_distillation")}
-    assert counts == {"intel": 2, "sensorscope": 1, "batch_distillation": 1}
+    assert counts == {"intel": 8, "sensorscope": 1, "batch_distillation": 1}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
 from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
@@ -53,7 +54,7 @@ def parse_time(raw: pd.Series, axis: TimeAxis) -> pd.Series:
         time = raw
     elif axis.unit:
         number = pd.to_numeric(raw, errors="coerce")
-        time = pd.to_datetime(number, unit=axis.unit, errors="coerce")
+        time = pd.to_datetime(number if axis.numeric_scale == 1 else number * axis.numeric_scale, unit=axis.unit, errors="coerce")
         if pd.api.types.is_float_dtype(number):
             time = time.dt.round("us")  # a float cannot hold nanoseconds
     else:
@@ -95,6 +96,16 @@ def _select(table: pd.DataFrame, name: str, settings: Settings) -> pd.DataFrame:
     """Keep the wanted columns, with the time first."""
     if absent := [column for column in settings.columns if column not in table]:
         raise ReadError(f"{name}: column not found: {', '.join(absent)}")
+    if settings.date_column:
+        dates = pd.to_datetime(table[settings.date_column], errors="coerce").dt.normalize()
+        keep = dates.notna()
+        if settings.date_start:
+            keep &= dates >= pd.Timestamp(settings.date_start)
+        if settings.date_end:
+            keep &= dates < pd.Timestamp(settings.date_end)
+        if settings.exclude_dates:
+            keep &= ~dates.isin(pd.to_datetime(settings.exclude_dates))
+        table = table.loc[keep]
     time = table[settings.time.columns]
     if len(settings.time.columns) == 1:
         time = time.iloc[:, 0]
@@ -105,7 +116,7 @@ def _select(table: pd.DataFrame, name: str, settings: Settings) -> pd.DataFrame:
     result.insert(0, settings.time.name, time)
     if settings.group_is_file:
         result.insert(1, SOURCE_FILE, name)
-    return result.reset_index(drop=True)
+    return result if settings.group_is_file else result.reset_index(drop=True)
 
 
 def _read_path(path: Path, name: str, settings: Settings) -> list[tuple[str, pd.DataFrame]]:
@@ -113,8 +124,14 @@ def _read_path(path: Path, name: str, settings: Settings) -> list[tuple[str, pd.
     if path.suffix.lower() != ".zip":
         return [(name, _read_file(path, settings))]
     with ZipFile(path) as archive, tempfile.TemporaryDirectory() as folder:
-        return [(f"{name}/{member}", _read_file(Path(archive.extract(member, folder)), settings))
-                for member in _find_members(path, archive, settings.member)]
+        result = []
+        for i, member in enumerate(_find_members(path, archive, settings.member)):
+            # Avoid long nested Windows paths and never extract archive-controlled paths.
+            target = Path(folder) / (str(i) + "".join(PurePosixPath(member).suffixes))
+            with archive.open(member) as source, target.open("wb") as destination:
+                shutil.copyfileobj(source, destination)
+            result.append((f"{name}/{member}", _read_file(target, settings)))
+        return result
 
 
 def _find_members(path: Path, archive: ZipFile, wanted: str | None) -> list[str]:

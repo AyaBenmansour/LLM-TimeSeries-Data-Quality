@@ -1,5 +1,8 @@
 # Scripts
 
+> **Active raw rebuild:** `python dataset_preparation/scripts/rebuild_phase1.py`. See [pipeline documentation](../pipeline/README.md). The original `prepare_*`, `make_segments.py` and `plan_pilot_splits.py` produce legacy diagnostic snapshots/indexes, not the current verified pilot.
+
+
 Run every script from the project root. Most need the original datasets, which stay local.
 
 | Name starts with | What it does |

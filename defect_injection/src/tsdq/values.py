@@ -8,8 +8,9 @@ import numpy as np
 
 from .config import map_severity
 from .core import Candidate, Context, Phase, Reject, check
+from .data import unit_seconds
 from .resolution import quantize
-from .value_checks import burst_checks, clipping_checks, error_matches, noise_checks, range_checks
+from .value_checks import burst_checks, clipping_checks, error_matches, longest_run, noise_checks, range_checks
 
 
 SHAPES = ("triangle", "half_sine", "fast_rise_slow_fall", "slow_rise_fast_fall", "alternating")
@@ -157,10 +158,26 @@ def _drift(c: Context) -> Candidate:
     idx = c.idx
     times = c.t[idx]
     checks = [check("drift_has_ramp", len(times) >= 2 and times[-1] > times[0])]
-    amplitude, params = _amplitude(c, c.stats)
     exponent = _number(c, "exponent")
-    span = float(times[-1] - times[0])
     mode = c.p["end_mode"]
+    rate_based = c.p["average_rate"] is not None
+    unit = c.p["rate_time_unit"]
+    seconds_per_unit = unit_seconds(unit)
+    # In rate mode, L denotes the entire growing phase, not an artificial
+    # reference interval that might end well before an unresolved drift.
+    if rate_based and mode == "continue" and idx[-1] + 1 < len(c.x):
+        idx = np.r_[idx, _tail(c, "to_end", idx[-1] + 1)]
+        times = c.t[idx]
+    span = float(times[-1] - times[0])
+    if rate_based:
+        rate = _number(c, "average_rate")
+        sign = _direction(c, "positive", "negative")
+        amplitude = sign * rate * span / seconds_per_unit
+        params = {"amplitude_mode": "average_rate", "requested_average_rate": rate,
+                  "sign": sign, "rate_time_unit": unit}
+    else:
+        amplitude, params = _amplitude(c, c.stats)
+        params.update(amplitude_mode="robust_scale", rate_time_unit=unit)
     errors = amplitude * ((times - times[0]) / span) ** exponent
     checks.append(check("ramp_endpoints", errors[0] == 0 and np.isclose(errors[-1], amplitude),
                         elapsed_seconds=span, final_ramp_offset=errors[-1]))
@@ -179,6 +196,21 @@ def _drift(c: Context) -> Candidate:
         tail = _tail(c, "to_end", idx[-1] + 1)
         idx = np.r_[idx, tail]
         errors = amplitude * ((c.t[idx] - times[0]) / span) ** exponent
+    # Calculate physical rates for the growing phase only; recovery and a
+    # subsequent constant bias are separate behaviours, not growing drift.
+    ramp_end = c.t[idx[-1]] if mode == "continue" else times[-1]
+    ramp_elapsed = float(ramp_end - times[0])
+    ramp_offset = float(amplitude * (ramp_elapsed / span) ** exponent)
+    average_rate = abs(ramp_offset) * seconds_per_unit / ramp_elapsed
+    maximum_rate = exponent * average_rate if exponent >= 1 else None
+    rate_cap = c.p["max_instantaneous_rate"]
+    if rate_cap is not None:
+        checks.append(check("drift_instantaneous_rate_limit", maximum_rate is not None
+                            and maximum_rate <= rate_cap + 1e-12 * rate_cap,
+                            maximum_rate=maximum_rate, limit=rate_cap, rate_time_unit=unit))
+    params.update(average_rate=average_rate, max_instantaneous_rate=maximum_rate,
+                  instantaneous_rate_limit=rate_cap, growing_phase_seconds=ramp_elapsed,
+                  final_ramp_offset=ramp_offset)
     values = _stored(c, c.x[idx] + errors, idx)
     checks.append(check("drift_error_equation", error_matches(c.x[idx], values, errors, c.tolerance)))
     phases = [_phase(c, values, idx=idx, metrics={"peak_absolute_error": float(np.max(np.abs(errors))),
@@ -308,7 +340,8 @@ def validate_value_params(key: str, p: dict) -> None:
     fields = {
         "spike": amplitude, "glitch": amplitude, "bias": amplitude, "outlier_flatline": amplitude | {"range"},
         "global": burst, "contextual": burst,
-        "drift": amplitude | {"exponent", "end_mode", "recovery_samples", "tail_samples"},
+        "drift": amplitude | {"exponent", "end_mode", "recovery_samples", "tail_samples",
+                              "average_rate", "rate_time_unit", "max_instantaneous_rate"},
         "scaling": {"direction", "gain_up", "gain_down", "center", "minimum_movement"},
         "noise": {"target_ratio", "min_samples", "ratio_relative_tolerance", "scale_source"},
         "stuck": {"plausible_quantiles", "minimum_movement_scale"},
@@ -333,6 +366,26 @@ def validate_value_params(key: str, p: dict) -> None:
         if not all(isinstance(v, Real) and not isinstance(v, bool) and np.isfinite(v)
                    and domains[field](v) for v in endpoints):
             raise ValueError(f"{key}.{field} contains a value outside its domain")
+    if key == "drift":
+        unit_seconds(p["rate_time_unit"])
+        rate = p["average_rate"]
+        if rate is not None:
+            values = [map_severity(0, rate), map_severity(1, rate)]
+            if isinstance(rate, dict) and "choices" in rate:
+                values.extend(rate["choices"])
+            if not all(isinstance(v, Real) and not isinstance(v, bool) and np.isfinite(v)
+                       and v > 0 for v in values):
+                raise ValueError("drift.average_rate requires positive finite rates")
+        limit = p["max_instantaneous_rate"]
+        if limit is not None and (not isinstance(limit, Real) or isinstance(limit, bool)
+                                  or not np.isfinite(limit) or limit <= 0):
+            raise ValueError("drift.max_instantaneous_rate must be positive and finite")
+        if rate is not None or limit is not None:
+            powers = [map_severity(0, p["exponent"]), map_severity(1, p["exponent"])]
+            if isinstance(p["exponent"], dict) and "choices" in p["exponent"]:
+                powers.extend(p["exponent"]["choices"])
+            if min(powers) < 1:
+                raise ValueError("Rate-based or rate-limited drift requires exponent >= 1")
     enums = {
         "scale_mode": ("rate", "value"),
         "direction": ("random", "amplify", "attenuate") if key == "scaling" else ("random", "positive", "negative"),
@@ -389,6 +442,15 @@ def transform_value(c: Context) -> Candidate:
     observed = np.isfinite(c.x[idx])
     if not (observed[0] and observed[-1] if c.native_gaps else observed.all()):
         raise Reject("requires_observed_clean_values")
+    if c.family == "flat_line":
+        # A genuine plateau and native stuck fault look alike numerically.
+        # Preserve them, but avoid superimposing a new flat-line experiment
+        # over a support dominated by one pre-existing identical-value run.
+        x = c.x[idx]
+        plateau = longest_run(np.diff(x) == 0) + 1
+        if len(x) >= 2 and plateau / len(x) >= .8:
+            raise Reject("existing_flatline_support", longest_identical_run=plateau,
+                         support=len(x), fraction=plateau / len(x))
     candidate = TRANSFORMERS[c.key](c)
     for phase in candidate.phases:
         errors = (phase.values - c.x[phase.idx])[np.isfinite(c.x[phase.idx])]

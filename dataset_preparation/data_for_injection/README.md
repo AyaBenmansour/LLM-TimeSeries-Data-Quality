@@ -1,5 +1,8 @@
 # Prepared data, before any injection
 
+> **Current pipeline (30 December 2026):** this page describes the December 25 legacy shared snapshot. For the raw-derived archive, current region indexes and verified pilot, use the [new preparation pipeline](../pipeline/README.md) and [pilot report](../reports/PHASE1_REBUILD_AND_PILOT.md). The existing snapshot and pilot segment CSVs below are retained for reproducibility, not used by the verified run.
+
+
 25 December 2026. Every reading of the five datasets, with a mark that says whether it was recorded, interpolated, rejected or missing. Nothing was injected and the original files were only read.
 
 **All 63 checks against the original files pass.** Five places need a decision or a look ([places_to_review.csv](places_to_review.csv)).

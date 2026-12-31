@@ -13,9 +13,10 @@ import pandas as pd
 
 from .availability import validate_availability_params
 from .composition import Channel, commit, prepare, stage
-from .config import ExperimentConfig, Request, merge, severity_number
+from .config import ExperimentConfig, MECHANISMS, Request, merge, severity_number
 from .core import InjectionNotFeasible, Reject
 from .data import adapt, elapsed_seconds
+from .missingness import driver_names
 from .reference import Reference, validate_reference_config
 from .result import InjectionResult, portable
 from .scheduler import make_schedule
@@ -126,16 +127,31 @@ def _finalize_labels(channels, labels, masks):
 def _run_request(index, req, channels, cfg, rng, labels, rows, failures, rejections, allocate_ids):
     clocks = {name: c.t for name, c in channels.items()}
     eligible = {name: ~c.train for name, c in channels.items()}
-    if req.family != "timestamp" and req.family not in cfg["validation"]["native_gaps_allowed"]:
+    mechanism = req.key in MECHANISMS
+    sparse_copy = req.key in {"duplicate", "near_duplicate"} and req.params["fraction"] is not None
+    if not mechanism and req.family != "timestamp" and req.family not in cfg["validation"]["native_gaps_allowed"]:
         eligible = {name: mask & np.isfinite(channels[name].x) for name, mask in eligible.items()}
-    if req.family not in LONG_DEFECTS:
+    if not mechanism and not sparse_copy and req.family not in LONG_DEFECTS:
         eligible = {name: mask if channels[name].scorable is None else mask & channels[name].scorable
                     for name, mask in eligible.items()}
+    schedule_config = req.schedule
+    if req.key == "mar":
+        drivers = set(driver_names(req.params))
+        if not drivers <= channels.keys():
+            raise ValueError(f"unknown MAR drivers: {sorted(drivers - channels.keys())}")
+        requested = req.schedule["channels"]
+        if requested is None or requested == "all":
+            targets = [name for name in channels if name not in drivers]
+            schedule_config = {**req.schedule, "channels": targets}
+            if requested is None and req.schedule["channel_count"] is None:
+                schedule_config["channel_count"] = 1
+        elif isinstance(requested, list) and drivers.intersection(requested):
+            raise ValueError("MAR target channels must not overlap its observed drivers")
     opportunities = 0
     accepted = 0
     diagnostics = {}
     try:
-        schedule = make_schedule(clocks, eligible, req.schedule, req.duration, rng, diagnostics=diagnostics)
+        schedule = make_schedule(clocks, eligible, schedule_config, req.duration, rng, diagnostics=diagnostics)
         for opportunities, opportunity in enumerate(schedule, 1):
             last_reason = "no_eligible_onsets"
             attempt = 0

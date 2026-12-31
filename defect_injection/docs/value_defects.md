@@ -64,6 +64,32 @@ With `end_mode: recovery` the Burst contributes zero error after its scheduled p
 
 Drift `end_mode: reset` removes the error immediately after the ramp. `hold` adds a Bias phase with the attained offset. `recovery` adds a linear return to zero over `recovery_samples` within the same Drift label, using actual elapsed times. `continue` extends the same ramp equation to the end of the recording and can therefore exceed the magnitude reached at `L`. Schedule the ramp itself through the recording end to place the requested peak there. [Protocol, pp. 7–8](<../Codex_FYP_Injection_Spec_Bundle/Codex_FYP_Injection_Spec_Bundle/specs/Final_Injection_Protocol_v1_(26_Nov).pdf#page=7>)
 
+### Optional physical-rate drift parameterization
+
+Set `average_rate` to a positive scalar or severity range to use a rate in channel units per `rate_time_unit` instead of the robust-scale amplitude. The default `average_rate: null` retains the original equation and existing pilot configuration. For elapsed time `u` and the actual growing-phase duration `L`, both expressed in the same time unit, the injected error is:
+
+`error(u) = sign * average_rate * L * (u/L)^exponent`
+
+This gives the same average rate for linear and nonlinear drift. For `exponent >= 1`, the maximum instantaneous growth rate is `exponent * average_rate`, at the end of the ramp. An optional positive `max_instantaneous_rate` rejects a candidate exceeding the specified limit, in the same units. These are model rates before rounding to sensor precision, not measured sensor specifications. For rate-based `end_mode: continue`, the growing phase extends to the actual end of the observation region; for `hold`, the subsequent constant offset is separately labelled bias; for `recovery`, the recovery is not included in the growth rate.
+
+Illustrative configuration for a temperature channel (not approved sensor limits):
+
+```yaml
+family: drift
+severity_magnitude: 0.5
+duration: 21600
+duration_unit: seconds
+params:
+  average_rate: {min: 0.1, max: 0.9}
+  rate_time_unit: h
+  exponent: 2
+  direction: positive
+  end_mode: hold
+  max_instantaneous_rate: 1.0
+```
+
+The scheduler selects observations over the requested elapsed-time support; the formula uses the first and last actual ramp timestamps, so missing or irregularly spaced observations do not change its time units. The example requests six hours of support; its realized ramp may be slightly shorter due to endpoint sampling. The final offset, actual growing duration, signed direction, average rate and maximum instantaneous rate are stored in the private episode parameters. Choose dataset-specific rate ranges and duration constraints using documented or explicitly justified approximate values before generating data at scale.
+
 ## Noise
 
 Let `q = target_ratio` and let `S_res` be the healthy training residual scale. The generator draws independent centered Gaussian errors with standard deviation `S_res × sqrt(q² − 1)`. A centered rolling mean or median supplies the baseline, with a configurable window and IQR or standard-deviation scale. The achieved ratio is the standard deviation of corrupted residuals divided by the standard deviation of clean residuals **on the same segment using the same clean baseline**. The expected variance addition assumes independent noise and a stable baseline. [Protocol, p. 8](<../Codex_FYP_Injection_Spec_Bundle/Codex_FYP_Injection_Spec_Bundle/specs/Final_Injection_Protocol_v1_(26_Nov).pdf#page=8>)

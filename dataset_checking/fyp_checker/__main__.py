@@ -84,7 +84,8 @@ def print_summary(report: Report, folder: Path) -> None:
     possible = summary["windows_if_no_problem"]
     print(f"  rows usable   {summary['usable_rows']:,} of {summary['rows']:,}")
     print(f"  segments      {summary['segments']:,}")
-    print(f"  windows kept  {summary['windows_kept']:,}" + ("" if possible is None else f" of {possible:,}"))
+    if summary.get("mode") != "regions":
+        print(f"  windows kept  {summary['windows_kept']:,}" + ("" if possible is None else f" of {possible:,}"))
     for channel, problems in summary["problems_by_channel"].items():
         for problem, count in problems.items():
             print(f"  {problem:<21}{count:>9,}  {channel}")

@@ -20,13 +20,14 @@ UNIT = {'batch': 'run', 'intel': 'node', 'sensorscope': 'node'}
 
 
 @functools.lru_cache(maxsize=4)
-def _list(use):
-    return pd.read_csv(os.path.join(HERE, f'segments_{use}.csv'), dtype={'unit': str})
+def _list(use, pilot=False):
+    prefix = 'pilot_' if pilot else ''
+    return pd.read_csv(os.path.join(HERE, f'{prefix}segments_{use}.csv'), dtype={'unit': str})
 
 
-def segments(use, dataset=None, defect=None, split=None):
+def segments(use, dataset=None, defect=None, split=None, *, pilot=False):
     """use: 'long' (drift, bias, scaling) or 'short' (all other defects)."""
-    s = _list(use)
+    s = _list(use, pilot)
     if dataset: s = s[s.dataset == dataset]
     if split: s = s[s.split == split]
     if defect: s = s[s.defects.str.split().map(lambda d: defect in d)]
@@ -44,7 +45,7 @@ def _neighbours(dataset):
     return pd.read_csv(os.path.join(HERE, f'neighbours_{dataset}.csv'), dtype={'target_unit': str})
 
 
-def load_segment(s):
+def load_segment(s, *, pilot=False):
     ds, year = s.dataset, s.start[:4] if s.dataset == 'utrecht' else None
     v, m, tc = _table(ds, 'values', year), _table(ds, 'marks', year), TIME[ds]
     col = s.unit if ds == 'utrecht' else s.channel
@@ -57,13 +58,19 @@ def load_segment(s):
         rows = np.arange(v[tc].searchsorted(a), v[tc].searchsorted(b, side='right'))
     v, m = v.iloc[rows], m.iloc[rows]
     d = pd.DataFrame({'time': v[tc].values, 'value': v[col].values.astype(float), 'mark': m[col].values})
-    d.loc[d.mark == 3, 'value'] = np.nan
+    d.loc[d.mark.isin([2, 3]), 'value'] = np.nan  # unavailable, never transform a known invalid sentinel
     if ds in ('intel', 'sensorscope'):
         for i in (1, 2): d[f'neighbour_{i}'] = v[f'neighbour{i}_temperature'].values
     else:
         c = _neighbours(ds)
         c = c[(c.target_unit == s.unit) if ds == 'utrecht' else (c.target_channel == s.channel)]
-        for i, r in enumerate(c[c['rank'] > 0].itertuples(), 1):
+        c = c[c['rank'] > 0].sort_values('rank')
+        if pilot and ds == 'utrecht':
+            allocations = pd.read_csv(os.path.join(HERE,'../exclusions_and_splits/pilot_splits.csv'))
+            peers = allocations[(allocations.dataset == ds) & (allocations.split == s.split) &
+                                (allocations.use == 'synthetic_candidate')].unit
+            c = c[c.companion_unit.isin(peers)]
+        for i, r in enumerate(c.head(2).itertuples(), 1):
             n = r.companion_unit if ds == 'utrecht' else r.companion_channel
             x = v[n].values.astype(float)
             if n in m: x = np.where(m[n].isin([0, 1]), x, np.nan)

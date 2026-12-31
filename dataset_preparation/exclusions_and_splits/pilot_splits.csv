@@ -1,0 +1,148 @@
+dataset,unit,group,split,start,end,use,note
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_002/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_002,validation,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_003,train,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_004/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_004,test,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_006,train,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_007/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_007,train,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_009,train,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_010/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_010,test,,,synthetic_candidate,operating point kept together
+batch,ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001,ternary_acetone+butan-1-ol+methanol/operating_point_012,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_001/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_001,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_003,validation,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_013,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_014/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_014,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_014/train_normal_experiment_002,ternary_butan-1-ol+propan-2-ol+water/operating_point_014,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_015,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_016/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_016,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_017/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_017,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_018,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_019,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_020,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_021,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_022/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_022,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_024/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_024,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_025/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_025,validation,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_026,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_027,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_028/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_028,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_029/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_029,validation,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_030,validation,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_031,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002,ternary_butan-1-ol+propan-2-ol+water/operating_point_031,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_033,test,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_034/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_034,train,,,synthetic_candidate,operating point kept together
+batch,ternary_butan-1-ol+propan-2-ol+water/operating_point_035/train_normal_experiment_001,ternary_butan-1-ol+propan-2-ol+water/operating_point_035,test,,,synthetic_candidate,operating point kept together
+eye2sky,OLUOL,2022-04-15 00:00:00,train,2022-04-15 00:00:00,2022-04-27 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-04-29 00:00:00,train,2022-04-29 00:00:00,2022-05-11 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-05-13 00:00:00,train,2022-05-13 00:00:00,2022-05-25 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-05-27 00:00:00,train,2022-05-27 00:00:00,2022-06-08 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-06-10 00:00:00,train,2022-06-10 00:00:00,2022-06-22 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-06-24 00:00:00,train,2022-06-24 00:00:00,2022-07-06 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-07-08 00:00:00,test,2022-07-08 00:00:00,2022-07-18 23:59:59,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-07-22 00:00:00,train,2022-07-22 00:00:00,2022-08-03 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-08-05 00:00:00,train,2022-08-05 00:00:00,2022-08-17 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-08-19 00:00:00,train,2022-08-19 00:00:00,2022-08-31 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-09-02 00:00:00,train,2022-09-02 00:00:00,2022-09-14 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-09-16 00:00:00,train,2022-09-16 00:00:00,2022-09-28 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-09-30 00:00:00,train,2022-09-30 00:00:00,2022-10-12 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-10-14 00:00:00,test,2022-10-14 00:00:00,2022-10-25 08:29:59,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-10-14 00:00:00,test,2022-10-25 12:00:01,2022-10-26 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-10-28 00:00:00,train,2022-10-28 00:00:00,2022-11-09 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-11-11 00:00:00,train,2022-11-11 00:00:00,2022-11-23 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-11-25 00:00:00,train,2022-11-25 00:00:00,2022-12-07 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-12-09 00:00:00,train,2022-12-09 00:00:00,2022-12-21 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2022-12-23 00:00:00,train,2022-12-23 00:00:00,2023-01-04 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-01-06 00:00:00,train,2023-01-06 00:00:00,2023-01-18 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-01-20 00:00:00,validation,2023-01-20 00:00:00,2023-02-01 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-02-03 00:00:00,validation,2023-02-03 00:00:00,2023-02-15 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-02-17 00:00:00,validation,2023-02-17 00:00:00,2023-03-01 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-03-03 00:00:00,validation,2023-03-03 00:00:00,2023-03-15 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-03-17 00:00:00,test,2023-03-17 00:00:00,2023-03-29 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+eye2sky,OLUOL,2023-03-31 00:00:00,test,2023-03-31 00:00:00,2023-03-31 23:59:00,synthetic_candidate,14-day block; first day unused as buffer
+intel,all motes,2004-02-29,train,2004-02-29 00:00:00,2004-02-29 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+intel,all motes,2004-03-01,train,2004-03-01 00:00:00,2004-03-01 23:59:00,synthetic_candidate,all simultaneous nodes kept together
+intel,all motes,2004-03-03,train,2004-03-03 00:00:00,2004-03-03 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+intel,all motes,2004-03-04,train,2004-03-04 00:00:00,2004-03-04 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+intel,all motes,2004-03-05,validation,2004-03-05 00:00:00,2004-03-05 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+intel,all motes,2004-03-06,test,2004-03-06 00:00:00,2004-03-06 23:59:00,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-14,train,2007-09-14 00:00:00,2007-09-14 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-15,train,2007-09-15 00:00:00,2007-09-15 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-16,train,2007-09-16 00:00:00,2007-09-16 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-17,train,2007-09-17 00:00:00,2007-09-17 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-18,train,2007-09-18 00:00:00,2007-09-18 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-19,train,2007-09-19 00:00:00,2007-09-19 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-20,train,2007-09-20 00:00:00,2007-09-20 23:59:00,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-22,train,2007-09-22 00:00:00,2007-09-22 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-23,train,2007-09-23 00:00:00,2007-09-23 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-24,train,2007-09-24 00:00:00,2007-09-24 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-25,train,2007-09-25 00:00:00,2007-09-25 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-26,train,2007-09-26 00:00:00,2007-09-26 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-27,train,2007-09-27 00:00:00,2007-09-27 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-28,train,2007-09-28 00:00:00,2007-09-28 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-29,train,2007-09-29 00:00:00,2007-09-29 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-09-30,train,2007-09-30 00:00:00,2007-09-30 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-01,validation,2007-10-01 00:00:00,2007-10-01 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-02,validation,2007-10-02 00:00:00,2007-10-02 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-03,validation,2007-10-03 00:00:00,2007-10-03 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-04,test,2007-10-04 00:00:00,2007-10-04 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-05,test,2007-10-05 00:00:00,2007-10-05 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+sensorscope,all nodes,2007-10-06,test,2007-10-06 00:00:00,2007-10-06 23:59:59,synthetic_candidate,all simultaneous nodes kept together
+utrecht,ID002,ID002,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID002,ID002,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID006,ID006,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID009,ID009,test,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID009,ID009,test,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID016,ID016,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID017,ID017,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID023,ID023,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID024,ID024,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID025,ID025,validation,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID028,ID028,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID028,ID028,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID032,ID032,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID042,ID042,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID042,ID042,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID049,ID049,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID052,ID052,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID052,ID052,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID055,ID055,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID055,ID055,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID057,ID057,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID065,ID065,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID068,ID068,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID068,ID068,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID072,ID072,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID072,ID072,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID073,ID073,validation,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID081,ID081,train,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID081,ID081,train,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID084,ID084,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID085,ID085,validation,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID088,ID088,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID089,ID089,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID092,ID092,validation,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID102,ID102,test,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID102,ID102,test,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID107,ID107,test,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID110,ID110,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID111,ID111,test,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID119,ID119,validation,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID119,ID119,validation,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID122,ID122,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID125,ID125,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID128,ID128,test,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID128,ID128,test,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID129,ID129,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID132,ID132,validation,2014-01-01 00:00:00,2015-03-20 07:29:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID132,ID132,validation,2015-03-20 12:00:01,2015-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID137,ID137,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID139,ID139,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID142,ID142,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID154,ID154,test,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID157,ID157,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID158,ID158,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+utrecht,ID169,ID169,train,2016-01-01 00:00:00,2017-12-31 23:59:59,synthetic_candidate,existing eligible period; entire system kept together
+eye2sky,OLUOL,2022-07-08 00:00:00,test,2022-07-19 00:00:00,2022-07-20 23:59:00,untouched_event_control,"regional heat, 36.8 C: confirmed by weather service"
+eye2sky,OLUOL,2022-10-14 00:00:00,test,2022-10-25 08:30:00,2022-10-25 12:00:00,untouched_event_control,"partial solar eclipse, 27 % covered, under cloud: confirmed event, weak visual signature"
+utrecht,ID009,ID009,test,2015-03-20 07:30:00,2015-03-20 12:00:00,untouched_event_control,"partial solar eclipse, 83 % covered: confirmed genuine event"
+utrecht,ID128,ID128,test,2015-03-20 07:30:00,2015-03-20 12:00:00,untouched_event_control,"partial solar eclipse, 83 % covered: confirmed genuine event"

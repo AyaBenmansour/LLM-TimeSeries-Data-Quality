@@ -1,8 +1,12 @@
-# One file per mote, no header, date and time in two columns.
+# Selected Intel experiment: Feb 29 through Mar 6; Mar 2 excluded by preparation.
+# Epoch is a sequence coordinate, not a wall-clock timestamp. Preserve reset periods.
 file: intel/data/raw/Node*.txt
-time: {column: [date, clock], interval: 30s, tolerance: 5s}
+time: {column: epoch, interval: 30s, unit: s, numeric_scale: 30}
 group_column: source_file
-read_options: {sep: " ", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
-channels:
-  temperature: {min: 0, max: 45}
-windows: {length: 300, max_gap: 10}
+date_column: date
+date_start: "2004-02-29"
+date_end: "2004-03-07"
+exclude_dates: ["2004-03-02"]
+read_options: {sep: "\\s+", header: null, names: [date, clock, epoch, node, temperature, humidity, light, voltage]}
+channels: [temperature, humidity, light, voltage]
+segments: {max_gap: null, min_observations: 1}

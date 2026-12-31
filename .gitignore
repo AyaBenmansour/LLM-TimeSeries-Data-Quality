@@ -80,3 +80,4 @@ dataset_preparation/exclusions_and_splits/utr_eligible_days.csv
 dataset_preparation/exclusions_and_splits/short_*
 dataset_preparation/exclusions_and_splits/long_*
 dataset_preparation/exclusions_and_splits/*_PRIVATE.csv
+dataset_preparation/data_for_injection/rebuilt/

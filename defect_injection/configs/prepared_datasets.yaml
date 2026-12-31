@@ -1,7 +1,8 @@
 # Settings for the data in dataset_preparation/data_for_injection/.
 # Everything not listed here keeps the value of presets/pdf_v1.yaml.
 seed: 23
-reference_window: 300        # PROVISIONAL: the team still has to fix the reference length
+reference_window: 300        # reference length is independent of evaluation windowing
+windows: {lengths: [300], stride: 300, include_partial: true}
 adapter: {scorable_col: scorable}
 reference: {train_fraction: 0.5}   # not used: the script passes the calibration data separately
 validation:
@@ -11,7 +12,7 @@ defects:
   noise:
     duration: {min: 0.1, max: 0.5}     # protocol 4.7; 10 % of 300 is above its minimum of 20 readings
     params: {scale_source: segment}
-  # The error grows until the series ends (protocol 4.5 a). The script ends the series there.
+  # The error grows until the series ends (protocol 4.5 a). The prepared example uses bounded observation blocks.
   drift:
     params: {end_mode: continue}
   # A shift inside a series moves readings onto their neighbours, so it must last to the end (protocol 4.12).

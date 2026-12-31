@@ -1,10 +1,10 @@
 # Examples for raw files
 
-These settings show how to read files with a special layout. They are not needed for the prepared data of
-`dataset_preparation/data_for_injection/`, which were made and checked by their own scripts.
+Examples show a scoped read of Intel, SensorScope and batch sensor archives.
 
-```
-python -m fyp_checker intel --configs configs/examples --data ../phase1_datasets
+```powershell
+$env:PYTHONPATH = "dataset_checking"
+python -m fyp_checker intel sensorscope batch_distillation --configs dataset_checking/configs/examples --data phase1_datasets
 ```
 
-The window length of 300 is only an example. `max_gap: 10` is our rule for drift, bias and scaling.
+They use the region checker (no windows). The gap threshold is deliberately unset until validated against the actual dataset; the report records gap lengths so this decision can be made without discarding data. Intel uses the selected raw week and explicitly represents epochs as elapsed nominal seconds. SensorScope reports -1 as ambiguous instead of declaring all instances missing.

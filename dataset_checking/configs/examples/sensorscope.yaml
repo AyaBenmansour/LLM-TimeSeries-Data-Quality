@@ -1,9 +1,8 @@
-# One file per node, no header, times in Unix seconds (nodes 10 to 17).
+# -1 is ambiguous: a network sentinel OR genuine subzero temperature.
 file: sensorscope/data/raw/stbernard-meteo-1[0-7]*.txt
 time: {column: unix, interval: 2min, tolerance: 5s, unit: s}
 group_column: source_file
 read_options: {sep: " ", header: null, names: [node, y, mo, d, h, mi, s, unix, temperature, c1, c2, c3, c4, c5, c6, c7, c8]}
-missing_codes: [-1.0]            # the fault code of the network
 channels:
-  temperature: {min: -25, max: 30}
-windows: {length: 300, max_gap: 10}
+  temperature: {ambiguous_codes: [-1]}
+segments: {max_gap: null, min_observations: 1}

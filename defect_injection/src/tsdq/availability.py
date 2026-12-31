@@ -181,14 +181,20 @@ def _duplicate(c: Context) -> Candidate:
     mask, added = None, len(c.idx)
     if c.p["fraction"] is not None:
         share = float(map_severity(c.severity, c.p["fraction"]))
-        added = max(1, int(np.floor(share * len(c.idx) + .5)))
+        eligible = np.arange(len(c.idx)) if c.eligible is None else np.flatnonzero(c.eligible)
+        if not len(eligible):
+            raise Reject("no_eligible_duplicate_sources")
+        added = max(1, int(np.floor(share * len(eligible) + .5)))
         mask = np.zeros(len(c.idx), dtype=bool)
-        mask[c.rng.choice(len(c.idx), size=added, replace=False)] = True
+        mask[c.rng.choice(eligible, size=added, replace=False)] = True
         params["target_fraction"] = share
+        params["fraction_denominator"] = "eligible_recorded_sources"
+        params["eligible_source_count"] = len(eligible)
     phase = Phase(c.family, c.subtype, c.idx.copy(), copies=offsets, mask=mask,
                   metrics={"added_count": added, "channel_added_fraction": added / len(c.x)})
     if mask is not None:
         phase.metrics["interval_added_fraction"] = added / len(c.idx)
+        phase.metrics["eligible_added_fraction"] = added / len(eligible)
     return Candidate([phase], params, [check("finite_copy_times", np.isfinite(offsets).all())])
 
 

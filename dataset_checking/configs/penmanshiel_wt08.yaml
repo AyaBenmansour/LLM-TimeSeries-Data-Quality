@@ -10,10 +10,9 @@ time:
   interval: 1h
 
 channels:
-  Wind speed (m/s): {min: 0, max: 50}
-  Power (kW): {min: -100, max: 2460}      # slightly negative when the turbine is stopped
-  Rotor speed (RPM): {min: 0, max: 20.5}
-  Generator RPM (RPM): {min: 0, max: 2160}
+  - Wind speed (m/s)
+  - Power (kW)
+  - Rotor speed (RPM)
+  - Generator RPM (RPM)
 
-windows:
-  length: 128
+segments: {max_gap: null, min_observations: 1}

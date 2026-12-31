@@ -150,6 +150,10 @@ class ExperimentConfig:
         for flag in [*settings["evaluation"].values(), validation["use_sensor_resolution"], validation["store_like_sensor"]]:
             if type(flag) is not bool:
                 raise ValueError("visibility, use_sensor_resolution and store_like_sensor flags must be boolean")
+        budget = validation["max_long_support_fraction"]
+        if budget is not None and (isinstance(budget, bool) or not isinstance(budget, (int, float))
+                                   or not math.isfinite(budget) or not 0 <= budget <= 1):
+            raise ValueError("max_long_support_fraction must be null or a fraction in [0,1]")
         if not isinstance(validation["native_gaps_allowed"], list) or set(validation["native_gaps_allowed"]) - {"bias", "drift", "scaling"}:
             raise ValueError("native_gaps_allowed may list only bias, drift and scaling")
         if not 0 < settings["reference"]["train_fraction"] < 1:

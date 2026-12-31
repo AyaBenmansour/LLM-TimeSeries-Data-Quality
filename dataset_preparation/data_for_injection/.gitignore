@@ -1,3 +1,4 @@
 # All 175 Utrecht systems (1.2 GB): too large for GitHub. The shared version, with the 43 systems we use, is utrecht/.
 utrecht_all_systems/
 _seg_*.parquet
+_pilot_seg_*.parquet

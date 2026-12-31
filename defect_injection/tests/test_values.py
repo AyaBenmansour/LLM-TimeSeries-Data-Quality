@@ -172,6 +172,58 @@ def test_drift_uses_elapsed_seconds_and_configured_end(exponent, mode):
         assert phase.idx[-1] == 3
 
 
+@pytest.mark.parametrize("exponent", [1, 2, 3])
+@pytest.mark.parametrize("direction,sign", [("positive", 1), ("negative", -1)])
+def test_rate_based_drift_uses_physical_time_and_severity(exponent, direction, sign):
+    c = context("drift", t=[0., 3600., 7200., 14400., 25200., 28800.],
+                idx=[1, 2, 3, 4], x=[20., 21., 19., 20., 22., 23.], severity=.5,
+                params={"average_rate": {"min": .1, "max": .9}, "rate_time_unit": "h",
+                        "exponent": exponent, "direction": direction})
+    result = transform_value(c)
+    e = result.phases[0].values - c.x[c.idx]
+    np.testing.assert_allclose(e, sign * 3 * np.array([0., 1/6, 3/6, 1.])**exponent)
+    assert result.params["requested_average_rate"] == pytest.approx(.5)
+    assert result.params["average_rate"] == pytest.approx(.5)
+    assert result.params["max_instantaneous_rate"] == pytest.approx(exponent * .5)
+    assert result.params["final_ramp_offset"] == pytest.approx(sign * 3)
+
+
+@pytest.mark.parametrize("mode", ["hold", "continue", "recovery"])
+def test_rate_based_drift_respects_end_behaviour(mode):
+    c = context("drift", x=np.arange(8., dtype=float), t=np.arange(8.) * 3600,
+                idx=[1, 2, 3], params={"average_rate": .5, "direction": "positive",
+                                           "exponent": 2, "end_mode": mode, "recovery_samples": 2})
+    result = transform_value(c)
+    phase = result.phases[0]
+    assert result.params["average_rate"] == pytest.approx(.5)
+    assert result.params["max_instantaneous_rate"] == pytest.approx(1.)
+    if mode == "continue":
+        assert phase.idx[-1] == 7
+        assert phase.values[-1] - c.x[7] == pytest.approx(3.)
+    elif mode == "hold":
+        assert result.phases[1].family == "bias"
+        np.testing.assert_allclose(result.phases[1].values - c.x[4:], 1.)
+    else:
+        assert phase.values[-1] == pytest.approx(c.x[5])
+
+
+def test_rate_based_drift_rejects_excessive_instantaneous_rate():
+    c = context("drift", params={"average_rate": .5, "exponent": 2,
+                                  "max_instantaneous_rate": .9, "direction": "positive"})
+    with pytest.raises(Reject, match="drift_instantaneous_rate_limit"):
+        transform_value(c)
+
+
+@pytest.mark.parametrize("params", [
+    {"average_rate": -1}, {"average_rate": {"min": 0, "max": 1}},
+    {"average_rate": 1, "exponent": .5}, {"max_instantaneous_rate": 0},
+    {"rate_time_unit": "fortnight"},
+])
+def test_invalid_rate_based_drift_parameters(params):
+    with pytest.raises(ValueError):
+        context("drift", params=params)
+
+
 @pytest.mark.parametrize("direction,gain", [("attenuate", .25), ("amplify", 3.)])
 def test_scaling_baseline_and_observability(direction, gain):
     c = context("scaling", params={"direction": direction})
@@ -195,7 +247,7 @@ def test_noise_targets_total_clean_detrended_residual_ratio():
 def test_stuck_uses_plausible_previous_value_and_checks_clean_movement():
     c = context("stuck", x=[0., .2, .3, .7, 1.3, 1.9, 1.1], idx=[2, 3, 4, 5])
     np.testing.assert_allclose(transform_value(c).phases[0].values, .2)
-    with pytest.raises(Reject, match="clean_moves_under_freeze"):
+    with pytest.raises(Reject, match="existing_flatline_support"):
         transform_value(replace(c, x=np.ones_like(c.x)))
     with pytest.raises(Reject, match="plausible_held_value"):
         transform_value(replace(c, x=np.array([0., 8., .3, .7, 1.3, 1.9, 1.1])))
@@ -212,6 +264,8 @@ def test_saturation_tracks_receding_clean_signal_and_requires_crossings(soft):
     np.testing.assert_array_equal(result.phases[0].values, expected)
     assert result.phases[0].metrics["longest_capped_run"] == 3
     with pytest.raises(Reject, match="actual_capped_run"):
+        transform_value(replace(c, x=np.linspace(-.5, .5, len(x))))
+    with pytest.raises(Reject, match="existing_flatline_support"):
         transform_value(replace(c, x=np.zeros_like(x)))
 
 

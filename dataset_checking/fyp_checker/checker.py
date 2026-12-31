@@ -27,6 +27,9 @@ class Report:
 
 
 def check(table: pd.DataFrame, settings: Settings) -> Report:
+    if settings.segments is not None:
+        from .regions import check_regions
+        return check_regions(table, settings)
     problems, segments, windows = [], [], []
     possible_windows = segment_count = 0
     usable_rows = dict.fromkeys([ALL_CHANNELS, *settings.channels], 0)
